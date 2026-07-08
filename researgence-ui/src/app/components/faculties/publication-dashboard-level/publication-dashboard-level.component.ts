@@ -124,13 +124,13 @@ export class PublicationDashboardLevelComponent implements OnInit {
           this.roleId=this.authService.getProfileObs();
           this.universityName= this.userDetail.University;
           this.Name=this.userDetail['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
-          this.authService.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
-          this.role=x;
+          // this.authService.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
+          this.role=JSON.parse(localStorage.getItem('RoleSelection'));
           console.log(this.role);
           
-          const data=this.role.filter(item=> item.roleId==this.roleId);
-          this.roleName=data[0].roleName;
-          });
+          const dataRole=this.role.filter(item=> item.roleId==this.roleId);
+          this.roleName=dataRole[0].roleName;
+          // });
 
           this.homeTab=true;
           this.profileTab=false;

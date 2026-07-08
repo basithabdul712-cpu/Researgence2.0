@@ -116,12 +116,12 @@ export class AddedProjectListComponent implements OnInit {
             this.Name=this.user['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
             this.userName=this.authservice.getProfileObs();
              //For rolename getting
-             this.authservice.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
-              this.role=x;
+            //  this.authservice.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
+              this.role=JSON.parse(localStorage.getItem('RoleSelection'));
               const data=this.role.filter(item=> item.roleId==this.userName);
               this.roleName=data[0].roleName;
               console.log(this.roleName)
-              })
+              // })
 
 
             if(this.userName==this.supportAdmin){
@@ -300,7 +300,7 @@ export class AddedProjectListComponent implements OnInit {
               });
   
               // Create a new object with the desired column order
-              const modifiedDataList = this.dataList.map(({  fullName, projectTitle, projectFundingType, projectFundingAgency, projectFundingAgencyType, projectStatus, projectStartDate, projectEndDAte, createdBy,completionDate }, index) => {
+              const modifiedDataList = this.dataList.map(({  fullName, projectTitle, projectFundingType, projectFundingAgency, projectFundingAgencyType, projectStatus, projectStartDate, projectEndDAte, createdBy,completionDate,projectEntryCompletionPercentage }, index) => {
                 // Declare index here, if needed
                 return {
                   "SL.NO": index + 1,
@@ -310,7 +310,8 @@ export class AddedProjectListComponent implements OnInit {
                   "Start Date": projectStartDate,
                   "End Date": projectEndDAte,
                   "CreatedBy": createdBy,
-                  "Completion Date": completionDate
+                  "Completion Date": completionDate,
+                  "project Detailing": projectEntryCompletionPercentage
                 };
               });
               

@@ -221,12 +221,12 @@
 
                                               <div class="col-lg-3">
                                                   <input type="text" placeholder="From Year" [(ngModel)]="grant.fromYear" name="fromYear{{i}}" bsDatepicker [(bsValue)]="grant.fromYear"
-                                                  [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }" (ngModelChange)="changeFromDt(grant.fromYear,i)">
+                                                  [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }" [readonly]="true" (ngModelChange)="changeFromDt(grant.fromYear,i)">
                                                 </div>
 
                                                 <div class="col-lg-4" style="margin-left: 80px;">
                                                   <input type="text" placeholder="To Year" [(ngModel)]="grant.toYear" name="toYear{{i}}" bsDatepicker [(bsValue)]="grant.toYear"
-                                                   [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }" (ngModelChange)="changeToDt(grant.toYear,i)">
+                                                   [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }" [readonly]="true" (ngModelChange)="changeToDt(grant.toYear,i)">
                                                 </div>
                                             </div>
                                           </div>

@@ -13,9 +13,10 @@ import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { Ng2GoogleChartsModule } from 'ng2-google-charts';
 import { ClientlibrarianRoutingModule } from './clientlibrarian-routing.module';
 import { ClientlibrarianComponent } from './clientlibrarian.component';
+import { PDFUploadsComponent } from './pdf-uploads/pdf-uploads.component';
 
 @NgModule({
-  declarations: [ClientlibrarianComponent],
+  declarations: [ClientlibrarianComponent, PDFUploadsComponent],
   imports: [
     ClientlibrarianRoutingModule,
     CommonModule,

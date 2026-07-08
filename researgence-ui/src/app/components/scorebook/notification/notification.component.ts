@@ -44,12 +44,12 @@ export class NotificationComponent implements OnInit {
         this.username=this.authservice.getProfileObs(); 
         this.userDetail= this.authservice.getUserDetail();
         this.Name=this.userDetail['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
-        this.authservice.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
-          this.role=x;
+        // this.authservice.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
+          this.role=JSON.parse(localStorage.getItem('RoleSelection'));
           const data=this.role.filter(item=> item.roleId==this.username);
           this.roleName=data[0].roleName;
           console.log(this.roleName)
-          })
+          // })
 
       this.getNotification();
        

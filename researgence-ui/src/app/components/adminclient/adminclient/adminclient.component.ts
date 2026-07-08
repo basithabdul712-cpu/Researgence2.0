@@ -63,6 +63,14 @@ export class AdminclientComponent implements OnInit {
   private timers: { [moduleName: string]: number } = {};
   @ViewChild('blueheader') blueheader!: ElementRef<HTMLElement>;
 
+    //SUBSCRIPTION ALERT 
+  //  alertData: any;
+  alertLevel: string = '';
+  showModal = false;
+  disableUI = false;
+  showBanner = false;
+   alertList: any[] = [];
+  alertData: any = null;
   
   user:any;
   hideUser: boolean=false;
@@ -80,17 +88,61 @@ export class AdminclientComponent implements OnInit {
     this.Name=this.user['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
 
   //For rolename getting
-  this.authService.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
-    this.role=x;
+  // this.authService.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
+    this.role=JSON.parse(localStorage.getItem('RoleSelection'));
     const data=this.role.filter(item=> item.roleId==this.userName);
     this.roleName=data[0].roleName;
     console.log(this.roleName)
-    })
+    // })  
+     let temRes=JSON.parse(localStorage.getItem('UnivSubcripModuleConsolidated'));
+      const res=[temRes.universityPlanExpiryAlerts];  
+      console.log('🔹 Alert API Response:', res);
 
-   
+      // Only process alerts when res is an array with elements. Otherwise skip alert logic.
+      if (!Array.isArray(res) || res.length === 0) {
+        console.info('No alert array available — skipping alert modal and leaving UI enabled.');
+        this.alertList = [];
+        this.showModal = false;
+        this.showBanner = false;
+        this.disableUI = false;
+      } else {
+        // Save the alerts list for any other use
+        this.alertList = res;
+
+        // Look for priority alerts
+        const expired  = res.find(a => a.isExpired === '1');
+        const critical = res.find(a => a.alertLevel?.toUpperCase() === 'CRITICAL' || a.alertLevel?.toUpperCase() === 'HIGH');
+        const mediumLow = res.find(a => a.alertLevel?.toUpperCase() === 'MEDIUM' || a.alertLevel?.toUpperCase() === 'LOW');
+
+        if (expired) {
+          // Expired → block entire UI
+          this.alertData = expired;
+          this.showModal = true;
+          this.disableUI = true;
+        } else if (critical) {
+          // Critical → show modal but UI not blocked
+          this.alertData = critical;
+          this.showModal = true;
+          this.disableUI = false;
+        } else if (mediumLow) {
+          // Medium/Low → scrolling banner
+          this.alertData = mediumLow;
+          this.showBanner = true;
+          this.disableUI = false;
+        } else {
+          // No alerts → normal UI
+          this.showModal = false;
+          this.showBanner = false;
+          this.disableUI = false;
+        }
+      }
+     
   }
 
-
+closeModal() {
+    this.showModal = false;
+  }
+  
   openmodele(name)
   {
   if(name=="USER MANAGEMENT")

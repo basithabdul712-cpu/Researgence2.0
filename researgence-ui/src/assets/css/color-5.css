@@ -5330,7 +5330,7 @@ ul .submenu {
   min-height: 100vh;
   text-align: center; }
   .error-wrapper.maintenance-bg {
-    background-image: url(../images/other-images/maintenance-bg.jpg);
+    /* background-image: url(../images/other-images/maintenance-bg.jpg); */
     background-color: rgba(255, 255, 255, 0.97);
     background-blend-mode: overlay; }
   .error-wrapper .maintenance-icons li i {
@@ -7153,7 +7153,7 @@ div .plain-container {
 .user-profile hr {
   margin: 30px 0; }
 .user-profile .hovercard .cardheader {
-  background: url(../images/other-images/bg-profile.png);
+  /* background: url(../images/other-images/bg-profile.png); */
   background-size: cover;
   background-position: 10%;
   height: 470px; }
@@ -7371,7 +7371,7 @@ div .plain-container {
     font-size: 14px; }
 
 .auth-bg {
-  background: url(../images/other-images/auth-bg-1.jpg);
+  /* background: url(../images/other-images/auth-bg-1.jpg); */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -12283,9 +12283,9 @@ select.form-select {
 .bg-img5 {
   background-image: url(../images/sidebar-image/5.jpg); }
 
-.bg-pattern6 {
+/* .bg-pattern6 {
   background-image: url(../images/sidebar-pattern/6.png);
-  background-color: #2f3c4e; }
+  background-color: #2f3c4e; } */
 
 .bg-img6 {
   background-image: url(../images/sidebar-image/6.jpg); }
@@ -22222,15 +22222,15 @@ div.review canvas {
     background: url(../images/other-images/clock-face.png) 5% center no-repeat; }
   .mobile-clock-widget .date {
     font-family: work-Sans, sans-serif; }
-  .mobile-clock-widget .sec {
+  /* .mobile-clock-widget .sec {
     background: url(../images/sec.svg);
-    z-index: 3; }
-  .mobile-clock-widget .min {
+    z-index: 3; } */
+  /* .mobile-clock-widget .min {
     background: url(../images/min.svg);
-    z-index: 2; }
-  .mobile-clock-widget .hour {
+    z-index: 2; } */
+  /* .mobile-clock-widget .hour {
     background: url(../images/hour.svg);
-    z-index: 1; }
+    z-index: 1; } */
 
 .cal-datepicker {
   border: 1px solid transparent !important; }

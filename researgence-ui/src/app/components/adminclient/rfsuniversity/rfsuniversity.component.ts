@@ -57,12 +57,12 @@ export class RfsuniversityComponent implements OnInit {
         this.user=this.authservice.getUserDetail();
         this.Name=this.user['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
         this.userName=this.authservice.getProfileObs();
-        this.authservice.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
-          this.role=x;
+        // this.authservice.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
+          this.role=JSON.parse(localStorage.getItem('RoleSelection'));
           const data=this.role.filter(item=> item.roleId==this.userName);
           this.roleName=data[0].roleName;
           console.log(this.roleName)
-          }) 
+          // }) 
 
           console.log(this.universityparamId);
    }

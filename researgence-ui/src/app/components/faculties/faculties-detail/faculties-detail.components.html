@@ -1,4 +1,3 @@
-
 <div class="loader-wrapper" [class.loderhide]="enablePic" *ngIf="!enablePic" >
   <div class="loader bg-white">
     <div class="whirly-loader"> </div>
@@ -119,6 +118,21 @@
           <ul >
             <li *ngFor="let item of displayuser" (click)="toEnableModules(item.module,item.count)">
               <a [ngClass]="{'tabEnable':enableModule==item.module}"><span>{{item.count}}</span>{{item.module}}</a></li>
+              
+               <!-- Incentive Container -->
+
+              <div class="incentive-box" *ngIf="project && showIncentiveBox">
+  <div class="eligible" style="margin-top: 9px">
+    <span class="bold">Total Eligible Papers</span> – {{totalEligiblePaper}}
+  </div>
+  <div class="value">
+    <span class="bold">Total Incentive Value</span> – INR {{totalIncentiveValue | number}}
+  </div>
+</div>
+
+ <!-- Incentive Container -->
+
+
           </ul>
           <div  [ngStyle] = "{'margin-left' : !isMenuOpen ? '-110px' : '3px'}" *ngIf="hoverMessage" class="hover-message">{{ hoverMessage }}</div>
         </div>
@@ -244,13 +258,27 @@
                               <span *ngIf="d.bPage" >Page {{d.bPage}} - {{d.ePage}};</span> <span *ngIf="d.issn" >P-ISSN: {{d.issn}},</span><span *ngIf="d.eissn"> E-ISSN: {{d.eissn}}; </span></i>
 
                           </div>
-                          <div class="detail_content article_body">
+
+                          <!-- <div class="article_scores flex" *ngIf="d.publicationSourceDBMetrics!=null" style="flex-wrap: wrap;">
+                              <div *ngFor="let item of d.publicationSourceDBMetrics"> -->
+                                <!-- <p *ngIf="!item.includes('-')" style="border-left: unset !important;padding: 0px 3px !important;">{{item}};</p> -->
+                              <!-- </div>
+                              <p style="border-left: unset !important;padding: 0px 3px !important;">{{ d.publicationSourceDBMetrics }}</p>
+                              <br><br>
+                            </div> -->
+
                             <div class="article_scores flex" *ngIf="d.publicationSourceDBMetrics!=null" style="flex-wrap: wrap;">
-                              <div *ngFor="let item of d.publicationSourceDBMetrics">
-                                <p *ngIf="!item.includes('-')" style="border-left: unset !important;padding: 0px 3px !important;">{{item}};</p>
-                              </div>
+                              <ng-container *ngFor="let item of d.publicationSourceDBMetrics; let last = last">
+                                <p *ngIf="!item.includes('-')"
+                                  style="border-left: unset !important; padding: 0px 3px !important;">
+                                  {{ item }}<span *ngIf="!last">;</span>
+                                </p>
+                              </ng-container>
                               <br><br>
                             </div>
+                            
+                          <div class="detail_content article_body">
+                            
                             <div class="flex flex-row published">
                                   <i *ngIf="d.onlineDate" style="font-family: 'Red Hat Display', sans-serif;font-style: normal;">Published Online: <span>{{d.onlineDate|date:'dd-MM-yyyy'}}</span></i> 
                                   <i *ngIf="d.printDate" style="font-family: 'Red Hat Display', sans-serif;font-style: normal;">Published Print: <span>{{d.printDate|date:'dd-MM-yyyy'}}</span></i>
@@ -393,6 +421,60 @@
                           </div>
                           <p class="validated" *ngIf="d.authorVerifiedStatus!=null">Validated</p>
                           </div>
+                          
+                          <!-- Incentive Container -->
+                           
+                          <div class="incentive-container" *ngIf="d.incentiveEligilibity">
+ 
+  <!-- Clickable badge -->
+  <div class="incentive-badge" (click)="openIncentivePopup(d)">
+    {{ d.incentiveEligilibity }}
+  </div>
+ 
+  <!-- Popup -->
+  <div class="incentive-box" *ngIf="d.showPopup">
+ 
+    <div class="matrix">
+      <b>Highest Metric</b> - {{ d.incentiveHighestMatrix }} <br>
+    </div>
+ 
+    <div class="value">
+      <b>Incentive Value</b> - INR {{ d.totalIncentiveValue }}
+   
+    </div>
+
+    <div class="articletype">
+      <b>Article Type</b> - {{ d.incentiveArticleType }}
+             <!-- <b>Article Type</b> - Other Research Output -->
+
+    </div>
+ 
+    <!--  ONLY buttons hidden after action -->
+   <div class="actions" *ngIf="d.incentiveConfirmation !== 'YES' && !d.actionTaken && !d.showRaise">
+      <button (click)="confirmIncentive(d)">Confirm</button> 
+      <button (click)="openRaisePopup(d)" style="margin-left: 25px;">Raise a Request</button>
+    </div>
+ 
+    <!--  Raise section stays even after action -->
+    <div class="raise-request" *ngIf="d.showRaise" style="margin-top:10px;">
+      <textarea
+        [(ngModel)]="d.raiseComment"
+        placeholder="Enter request details"
+        rows="3"
+        style="width:100%; padding:8px; border:1px solid #ccc; border-radius:4px;">
+      </textarea>
+ 
+      <div class="actions" style="margin-top:8px;">
+        <button (click)="submitRaiseRequest(d)">Submit</button>
+        <button (click)="cancelRaise(d)" style="margin-left:8px;">Cancel</button>
+      </div>
+    </div>
+ 
+  </div>
+ 
+</div>
+
+ <!-- Incentive Container -->
 
                           <div class="article_data detail_content">
                             <div class="indexing-wrapper">
@@ -792,6 +874,7 @@
                       <div class="col-lg-3 flex flex-col flex-valign-stretch">
                         <div *ngIf="selectedViewProject=='compact'">
                         <div class="article_data compact_content" style="background: none;" *ngIf="checkRole!='faculty'&&roleId==2||roleId==3||roleId==18" >
+                          <p style="width: 130px;padding-top: 10px;font-size: 13px;"> Project Detailing</p>
                           <div class="progress">
                             <div class="progress-bar" role="progressbar"[ngStyle]="{ 'width': item.projectEntryCompletionPercentage + '%' }"
                             [attr.aria-valuenow]="item.projectEntryCompletionPercentage" aria-valuemin="0" aria-valuemax="100" style="background-color: mediumseagreen !important;">{{item.projectEntryCompletionPercentage}}%</div>
@@ -2410,38 +2493,54 @@
               <div class="row" style="width: 95%;">
                 <div class="col-lg-3" style="text-align: right;"><label style="font-size: 14px;font-weight: 600;">Funding Type<span style="color: red;"  >*</span></label>
                 </div>
-                <div class="col-lg-3">
+                <div class="col-lg-4">
                     <select style="margin-top: 10px;" class="custom-select line-select" name="projectBasicDl.projectFundingTypeName" [(ngModel)]="projectBasicDl.projectFundingTypeName" (ngModelChange)="changeFundType(projectBasicDl.projectFundingTypeName)"> 
                       <option value="undefined" selected disabled>Select Funding Type</option>
                       <option *ngFor="let item of projectFundingType" class="select-selected" [value]="item.value">{{item.value}}</option>
                     </select>
                   </div>
 
-                  <div class="col-lg-1" style="text-align: right;"><label style="font-size: 14px;font-weight: 600;">Funding Agency<span style="color: red;"  >*</span></label>
+                  <!-- <div class="col-lg-1" style="text-align: right;"><label style="font-size: 14px;font-weight: 600;">Funding Agency<span style="color: red;"  >*</span></label>
                   </div>
                   <div class="col-lg-2">
                     <select style="margin-top: 10px;" class="custom-select line-select" name="projectBasicDl.projectFundingAgencyName" [(ngModel)]="projectBasicDl.projectFundingAgencyName" (ngModelChange)="changeFundAgency(projectBasicDl.projectFundingAgencyName)"> 
                       <option value="undefined" selected disabled>Select Funding Agency</option>
                       <option *ngFor="let item of projectFundingAgency" class="select-selected" [value]="item.value">{{item.value}}</option>
                     </select>
-                  </div>
+                  </div> -->
 
                     <div class="col-lg-1" style="text-align: right;"><label style="font-size: 14px;font-weight: 600;">Agency Type<span style="color: red;"  >*</span></label>
                       </div>
-                    <div class="col-lg-2" style="display: flex;flex-flow: row;">
+                    <div class="col-lg-4" style="display: flex;flex-flow: row;">
                       <select style="margin-top: 0px;height: 30px;" class="custom-select line-select" name="projectBasicDl.projectFundingAgencyTypeName" [(ngModel)]="projectBasicDl.projectFundingAgencyTypeName" (ngModelChange)="changeFundAgencyType(projectBasicDl.projectFundingAgencyTypeName)"> 
                         <option value="undefined" selected disabled>Select Agency Type</option>
                         <option *ngFor="let item of projectFundingAgencyType" class="select-selected" [value]="item.value">{{item.value}}</option>
                       </select> 
                       </div>
                    </div>
+                   <div class="row" style="width: 95%;">       
+               <div class="col-lg-3" style="text-align: right;"><label style="font-size: 14px;font-weight: 600;">Funding Agency<span style="color: red;"  >*</span></label>
+                  </div>
+                  <div class="col-lg-9">
+                    <input style="border: 0;border-bottom: #ccc 2px solid;border: 1px solid lightgray;"  type="text" class="form-control" placeholder="Enter Funding Agency" [(ngModel)]="fundAgencyInput" (keydown.enter)="addFundAgency()" (keyup)="onFundAgencySearch(fundAgencyInput) " #inputBox/>
+                     <ul *ngIf="fundAgencyDrop"  class="editDrop" style="background: #d2d4d6;">
+                      <li *ngFor="let item of filteredFundingAgency"  (click)="onFundAgencySelect(item.value)">
+                         {{ item.value }}
+                      </li>
+                   </ul>
+                   <div class="tag-list" style="margin-top: 5px;margin-bottom: 5px;">
+                    <span class="tag" *ngFor="let tag of fundAgencyTags">{{ tag }} <span class="remove" (click)="removeFundAgency(tag)">&times;</span></span>
+                  </div>
+                  </div>
+                  
+                  </div>
 
               <div class="row" style="width: 95%;">
                 <div class="col-lg-3" style="text-align: right;"><label style="font-size: 14px;font-weight: 600;">Technology Areas</label>
                 </div>
                 <div class="col-lg-9">
                   <!-- <input style="height: 35px;border: 1px solid lightgray;" type="text" id="" placeholder="<Enter the Technology Areas>" name="patTitle" [(ngModel)]="projectBasicDl" >      -->
-                    <input style="border: 0;border-bottom: #ccc 2px solid;der: 1px solid lightgray;"  type="text" class="form-control" placeholder="Enter ResearchArea" [(ngModel)]="newTag" (keydown.enter)="addTag()" (keyup)="onResearcher(newTag)" #inputBox/>
+                    <input style="border: 0;border-bottom: #ccc 2px solid;border: 1px solid lightgray;"  type="text" class="form-control" placeholder="Enter ResearchArea" [(ngModel)]="newTag" (keydown.enter)="addTag()" (keyup)="onResearcher(newTag)" #inputBox/>
                     <ul *ngIf="researchDrop"  class="editDrop" style="background: #d2d4d6;">
                       <li *ngFor="let list of researchname"  (click)="onInputTag(list.value)">
                          {{ list.value }}
@@ -2484,7 +2583,7 @@
                   <input style="height: 35px;border: 1px solid lightgray;" type="date" id=""  name="projectBasicDl.projectStartDate" [(ngModel)]="projectBasicDl.projectStartDate" (ngModelChange)="calcDuration()">   
                   </div>
 
-                  <div class="col-lg-2" style="text-align: right;"><label style="font-size: 14px;font-weight: 600;">Project End Date<span style="color: red;"  >*</span></label>
+                  <div class="col-lg-2" style="text-align: right;"><label style="font-size: 14px;font-weight: 600;"> Planned Project End Date<span style="color: red;"  >*</span></label>
                   </div>
                   <div class="col-lg-2">
                     <input style="height: 35px;border: 1px solid lightgray;" type="date" id="" name="projectBasicDl.projectEndDate" [(ngModel)]="projectBasicDl.projectEndDate" (ngModelChange)="calcDuration()">     
@@ -2496,6 +2595,7 @@
                       <input style="height: 35px;border: 1px solid lightgray;" type="text" id="" name="projectBasicDl.projectDurationInYears" [(ngModel)]="projectBasicDl.projectDurationInYears" readonly>   
                         <span style="margin-top: 9px;">Yrs</span>  
                       </div>
+                      
               </div>
 
               <div class="row" style="width: 95%;">
@@ -2507,12 +2607,13 @@
                         <option *ngFor="let item of projectStatusList" class="select-selected" [value]="item.value">{{item.value}}</option>
                       </select>   
                   </div>
-
+<ng-container *ngIf="showCompletedDate">
                   <div class="col-lg-3" style="text-align: right;"><label style="font-size: 14px;font-weight: 600;">Completion Date<span style="color: red;"  >*</span></label>
                   </div>
                   <div class="col-lg-3">
                     <input style="height: 35px;border: 1px solid lightgray;" type="date" id=""  name="projectBasicDl.projectCompletionDate" [(ngModel)]="projectBasicDl.projectCompletionDate" >     
                     </div>
+                    </ng-container>
               </div>
 
               <!-- <div class="row">
@@ -2826,4 +2927,52 @@ font-size: 14px;
     margin-left: 5px;
   }
 
+
+     /* Incentive Container  */
+
+  .incentive-box {
+  background: #cfe8d5;
+  padding: 8px 11px;
+  border-radius: 4px;
+  display: inline-block;
+  font-size: 14px;
+  color: #000;
+  line-height: 1.6;
+  width: 260px;
+}
+ 
+.incentive-box .eligible,
+.incentive-box .value {
+  font-weight: 400;
+}
+ 
+.incentive-box .bold {
+  font-weight: 600;
+}
+.bold {
+  font-weight: 600;
+}
+.incentive-container {
+  margin-top: 10px;
+}
+ 
+.incentive-badge {
+  font-size: 15px;
+  font-weight: 600;
+  background: #cfe8d5;
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-bottom: 2px;
+}
+.incentive-popup {
+  padding: 10px;
+  margin-top: -56px;
+  background: #cfe8d5;
+} 
+
+
+/* Incentive Container  */
+ 
+ 
 </style>

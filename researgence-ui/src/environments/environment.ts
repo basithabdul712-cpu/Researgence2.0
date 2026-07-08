@@ -9,8 +9,8 @@ export const environment = {
   // commonUrl:"https://researgence.ai/prod",
   // nodeServerUrl:'https://researgence.ai/temp/api/node',
   //dev
-  commonUrl:"https://dev.researgence.ai:81",
-  nodeServerUrl : 'https://dev.researgence.ai:9080',
+    commonUrl:"https://researgence.ai:91",
+    nodeServerUrl : 'https://dev.researgence.ai:9080',
   //demo
   //  commonUrl:"https://dev.researgence.ai:91",
   //  nodeServerUrl : 'https://dev.researgence.ai:9080',

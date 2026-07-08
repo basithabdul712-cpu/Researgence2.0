@@ -22,7 +22,7 @@ import { GeneralApiService } from '../../general-api.service';
   styleUrls: ['./../../../../assets/given/selected.css', './../../../../assets/given/css/style-vit1.css', './../../../../assets/given/css/style-vit2.css', './../../../../assets/given/newcss/style.css', './../../../../assets/given/newcss/bootstrap.min.css'],
 })
 export class FacultiesDetailComponent implements OnInit {
-  backbuttonflag: any = 1
+ backbuttonflag: any = 1
   readonly DEFAULT_SLICE_OPACITY: number = 1;
   readonly DEFAULT_ANIMATION_START_ANGLE: number = -90;
   readonly DEFAULT_ANIMATION_END_ANGLE: number = -90;
@@ -90,6 +90,8 @@ export class FacultiesDetailComponent implements OnInit {
   dataList: any;
   isDropdownOpen: any;
   ordervaluedesignPatent: any;
+   empId: any; /* Incentive Container  */
+  
   constructor(private route: ActivatedRoute, private service: FacultiesService, private modalService: NgbModal, private gservice:GeneralApiService,
     private menuService: MenuService, private search: CommonsearchService, private http: HttpClient,private numtoWords:NumberToWordsService,
     private routes: Router, private authservice: AuthService, private zone: NgZone,private clientservice: AdminclientService,
@@ -107,6 +109,7 @@ export class FacultiesDetailComponent implements OnInit {
   docCount: any;
   searchData: string = "";
   researchDrop:boolean=false;
+  fundAgencyDrop:boolean=false;
   articlecount: any;
   imageSrc: any;
   articleUrl: any;
@@ -160,8 +163,11 @@ export class FacultiesDetailComponent implements OnInit {
   noDOI: boolean = false;
   rfsId: any;
   newTag: string = '';
+  fundAgencyInput: string = '';
   researchArea:string;
+  
   tags = [];
+  fundAgencyTags=[];
   tech: any;
   rows = [];
   row = [];
@@ -182,6 +188,8 @@ export class FacultiesDetailComponent implements OnInit {
   userDetail: any;
   roleId: Number;
   researchname:any;
+  
+  projectFundingAgencyName:any;
   researchList:any;
   //add new
   enableBox: boolean = false;
@@ -325,6 +333,17 @@ export class FacultiesDetailComponent implements OnInit {
   searchUnivProj: string = "";
   enableProjectAdd:boolean=false;
 
+showCompletedDate = false;
+filteredFundingAgency: any; 
+
+// /* Incentive Container  */
+totalEligiblePaper: number = 0;
+totalIncentiveValue: number = 0;
+showPopup: boolean = false;
+comment: string = '';
+selectedItem: any = null;
+// /* Incentive Container  */
+
   ngOnInit() {
     
       //for accessing menuopen 
@@ -342,16 +361,24 @@ export class FacultiesDetailComponent implements OnInit {
     this.roleId = this.authservice.getProfileObs();
     this.checkRole=localStorage.getItem("setFaculty");
     console.log(localStorage.getItem("setFaculty"));
+
+    // /* Incentive Container  */
+    this.empId = localStorage.getItem("univEmployeeID");
+    console.log("Employee ID 👉", this.empId);
+    // /* Incentive Container  */
     
     this.universityShortName = this.userDetail.UniversityShortName;
     this.Name = this.userDetail['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
-    this.authservice.RoleSelection(this.userDetail.UniversityId, this.userDetail.UserId).subscribe(x => {
-      this.role = x;
-      const data = this.role.filter(item => item.roleId == this.roleId);
-      this.roleName = data[0].roleName;
-    });
-    this.service.getUnivSubscriptionModule(this.userDetail.UniversityId,this.roleId,this.userDetail.UserId).subscribe(x=>{
-        this.subscribtionList=x;
+    // this.authservice.RoleSelection(this.userDetail.UniversityId, this.userDetail.UserId).subscribe(x => {
+      this.role = JSON.parse(localStorage.getItem('RoleSelection'));
+      const dataRole = this.role.filter(item => item.roleId == this.roleId);
+      this.roleName = dataRole[0].roleName;
+    // });
+
+    const data = JSON.parse(localStorage.getItem('UnivSubcripModuleConsolidated'));
+    this.subscribtionList=data.univSubscriptionModuleCheck;
+    // this.service.getUnivSubscriptionModule(this.userDetail.UniversityId,this.roleId,this.userDetail.UserId).subscribe(x=>{
+        
         const subList=this.subscribtionList.filter(x=>x.subscriptionModule=="Scorebook");
         console.log(subList);
         if(subList.length>0){
@@ -361,7 +388,7 @@ export class FacultiesDetailComponent implements OnInit {
           this.enableScore=false;
         }
         
-    })
+    // })
 
     this.route.params.subscribe(params => {
       //Profile API
@@ -416,6 +443,8 @@ export class FacultiesDetailComponent implements OnInit {
         });
         console.log(this.enablePic);
         this.GetPublication();
+         this.getIncentiveData(); /* Incentive Container  */
+         //this. sendActivityLog("LOGIN");
       //document Api
       this.service.GetResearcherDocumentCounts(this.userDetail.UniversityId, this.userIdparam,this.roleId,this.userDetail.UserId).subscribe(x => {
         this.docCount = x;
@@ -446,6 +475,33 @@ export class FacultiesDetailComponent implements OnInit {
    
   }
 
+
+  // /* Incentive Container  */
+
+ getIncentiveData() {
+ 
+    // The service returns an HttpResponse (observe: 'response'), so the actual data is in res.body.
+    this.service.getIncentive(this.userDetail.UniversityId, this.userIdparam, this.roleId, this.userDetail.UserId)
+      .subscribe((res: any) => {
+ 
+        const body = res && res.body ? res.body : res;
+        console.log('Incentive API response (body):', body);
+ 
+        //Handle both array responses and single-object responses
+        if (Array.isArray(body) && body.length > 0) {
+          this.totalEligiblePaper = body[0].totalEligiblePaper;
+          this.totalIncentiveValue = body[0].totalIncentiveValue;
+        } else if (body && body.totalEligiblePaper !== undefined) {
+          this.totalEligiblePaper = body.totalEligiblePaper;
+          this.totalIncentiveValue = body.totalIncentiveValue;
+        }
+ 
+      }, (err) => {
+        console.error('Error ❌', err);
+      });
+  }
+
+  // /* Incentive Container  */
   GetPublication() {
 
     //Publication API
@@ -524,6 +580,16 @@ export class FacultiesDetailComponent implements OnInit {
               if (this.pubdetails[i].publicationDBCitation[t].name == "SD") {
                 this.pubdetails[i].sd = this.pubdetails[i].publicationDBCitation[t].value;
               }
+
+              // /* Incentive Container  */
+
+              if (this.pubdetails[i].incentiveEligilibity != null && this.pubdetails[i].incentiveEligilibity !== '') {
+  this.pubdetails[i].incentiveEligilibity = this.pubdetails[i].incentiveEligilibity;
+} else {
+  this.pubdetails[i].incentiveEligilibity = null;
+}
+
+// /* Incentive Container  */
             }
           }
 
@@ -733,17 +799,46 @@ export class FacultiesDetailComponent implements OnInit {
 
             }
 
-            changeStatus(val){
-                if(val!=null||val!=undefined){
-                  let tempStatus = this.projectStatusList.filter(item => item.value==val);
-                  this.projectBasicDl.projectStatusId = parseInt(tempStatus[0].id);
-                  this.projectBasicDl.projectStatusName=val;
-                } 
-                else{
-                  this.projectBasicDl.projectStatusId = 0;
-                  this.projectBasicDl.projectStatusName = "";
-                }      
-             }
+            // changeStatus(val){
+            //     if(val!=null||val!=undefined){
+            //       let tempStatus = this.projectStatusList.filter(item => item.value==val);
+            //       this.projectBasicDl.projectStatusId = parseInt(tempStatus[0].id);
+            //       this.projectBasicDl.projectStatusName=val;
+            //     } 
+            //     else{
+            //       this.projectBasicDl.projectStatusId = 0;
+            //       this.projectBasicDl.projectStatusName = "";
+            //     }      
+            //  }
+changeStatus(val: string) {
+
+  // Reset defaults
+  this.showCompletedDate = false;
+ 
+  this.projectBasicDl.projectCompletionDate = null;
+  
+
+  if (!val) {
+    this.projectBasicDl.projectStatusId = 0;
+    this.projectBasicDl.projectStatusName = '';
+    return;
+  }
+
+  const tempStatus = this.projectStatusList.find(
+    item => item.value === val
+  );
+
+  if (tempStatus) {
+    this.projectBasicDl.projectStatusId = Number(tempStatus.id);
+    this.projectBasicDl.projectStatusName = val;
+  }
+
+  // Status-based logic
+  if (val.toUpperCase() === 'COMPLETED') {
+    this.showCompletedDate = true;
+    
+  }
+}
 
             changeFundAgencyType(val){
               if(val!=null||val!=undefined){
@@ -781,24 +876,37 @@ export class FacultiesDetailComponent implements OnInit {
               }              
             }
 
-            calcDuration(){
-          
-                if(this.projectBasicDl.projectStartDate!=undefined&&this.projectBasicDl.projectEndDate!=undefined){
-                    const date1 = new Date(this.projectBasicDl.projectStartDate);
-                    const date2 = new Date(this.projectBasicDl.projectEndDate);
-                    // Get difference in milliseconds
-                    const diffMs = date2.getTime() - date1.getTime();
+         calcDuration() {
 
-                    const diffDays = diffMs / (1000 * 60 * 60 * 24);
+  const start = this.projectBasicDl.projectStartDate;
+  const end = this.projectBasicDl.projectEndDate;
 
-                    const diffYears = diffDays / 365.25; 
-                    
-                    const diffYearsRounded = parseFloat(diffYears.toFixed(1));
-                    console.log(diffYearsRounded);
-                    this.projectBasicDl.projectDurationInYears=diffYearsRounded;
-                }
-               
-            }
+  // Always reset first
+  this.projectBasicDl.projectDurationInYears = null;
+
+  // Calculate only when both dates exist
+  if (start && end) {
+
+    const startDate = new Date(start);
+    const endDate = new Date(end);
+
+    // Prevent invalid / negative duration
+    if (endDate >= startDate) {
+
+      const diffMs = endDate.getTime() - startDate.getTime();
+      const diffDays = diffMs / (1000 * 60 * 60 * 24);
+      const diffYears = diffDays / 365.25;
+
+      this.projectBasicDl.projectDurationInYears =
+        Number(diffYears.toFixed(1));
+    }
+  }
+}
+// onStartDateChange() {
+//   this.projectBasicDl.projectEndDate = null;
+//   this.calcDuration();
+// }
+
 
       enableDoi() {
         this.enableBox = true;
@@ -3250,6 +3358,23 @@ export class FacultiesDetailComponent implements OnInit {
               }
               this.newTag = '';
             }
+addFundAgency(tag?: string) {
+  const tagToAdd = tag ? tag : this.fundAgencyInput.trim();
+
+  if (tagToAdd && !this.fundAgencyTags.includes(tagToAdd)) {
+    this.fundAgencyTags.push(tagToAdd);
+
+    // backend expects STRING
+    this.projectBasicDl.projectFundingAgencyName =
+      this.fundAgencyTags.join(',');
+
+    console.log(this.projectBasicDl.projectFundingAgencyName);
+  }
+
+  this.fundAgencyInput = '';
+  this.fundAgencyDrop = false;
+}
+
 
             onResearcher(data){    
               if(data==""||data==null){
@@ -3261,6 +3386,23 @@ export class FacultiesDetailComponent implements OnInit {
                 this.researchDrop=true;
               }
             }
+onFundAgencySearch(value: string) {
+   if (!value || value.trim() === '') {
+    this.fundAgencyDrop = false;
+    this.filteredFundingAgency = [];
+    return;
+  }
+
+  const searchValue = value.toLowerCase();
+
+  this.filteredFundingAgency = this.projectFundingAgency.filter(item =>
+    item.value.toLowerCase().includes(searchValue)
+  );
+
+  this.fundAgencyDrop = this.filteredFundingAgency.length > 0;
+}
+
+
 
             onInputTag(value){  
               this.researchDrop=false;     
@@ -3272,6 +3414,19 @@ export class FacultiesDetailComponent implements OnInit {
               this.researchArea=this.tags.join(',');
               }     
             }
+onFundAgencySelect(value: string) {
+  this.fundAgencyDrop = false;
+
+  if (!this.fundAgencyTags.includes(value)) {
+    this.fundAgencyTags.push(value);
+  }
+
+  this.projectBasicDl.projectFundingAgencyName =
+    this.fundAgencyTags.join(',');
+
+  this.fundAgencyInput = '';
+}
+
 
             removeTag(tag: string) {
               const index = this.tags.indexOf(tag);
@@ -3280,6 +3435,16 @@ export class FacultiesDetailComponent implements OnInit {
                 this.researchArea=this.tags.toString();
               }
             }
+removeFundAgency(tag: string) {
+  const index = this.fundAgencyTags.indexOf(tag);
+  if (index !== -1) {
+    this.fundAgencyTags.splice(index, 1);
+  }
+
+  this.projectBasicDl.projectFundingAgencyName =
+    this.fundAgencyTags.join(',');
+}
+
 
             selectFileProject(event){
               this.fileProj = event.target.files[0] as File;
@@ -3346,10 +3511,17 @@ export class FacultiesDetailComponent implements OnInit {
                             return;
                           }
 
-                          if(this.projectBasicDl.projectFundingAgencyName==""||this.projectBasicDl.projectFundingAgencyName==null||this.projectBasicDl.projectFundingAgencyName==undefined){
-                            alert("Please select Funding Agency")
-                            return;
-                          }
+                          if(this.fundAgencyInput && this.fundAgencyInput.trim() !== ''){
+                           this.addFundAgency(this.fundAgencyInput.trim());
+                       }
+ 
+                          this.projectBasicDl.projectFundingAgencyName =
+                          this.fundAgencyTags.join(',');
+ 
+                         if(!this.projectBasicDl.projectFundingAgencyName){
+                             alert("Please select Funding Agency");
+                         return;
+                    }
 
                           if(this.projectBasicDl.projectFundingAgencyTypeName==""||this.projectBasicDl.projectFundingAgencyTypeName==null||this.projectBasicDl.projectFundingAgencyTypeName==undefined){
                             alert("Please select Agency Type")
@@ -3376,20 +3548,20 @@ export class FacultiesDetailComponent implements OnInit {
                             return;
                           }
 
-                          if(this.projectBasicDl.projectEndDate==""||this.projectBasicDl.projectEndDate==null||this.projectBasicDl.projectEndDate==undefined){
-                            alert("Please select project end date")
-                            return;
-                          }
+                          // if(this.projectBasicDl.projectEndDate==""||this.projectBasicDl.projectEndDate==null||this.projectBasicDl.projectEndDate==undefined){
+                          //   alert("Please select project end date")
+                          //   return;
+                          // }
 
                           if(this.projectBasicDl.projectStatusName==""||this.projectBasicDl.projectStatusName==null||this.projectBasicDl.projectStatusName==undefined){
                             alert("Please select status")
                             return;
                           }
 
-                          if(this.projectBasicDl.projectCompletionDate==""||this.projectBasicDl.projectCompletionDate==null||this.projectBasicDl.projectCompletionDate==undefined){
-                            alert("Please select completion date")
-                            return;
-                          }
+                          // if(this.projectBasicDl.projectCompletionDate==""||this.projectBasicDl.projectCompletionDate==null||this.projectBasicDl.projectCompletionDate==undefined){
+                          //   alert("Please select completion date")
+                          //   return;
+                          // }
 
                       // this.uploadFileProject().then(()=>{
                             // let imgsplit = this.fileProj.type.split("/");
@@ -3398,6 +3570,7 @@ export class FacultiesDetailComponent implements OnInit {
                             // this.projectpdfLocation = this.projectPdfPath.folderPath + "\\" + this.projectPdfName + this.projectpdfPostName;
                             this.projectBasicDl.projectSanctionedDocPath=null;
                             this.projectBasicDl.projectTechnologyAreas=this.researchArea;
+                            //  this.projectBasicDl.projectFundingAgencyName=this.PROJECTFUNDINGAGENCY;
 
                              if(this.projectUnivId!=null||this.projectUnivId!=undefined){
                               this.projectBasicDl.sourceUniversityId=parseInt(this.projectUnivId);
@@ -3434,8 +3607,170 @@ export class FacultiesDetailComponent implements OnInit {
             }
   
             toEditProject(id){
-               this.routes.navigate(['/Project/user/details/'+id]);
+               this.routes.navigate(['/Project/user/details/edit/'+id]);
             }
+            
+            
+            // /* Incentive Container  */
+            openIncentivePopup(d: any) {
+    d.showPopup = !d.showPopup; // toggle popup
+  }
+  closePopup() {
+    this.showPopup = false;
+    this.comment = '';
+  }
+ 
+  // User confirmed the incentive on the popup - mark as confirmed and submit locally.
+  confirmIncentive(d: any) {
+ 
+    this.service.acceptRaisePubResearchIncentive(
+     d.publicationId, this.empId,
+      this.userDetail.UniversityId,
+      this.userDetail.UserId,
+      'Confirmed by user'
+    ).subscribe((res: any) => {
+ 
+      // mark locally and refresh totals
+      d.showPopup = false;
+     d.actionTaken = true;   // to disable raise and confirm buttons after action taken
+ 
+      alert('Incentive confirmed and accepted successfully.');
+ 
+    }, err => {
+ 
+      console.error('Failed to accept incentive', err);
+      alert('Failed to accept incentive. Please try again later.');
+ 
+    });
+  }
+ 
+  // Open the raise-a-request textarea inside the popup
+  openRaisePopup(d: any) {
+    d.showRaise = true;
+    d.raiseComment = '';
+  }
+ 
+  // Submit the raise request - constructs a service-request payload and posts it
+  //Submit the raise request - constructs a service-request payload and posts it
+ 
+  submitRaiseRequest(d: any) {
+ 
+    if (!d.raiseComment || d.raiseComment.trim() === '') {
+      alert('Please enter request details before submitting.');
+      return;
+    }
+ 
+    this.service.acceptRaisePubResearchIncentive(
+      d.publicationId,this.empId,
+      this.userDetail.UniversityId,
+      this.userDetail.UserId,
+      d.raiseComment
+    ).subscribe((res: any) => {
+ 
+      alert('Raise request submitted successfully');
+      console.log('Raise request response:', res);
+ 
+      d.showRaise = false;
+      d.showPopup = true;
+     d.actionTaken = true;   //
+ 
+ 
+    }, err => {
+ 
+      console.error('Failed to submit raise request', err);
+      alert('Failed to submit raise request. Please try again later.');
+ 
+    });
+  }
+  cancelRaise(d: any) {
+    d.showRaise = false;
+    d.raiseComment = '';
+  }
+ 
+  // /* Incentive Container  */
 
+//               sendActivityLog(activityType: string) {
+
+//   try {
+
+//     const currentUser: any = this.authservice.getUserDetail();
+//     const now = new Date().toISOString();
+// const loginTime = localStorage.getItem('loginTime');
+
+// // determine moduleId dynamically from moduleList (use fallback 1 for Publications)
+
+//     let moduleId = 23;
+
+//     if (this.moduleList?.length) {
+//       const module = this.moduleList.find(
+//         (m: any) => m.moduleName === 'Publications' && m.isApplicable === "True"
+//       );
+       
+
+//       if (module) {
+//         moduleId = +module.moduleId;
+//       }
+//     }
+
+//     console.log("Selected ModuleId:", moduleId);
+//     const sessionId = localStorage.getItem('sessionId');
+//     const token = localStorage.getItem('token'); // ⚠️ only if you stored it
+//     const payload = {
+//       roleId: this.roleId ? Number(this.roleId) : 0,
+//       universityId: currentUser ? Number(currentUser.UniversityId) || currentUser.UniversityId : 0,
+//       userId: currentUser ? Number(currentUser.UserId) || currentUser.UserId : 0,
+//       loginTime: loginTime,
+//       logoutTime: null,
+//       sessionID: sessionId,
+//       sessionToken: localStorage.getItem('token'),
+//       ipAddress: '127.0.0.1',
+//       browser: navigator.userAgent ,
+//       location: currentUser?.LocationName ,
+//       isActive: true,
+//       moduleId:moduleId,
+//       activityType: 'ACTIVITY',
+//       activityDescription: activityType === "LOGIN" ? "User viewed in" : "User activity",
+//       pageUrl: window.location.href ,
+//       activityTime: now
+
+// };
+
+//     console.log("User Activity Payload:", payload);
+
+//     // Call API when backend gives endpoint
+
+//     this.authservice.logActivity(payload).subscribe({
+
+//       next: (res: any) => {
+//         console.log("Activity saved successfully", res);
+//       },
+
+//       error: (err: any) => {
+//         console.error("Activity log failed", err);
+//       }
+
+//     });
+
+//   } catch (error) {
+//     console.error("Activity log error:", error);
+//   }
+
+// }
+
+
+    // /* Incentive Container  */
+
+get showIncentiveBox(): boolean {
+  return (
+    this.totalEligiblePaper != null &&
+    this.totalIncentiveValue != null &&
+    this.totalEligiblePaper > 0
+  );
+   
+    //&& this.totalIncentiveValue >= 0
+}
+
+    // /* Incentive Container  */
       }
       
+

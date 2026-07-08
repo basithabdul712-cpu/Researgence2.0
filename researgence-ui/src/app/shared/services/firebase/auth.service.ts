@@ -57,138 +57,366 @@ export class AuthService {
     const user = JSON.parse(localStorage.getItem("currentUser")!);
     return user !== null && user.id !== false ? true : false;
   }
-  logins(obj: any): Observable<any> {
-    localStorage.setItem("userName", JSON.stringify(obj));
-    const userData = JSON.parse(localStorage.getItem("userName"));
-    const data=JSON.parse(obj);
-    const url = environment.commonUrl + "/api/Account/Login?username=" + data.userName + "&password=" + data.password + "&UniversityId=" + data.universityId;
-    const headers = new HttpHeaders({
-      "Content-Type": "application/json; charset=utf-8",
-    });
+  // logins(obj: any): Observable<any> {
+  //   localStorage.setItem("userName", JSON.stringify(obj));
+  //   const userData = JSON.parse(localStorage.getItem("userName"));
+  //   const data=JSON.parse(obj);
+  //   const url = environment.commonUrl + "/api/Account/Login?username=" + data.userName + "&password=" + data.password + "&UniversityId=" + data.universityId;
+  //   const headers = new HttpHeaders({
+  //     "Content-Type": "application/json; charset=utf-8",
+  //   });
   
-    return this.httpClient.post(url, obj, { headers }).pipe(
-      catchError((err) => {
-        if (err instanceof HttpErrorResponse) {
-          if (err.status === 200) {
-            const responseText = err.error.text;
-            try {
-              const decodedToken = jwt_decode(responseText);
-              console.log(decodedToken);
-              const landingPage = decodedToken["LandingPage"];
-              console.log(landingPage);
-              const responsecode = decodedToken["ResponseCode"];
-              localStorage.setItem("currentUser", JSON.stringify(decodedToken));
-              this.showLoader = true;
-              
-              if (this.userexists.includes(Number(responsecode))) {
-                if (landingPage !== "NA") {
-                  this.user = this.getUserDetail();
-                  return this.RoleSelection(this.user.UniversityId, this.user.UserId).pipe(
-                    mergeMap((x) => {
-                      this.roles = x;
-                      this.roleCheck = this.roles.length;
+  //   return this.httpClient.post(url, obj, { headers }).pipe(
+  //     catchError((err) => {
+  //       if (err instanceof HttpErrorResponse) {
+  //         if (err.status === 200) {
+  //           const responseText = err.error.text;
+  //           try {
+  //             const decodedToken = jwt_decode(responseText);
+  //             console.log(decodedToken);
+  //             const landingPage = decodedToken["LandingPage"];
+  //             console.log(landingPage);
+  //             const responsecode = decodedToken["ResponseCode"];
+  //             localStorage.setItem("currentUser", JSON.stringify(decodedToken));
+  //             this.showLoader = true;
+
+  //             this.user = this.getUserDetail();
+  //             this.getUnivSubcripModuleConsolidated(this.user.UniversityId).subscribe({
+  //                 next: (res: any) => {
+  //                   console.log(res);
+  //                   localStorage.setItem('UnivSubcripModuleConsolidated', JSON.stringify(res));
+  //                  }
+  //                });
+
+  //                this.GetPath(this.user.UniversityId,this.user.UserId,1).subscribe({
+  //                 next: (res: any) => {
+  //                   console.log(res);
+  //                   localStorage.setItem('profileDocumentPath', JSON.stringify(res));
+  //                  }
+  //                });
+
+  //             if (this.userexists.includes(Number(responsecode))) {
+  //               if (landingPage !== "NA") {
+  //                 this.user = this.getUserDetail();
+  //                 return this.RoleSelection(this.user.UniversityId, this.user.UserId).pipe(
+  //                   mergeMap((x) => {
+  //                     this.roles = x;
+  //                     localStorage.setItem('RoleSelection', JSON.stringify(x));
+  //                     this.roleCheck = this.roles.length;
                       
-                      for (let i = 0; i < this.roles.length; i++) {
-                        if (this.roles[i].landingPage == "/dashboard") {
-                          this.roles[i].landingPage = "/Home";
-                        }
-                      }
+  //                     for (let i = 0; i < this.roles.length; i++) {
+  //                       if (this.roles[i].landingPage == "/dashboard") {
+  //                         this.roles[i].landingPage = "/Home";
+  //                        }
+  //                       }
   
-                      if (this.roles[0].landingPage == "/universityselect") {
-                        this.name = "/clientadmin/universitySelect";
-                      } else {
-                        this.name = this.roles[0].landingPage;
-                      }
+  //                       if (this.roles[0].landingPage == "/universityselect") {
+  //                         this.name = "/clientadmin/universitySelect";
+  //                       } else {
+  //                         this.name = this.roles[0].landingPage;
+  //                       }
   
-                      if (this.roleCheck === 1 || this.roleCheck === 0) {
-                        this.setProfileObs(this.roles[0].roleId);
-                        this.router.navigate([this.name]).then(() => {
-                          window.location.reload();
-                        });
-                      } else {
-                        this.router.navigate(["/Landing"]);
-                      }
+  //                       if (this.roleCheck === 1 || this.roleCheck === 0) {
+  //                         this.setProfileObs(this.roles[0].roleId);
+  //                         this.router.navigate([this.name]).then(() => {
+  //                           window.location.reload();
+  //                         });
+  //                       } else {
+  //                         this.router.navigate(["/Landing"]);
+  //                       }
   
-                      return of(decodedToken);
-                    })
-                  );
+  //                     return of(decodedToken);
+  //                   })
+  //                 );
+  //               } else {
+  //                 this.RoleSelection(this.user.UniversityId, this.user.UserId).subscribe({
+  //                 next: (res: any) => {
+  //                   console.log(res);
+  //                   localStorage.setItem('RoleSelection', JSON.stringify(res));
+  //                   this.router.navigate(["/Landing"]);
+  //                  }
+  //                });
+                  
+  //                 return of(decodedToken);  
+  //               }
+  //             } else if (this.emailExists.includes(Number(responsecode))) {
+  //               this.emailExists = responsecode;
+  //               console.log(responsecode);
+  //               return of(decodedToken);  
+  //             } else if (this.nopassword.includes(Number(responsecode))) {
+  //               localStorage.setItem("message", "Check your password");
+  //               return of(decodedToken); 
+  //             } else {
+  //               console.log(responsecode);
+  //               return of(decodedToken); 
+  //             }
+  //           } catch (e) {
+  //             console.error(e);
+  //             return throwError("Failed to decode JWT");
+  //           }
+  //         } else if (err.status !== 0) {
+  //           console.error(`HTTP Error: ${err.status}`);
+  //           localStorage.setItem("message", "Check username and password");
+  //           return of(err.status);
+  //         }
+  //       } else {
+  //         console.error("An error occurred:", err);
+  //         return throwError("An error occurred while processing the request");
+  //       }
+  //     })
+  //   );
+  // }
+  
+logins(obj: any): Observable<any> {
+ 
+  localStorage.setItem("userName", JSON.stringify(obj));
+  const data = JSON.parse(obj);
+
+  localStorage.setItem("univEmployeeID", data.userName);
+ 
+const url = environment.commonUrl + "/api/Account/Login?username=" + data.userName + "&password=" + data.password + "&UniversityId=" + data.universityId;
+ 
+  const headers = new HttpHeaders({
+    "Content-Type": "application/json; charset=utf-8",
+  });
+ 
+  return this.httpClient.post(url, obj, {
+    headers,
+    responseType: 'text' as 'json'
+  }).pipe(
+ 
+    // ✅ HANDLE SUCCESS HERE (IMPORTANT)
+    mergeMap((res: any) => {
+ 
+      try {
+ 
+        let token = '';
+        let sessionId = '';
+ 
+        try {
+          const parsed = JSON.parse(res);
+          token = parsed.token;
+          sessionId = parsed.sessionId;
+        } catch {
+          token = res;
+        }
+ 
+        const decodedToken = jwt_decode(token);
+ 
+        const landingPage = decodedToken["LandingPage"];
+        const responsecode = decodedToken["ResponseCode"];
+ 
+        localStorage.setItem("currentUser", JSON.stringify(decodedToken));
+        localStorage.setItem("token", token);
+ 
+        if (sessionId) {
+          localStorage.setItem("sessionId", sessionId);
+        }
+ 
+        this.showLoader = true;
+ 
+        this.user = this.getUserDetail();
+ 
+        this.getUnivSubcripModuleConsolidated(this.user.UniversityId).subscribe({
+          next: (res: any) => {
+            localStorage.setItem('UnivSubcripModuleConsolidated', JSON.stringify(res));
+          }
+        });
+ 
+        this.GetPath(this.user.UniversityId, this.user.UserId, 1).subscribe({
+          next: (res: any) => {
+            localStorage.setItem('profileDocumentPath', JSON.stringify(res));
+          }
+        });
+ 
+        // 🔥 SAME LOGIC (UNCHANGED)
+        if (this.userexists.includes(Number(responsecode))) {
+ 
+          if (landingPage !== "NA") {
+ 
+            return this.RoleSelection(this.user.UniversityId, this.user.UserId).pipe(
+              mergeMap((x) => {
+ 
+                this.roles = x;
+                localStorage.setItem('RoleSelection', JSON.stringify(x));
+                this.roleCheck = this.roles.length;
+ 
+                for (let i = 0; i < this.roles.length; i++) {
+                  if (this.roles[i].landingPage == "/dashboard") {
+                    this.roles[i].landingPage = "/Home";
+                  }
+                }
+ 
+                if (this.roles[0].landingPage == "/universityselect") {
+                  this.name = "/clientadmin/universitySelect";
+                } else {
+                  this.name = this.roles[0].landingPage;
+                }
+ 
+                if (this.roleCheck === 1 || this.roleCheck === 0) {
+                  this.setProfileObs(this.roles[0].roleId);
+                  this.router.navigate([this.name]).then(() => {
+                    window.location.reload();
+                  });
                 } else {
                   this.router.navigate(["/Landing"]);
-                  return of(decodedToken);  
                 }
-              } else if (this.emailExists.includes(Number(responsecode))) {
-                this.emailExists = responsecode;
-                console.log(responsecode);
-                return of(decodedToken);  
-              } else if (this.nopassword.includes(Number(responsecode))) {
-                localStorage.setItem("message", "Check your password");
-                return of(decodedToken); 
-              } else {
-                console.log(responsecode);
-                return of(decodedToken); 
+ 
+                return of(decodedToken);
+              })
+            );
+ 
+          } else {
+ 
+            this.RoleSelection(this.user.UniversityId, this.user.UserId).subscribe({
+              next: (res: any) => {
+                localStorage.setItem('RoleSelection', JSON.stringify(res));
+                this.router.navigate(["/Landing"]);
               }
-            } catch (e) {
-              console.error(e);
-              return throwError("Failed to decode JWT");
-            }
-          } else if (err.status !== 0) {
-            console.error(`HTTP Error: ${err.status}`);
-            localStorage.setItem("message", "Check username and password");
-            return of(err.status);
+            });
+ 
+            return of(decodedToken);
           }
+ 
+        } else if (this.emailExists.includes(Number(responsecode))) {
+          this.emailExists = responsecode;
+          return of(decodedToken);
+ 
+        } else if (this.nopassword.includes(Number(responsecode))) {
+          localStorage.setItem("message", "Check your password");
+          return of(decodedToken);
+ 
         } else {
-          console.error("An error occurred:", err);
-          return throwError("An error occurred while processing the request");
+          return of(decodedToken);
         }
-      })
-    );
-  }
-  
-
+ 
+      } catch (e) {
+        console.error(e);
+        return throwError(() => "Decode failed");
+      }
+ 
+    }),
+ 
+    catchError((err) => {
+      console.error("HTTP Error:", err);
+      localStorage.setItem("message", "Check username and password");
+      return throwError(() => err);
+    })
+  );
+}
+ 
+ 
   SignOut() {
     const headers = new HttpHeaders({
       "Content-Type": "application/json; charset=utf-8",
     });
     let body = JSON.parse(localStorage.getItem("userName"));
     const userData = JSON.parse(body);
+
+// const currentUser: any = this.getUserDetail ? this.getUserDetail() : JSON.parse(localStorage.getItem("currentUser") || "{}");
+//   const now = new Date().toISOString();
+ 
+//   const payload = {
+    
+// universityId:currentUser?Number(currentUser.UniversityId) || currentUser.UniversityId : 0,
+// userId: currentUser? Number(currentUser.UserId) || currentUser.UserId : 0,
+   
+//     loginTime: now,
+//     logoutTime: now,
+//     sessionID:113,
+//     //sessionID: sessionId ? Number(sessionId) || sessionId : null,
+//     sessionToken: localStorage.getItem('token'),
+//     //ipAddress: window.location.hostname,
+//     browser: navigator.userAgent,
+//     location: currentUser?.LocationName,
+//    // roleId: 2,
+//     //moduleId: 23,
+   
+//     activityType: "LOG OUT",
+//     activityDescription: "User logged out",
+//     pageUrl: window.location.href,
+//     activityTime: now
+//   };
+ 
+//   console.log("Logout Payload:", payload);
+ 
+//   this.logActivity(payload).subscribe({
+//     next: (res: any) => {
+//       console.log("Logout activity logged successfully", res);
+//     },
+//     error: (err: any) => {
+//       console.error("Logout activity log failed", err);
+//     }
+//   });
+
+
     const url =
       environment.commonUrl +
       "/api/Account/Login?username=" +
       userData.userName +
       "&password=" +
       userData.password;
-    return this.httpClient.post(url, body, { headers }).pipe(
-      catchError((err) => {
-        if (err instanceof HttpErrorResponse) {
-          if (err.status === 200) {
-            const responseText = err.error.text;
-            try {
-              const decodedToken = jwt_decode(responseText);
-              localStorage.removeItem("currentUser");
-              localStorage.removeItem("profile");
-              localStorage.removeItem('mineSearch');
-              localStorage.removeItem("RfsUnivId");
-              localStorage.clear();
-              this.showLoader = false;
-              this.router.navigate(["/auth/login"]);
-              return of(decodedToken);
-            } catch (e) {
-              console.error(e);
-              return throwError("Failed to decode JWT");
-            }
-          } else {
-            console.error(`HTTP Error: ${err.status}`);
-            return throwError(`HTTP Error: ${err.status}`);
-          }
-        } else {
-          console.error("An error occurred:", err);
-          return throwError("An error occurred while processing the request");
+    return this.httpClient.post(url, body, {
+  headers,
+  responseType: 'text' as 'json'
+}).pipe(
+ 
+  mergeMap((res: any) => {
+ 
+    try {
+ 
+      let token = '';
+ 
+      try {
+        const parsed = JSON.parse(res);
+ 
+        token = parsed.token;
+ 
+        if (parsed.sessionId) {
+          localStorage.setItem("sessionId", parsed.sessionId);
         }
-      })
-    );
-  }
+ 
+      } catch {
+        token = res;
+      }
+ 
+      const decodedToken = jwt_decode(token);
+ 
+      localStorage.removeItem("currentUser");
+      localStorage.removeItem("profile");
+      localStorage.removeItem("mineSearch");
+      localStorage.removeItem("RfsUnivId");
+      localStorage.removeItem("sessionId");
+      localStorage.removeItem("token");
+ 
+      localStorage.clear();
+ 
+      this.showLoader = false;
+ 
+      this.router.navigate(["/auth/login"]);
+ 
+      return of(decodedToken);
+ 
+    } catch (e) {
+ 
+      console.error(e);
+ 
+      localStorage.clear();
+ 
+      this.router.navigate(["/auth/login"]);
+ 
+      return throwError(() => "Logout failed");
+    }
+ 
+  }),
+  );
+}
 
 
+// logActivity(activity: any) {
+//     const url = environment.commonUrl + '/api/User/LogUserActivity';
+//     return this.httpClient.post(url, activity, this.jwt()).pipe(map((res) => res));
+//   }
 
   getProfileObs(): any {
     const role = localStorage.getItem("profile");
@@ -204,13 +432,6 @@ export class AuthService {
     const url = environment.commonUrl +"/api/Master/GetRoles?universityId=" +UniversityId +"&UserId=" +UserId;
     return this.httpClient.get(url, this.jwt()).pipe(map((res) => res));
   }
-
- GetPopup(universityId: number, roleId: number, loginUserId: number){
-   const url=environment.commonUrl+"/api/Account/GetUniversityPlanExpiryAlerts?universityId="+universityId+"&roleId="+roleId+"&loginUserId="+loginUserId;
-          return this.httpClient.get(url, this.jwt()).pipe(map((res) => res)); 
-  }
-
- 
 
   // To get login user details
   getUserDetail(): any {
@@ -311,5 +532,16 @@ export class AuthService {
         let url=environment.commonUrl+"/api/Account/GetUnivSubscriptionModuleCheck?universityId="+univId+"&roleId="+roleId+"&loginUserId="+userId;
         return this.httpClient.get(url,this.jwt()).pipe(map((res) => res))
        }
+
+       getUnivSubcripModuleConsolidated(univId:any){
+        let url=environment.commonUrl+"/api/Account/GetUnivSubcripModuleConsolidated?universityId="+univId;
+        return this.httpClient.get(url,this.jwt()).pipe(map((res) => res))
+       }
+
+        //Get file path for upload
+               GetPath(universityId,userId,documentTypeId){
+                 const url=environment.commonUrl+"/api/Master/GetFilePathForUpload?universityId="+universityId+"&userId="+userId+"&documentTypeId="+documentTypeId;
+                 return this.httpClient.get(url,this.jwt()).pipe(map((res) => res))
+               }
 
 }

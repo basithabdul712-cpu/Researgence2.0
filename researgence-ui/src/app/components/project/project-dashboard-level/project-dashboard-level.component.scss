@@ -57,16 +57,16 @@ display: none;
     top: 12px;
   }
   
-  .main_score::after {
-    content: '';
-    display: block;
-    width: 60px;
-    height: 60px;
-    background: url(../../../../assets/given/img/crore-icon.png) no-repeat;
-    position: absolute;
-    right: -55px;
-    top: 12px;
-  }
+  // .main_score::after {
+  //   content: '';
+  //   display: block;
+  //   width: 60px;
+  //   height: 60px;
+  //   background: url(../../../../assets/given/img/crore-icon.png) no-repeat;
+  //   position: absolute;
+  //   right: -55px;
+  //   top: 12px;
+  // }
 
   .incremental-counter.main_score {
     width: fit-content;
@@ -99,3 +99,68 @@ display: none;
 .other-score li a{
   width: 160px !important;
 }
+
+.opensideBar {
+  padding-left: 250px;
+  margin-left: 0px;
+}
+
+/* ------- RUPEE ICON LEFT ------- */
+// .main_score::before {
+//   content: '';
+//   width: 60px;
+//   height: 60px;
+//   background: url(../../../../../../assets/given/img/rupee-icon-white.png)
+//     no-repeat center center / contain;
+//   position: absolute;
+//   left: -65px;
+//   top: 5px;
+// }
+
+/* ------- MAIN NUMBER WRAPPER ------- */
+.incremental-counter.main_score {
+  width: fit-content;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.number-inline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ------- DIGIT BOXES ------- */
+.number-inline .digit-box {
+  background: linear-gradient(
+    180deg,
+    rgba(124, 127, 8, 1) 0%,
+    rgba(176, 179, 44, 1) 100%
+  );
+  border: 1px solid #8c9534;
+  border-radius: 6px;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 76px;
+  width: 60px;
+  margin: 0 5px;
+
+  font-size: 56px;
+  font-weight: 700;
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.65);
+}
+
+/* suffix like 'Cr' */
+.suffix {
+  font-size: 56px;
+  // font-weight: 700;
+  color: #fff;
+  margin-left: 10px;
+}
+
+

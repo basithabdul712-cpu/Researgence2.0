@@ -3,7 +3,7 @@ import { Injectable, NgZone } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { HttpHeaders } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
-import { map, catchError, retry } from 'rxjs/operators';
+import { map, catchError, retry, shareReplay } from 'rxjs/operators';
 import { DocCount,Faculty,DataModels ,FacultyList, Article, dashboardModel, DailyFeeder} from '../../shared/model/data.models';
 import { Observable, throwError } from 'rxjs';
 import { Publication } from './faculties-detail/publication';
@@ -40,16 +40,15 @@ export class FacultiesService {
         return throwError(
         'Something bad happened; please try again later.');
     };   
-                                 //  ---------- clienturl-------------                       
+    
+             //  ---------- clienturl-------------                       
 
-           GetDashboard(UniversityId,RoleId,Userid){
-          
+           GetDashboard(UniversityId,RoleId,Userid){        
            const url=environment.commonUrl+"/api/Home/GetDashboard?UniversityId="+UniversityId+"&RoleId="+RoleId+"&LoginUserid="+Userid;          
-           return this.http.get(url, this.jwt()).pipe(map((res) => res))         
-          
+           return this.http.get(url, this.jwt()).pipe(map((res) => res))                  
            }
-           GetPubFacultyList(universityId,roleId,loginUserId) {
 
+           GetPubFacultyList(universityId,roleId,loginUserId) {
              const url=environment.commonUrl+"/api/Researcher/GetResearcherList?universityId="+universityId+"&roleId="+roleId+"&loginUserId="+loginUserId;         
              return this.http.get(url, this.jwt()).pipe(catchError(this.error));       
              // map((res) => res))          
@@ -68,15 +67,47 @@ export class FacultiesService {
             return this.http.get<any>(url, { observe: 'response' }); 
           }
 
-         researcherPublicationDetails(UniversityId,id,roleId,loginUserId) {
-          const url=environment.commonUrl+"/api/Researcher/GetResearcherPublications?universityId="+UniversityId+"&userId="+id +"&LoginUserRoleId="+roleId+"&loginUserId="+loginUserId;
+        //  researcherPublicationDetails(UniversityId,id,roleId,loginUserId) {
+        //   const url=environment.commonUrl+"/api/Researcher/GetResearcherPublications?universityId="+UniversityId+"&userId="+id +"&LoginUserRoleId="+roleId+"&loginUserId="+loginUserId;
+        //         // return this.http.get(url, this.jwt()).pipe(
+        //         //   map((res) => res),
+        //         //   catchError(this.handleError)
+        //         // );
+        //         return this.http.get<any>(url, { observe: 'response' });
+        //       }
+
+
+        /* Incentive Container  */
+               researcherPublicationDetails(UniversityId,id,roleId,loginUserId) {
+          const url=environment.commonUrl+"/api/Researcher/GetResearcherPublicationsWithIncentive?universityId="+UniversityId+"&userId="+id +"&LoginUserRoleId="+roleId+"&loginUserId="+loginUserId;
                 // return this.http.get(url, this.jwt()).pipe(
                 //   map((res) => res),
                 //   catchError(this.handleError)
                 // );
-                return this.http.get<any>(url, { observe: 'response' }); 
+                return this.http.get<any>(url, { observe: 'response' });
               }
+               getIncentive(UniversityId,id,roleId,loginUserId) {
+          const url=environment.commonUrl+"/api/Researcher/GetPublicationCntByInHouseWithIncentive?universityId="+UniversityId+"&userId="+id +"&LoginUserRoleId="+roleId+"&loginUserId="+loginUserId;
+                // return this.http.get(url, this.jwt()).pipe(
+                //   map((res) => res),
+                //   catchError(this.handleError)
+                // );
+                return this.http.get<any>(url, { observe: 'response' });
+              }
+              acceptRaisePubResearchIncentive(researgencePubID, univEmployeeID, universityId, acceptedAmount, comment: string) {
+                      const encodedComment = encodeURIComponent(comment || '');
+                      const url = environment.commonUrl + "/api/Researcher/AcceptRaisePubResearchIncentive?researgencePubID=" + researgencePubID
+                        + "&univEmployeeID=" + univEmployeeID
+                        + "&universityId=" + universityId
+                        + "&acceptedAmount=" + acceptedAmount
+                        + "&comment=" + encodedComment;
+ 
+                      // The backend expects a POST; send an empty body and include auth headers via jwt()
+                      return this.http.post(url, {}, this.jwt()).pipe(map((res) => res));
+                    }
               
+                    /* Incentive Container  */
+
         GetArticleRecords(UniversityId,id:any){
           const url=environment.commonUrl+"/api/Researcher/GetResearcherArticleCounts?UniversityId="+UniversityId+"&AuthorId="+id;
           return this.http.get(url,this.jwt()).pipe(map((res) => res))
@@ -316,11 +347,64 @@ export class FacultiesService {
         }
          
         //facultycompare list
-       
+        
+     GetPublicationsIncentives(univId,empId){
+           const url=environment.commonUrl+"/api/Researcher/GetPublicationsIncentives?universityId="+univId+"&employeeId="+empId;
+           return this.http.get(url,this.jwt()).pipe(map((res)=>res))
+         }
+       ResearchIncentives(univId,loginUserId,roleId){
+          const url=environment.commonUrl+"/api/Researcher/ResearchIncentives?universityId="+univId+"&userId="+loginUserId+"&LoginUserRoleId="+roleId;
+           return this.http.get(url,this.jwt()).pipe(map((res)=>res))
+         }
         ResearcherCompare(data:any){
           const url=environment.commonUrl+"/api/Researcher/PostResearcherCompareWithPubMetrics";
           return this.http.post(url,data,this.jwt()).pipe(map((res) => res))
           }
+          
+          // report for prs kra
+        GetPRSKRAEligiblityList(univId,roleId,userId,location,school,institute,department,deptgrpId){
+          let url=environment.commonUrl+"/api/Report/GetPRSKRAEligiblityList?UniversityId="+univId+"&RoleId="+roleId+"&LoginUserId="+userId;
+           if(location!=null||location!=undefined){
+            url = url+"&Locationid="+location;
+           }
+           if(school!=null||school!=undefined){
+            url = url+"&SchoolId="+school;
+           }
+           if(institute!=null||institute!=undefined){
+            url = url+"&InstituteId="+institute;
+           }
+           if(department!=null||department!=undefined){
+            url = url+"&DepartmentId="+department;
+           }
+           if(deptgrpId!=null||deptgrpId!=undefined){
+            url = url+"&DepartmentGroupId="+deptgrpId;
+           }
+    
+          return this.http.get(url,this.jwt()).pipe(map((res) => res))
+        }
+ 
+        //  API for prs-kra-scoring
+         GetPRSKRAScoring(univId,roleId,userId,location,school,institute,department,deptgrpId){
+          let url=environment.commonUrl+"/api/Report/GetPRSKRAScoring?UniversityId="+univId+"&RoleId="+roleId+"&LoginUserId="+userId;
+           if(location!=null||location!=undefined){
+            url = url+"&Locationid="+location;
+           }
+           if(school!=null||school!=undefined){
+            url = url+"&SchoolId="+school;
+           }
+           if(institute!=null||institute!=undefined){
+            url = url+"&InstituteId="+institute;
+           }
+           if(department!=null||department!=undefined){
+            url = url+"&DepartmentId="+department;
+           }
+           if(deptgrpId!=null||deptgrpId!=undefined){
+            url = url+"&DepartmentGroupId="+deptgrpId;
+           }
+    
+          return this.http.get(url,this.jwt()).pipe(map((res) => res))
+        } 
+          
 
           filterResearchTimeLine(data:any){
             const url=environment.commonUrl+"/api/Researcher/PostResearcherlistWithTimeline";
@@ -423,8 +507,6 @@ export class FacultiesService {
           return this.http.get(url,this.jwt()).pipe(map((res) => res))
         }
 
-        
-
         // List of project
         getProjectList(univId,userId,roleId){
           const url=environment.commonUrl+"/api/Projects/GetRFSProjectCreatedList?universityId="+univId+"&loginUserId="+userId+"&LoginUserRoleId="+roleId;
@@ -520,50 +602,6 @@ export class FacultiesService {
           return this.http.get(url,this.jwt()).pipe(map((res) => res))
         }
 
-         getPsr(univid,roleid,userid,locationid,schoolid,instituteid,deptid,groupId){
- 
-          let url=environment.commonUrl+"/api/Report/GetPRSKRAEligiblityList?UniversityId="+univid+"&RoleId="+roleid+"&LoginUserId="+userid;
-          if(locationid!=null||locationid!=null){
-            url=url+"&Locationid="+locationid;
-          }
-          if(schoolid!=null||schoolid!=undefined){
-            url=url+"&SchoolId="+schoolid;
-          }
-          if(instituteid!=null||instituteid!=undefined){
-            url=url+"&InstituteId="+instituteid;
-          }
-          if(deptid!=null||deptid!=undefined){
-            url=url+"&DepartmentId="+deptid;
-          }
-          if(groupId!=null||groupId!=undefined){
-            url=url+"&DepartmentGroupId="+groupId;
-          }
-          return this.http.get(url,this.jwt()).pipe(map((res) => res))
-        }
- 
-
-            getKsa(univid,roleid,userid,locationid,schoolid,instituteid,deptid,groupId){
- 
-          let url=environment.commonUrl+"/api/Report/GetPRSKRAEligiblityList?UniversityId="+univid+"&RoleId="+roleid+"&LoginUserId="+userid;
-          if(locationid!=null||locationid!=null){
-            url=url+"&Locationid="+locationid;
-          }
-          if(schoolid!=null||schoolid!=undefined){
-            url=url+"&SchoolId="+schoolid;
-          }
-          if(instituteid!=null||instituteid!=undefined){
-            url=url+"&InstituteId="+instituteid;
-          }
-          if(deptid!=null||deptid!=undefined){
-            url=url+"&DepartmentId="+deptid;
-          }
-          if(groupId!=null||groupId!=undefined){
-            url=url+"&DepartmentGroupId="+groupId;
-          }
-          return this.http.get(url,this.jwt()).pipe(map((res) => res))
-        }
-
- 
         // piechart and barchart
         getArticlechart(univId,userId,roleId,loginUserId){
           const url=environment.commonUrl+"/api/Researcher/GetPublicationCntByArticleType?universityId="+univId+"&userId="+userId+"&LoginUserRoleId="+roleId+"&loginUserId="+loginUserId;
@@ -844,5 +882,47 @@ export class FacultiesService {
       let url= environment.commonUrl+"/api/Patent/GetPatentByApplicationNumber?ApplicationNumber="+appNo;
       return this.http.get(url,this.jwt()).pipe(map((res) => res));
     }
+
+    // ------------------- SUBSCRIPTION REMINDER / ALERTS -------------------
+
+    // 🔹 For Client (Part A)
+    GetUniversityPlanExpiryAlerts(univId, roleId, loginUserId) {
+      const url = environment.commonUrl + 
+        "/api/Account/GetUniversityPlanExpiryAlerts?universityId=" + univId +
+        "&roleId=" + roleId + 
+        "&loginUserId=" + loginUserId;
+
+      return this.http.get(url, this.jwt()).pipe(
+        map((res) => res),
+        catchError(this.handleError)
+      );
+    }
+
+    // 🔹 For Super Admin (Part B - Summary)
+    GetUniversityPlanExpirySummary(roleId, loginUserId) {
+      const url = environment.commonUrl + 
+        "/api/Account/GetUniversityPlanExpirySummary?roleId=" + roleId +
+        "&loginUserId=" + loginUserId;
+
+      return this.http.get(url, this.jwt()).pipe(
+        map((res) => res),
+        catchError(this.handleError)
+      );
+    }
+
+    getSummarylist(roleId,userId){
+          const url=environment.commonUrl+"/api/Account/GetUniversityPlanExpiryAlerts?userid="+userId+"&loginUserId="+userId+"&LoginUserRoleId="+roleId;
+          return this.http.get(url,this.jwt()).pipe(map((res) => res))
+        }
+          getSummary(roleId,userId){
+          const url=environment.commonUrl+"/api/Account/GetUniversityPlanExpirySummary?userid="+userId+"&loginUserId="+userId+"&LoginUserRoleId="+roleId;
+          return this.http.get(url,this.jwt()).pipe(map((res) => res))
+        }
+        getuseruploadedPDFList(roleId, loginUserId, universityId) {
+    const url = environment.commonUrl + "/api/Master/GetUserUploadedPDFList?roleId=" + roleId + "&loginUserId=" + loginUserId + "&universityId=" + universityId;
+    return this.http.get<any[]>(url, this.jwt()).pipe(map((res) => res));
+  }
+
+
 
 }

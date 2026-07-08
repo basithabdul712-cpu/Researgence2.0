@@ -64,11 +64,11 @@ export class PatentMineComponent implements OnInit {
     this.Name=this.user['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
     this.universityName=this.user.University;
     this.userId=this.user.UserId;
-    this.authService.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
-    this.role=x;
+    // this.authService.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
+    this.role=JSON.parse(localStorage.getItem('RoleSelection'));
      const data=this.role.filter(item=> item.roleId==this.roleId);
     this.roleName=data[0].roleName;
-  })
+  // })
     this.menuService.isMenuOpen$.subscribe(isOpen => {
       this.isMenuOpen = isOpen;
   });
@@ -252,7 +252,7 @@ export class PatentMineComponent implements OnInit {
        }));
      }
   
-   exportexcel(){
+exportexcel(){
     let str = JSON.stringify(this.excelList);  
     str = str.replace(/\"patentId\":/g, "\"Patent ID\":");
     str = str.replace(/\"applicationNumber\":/g, "\"Application Number\":");
@@ -270,9 +270,13 @@ export class PatentMineComponent implements OnInit {
     str = str.replace(/\"domain\":/g, "\"Domain\":");
     str = str.replace(/\"patentStageLifeCycle\":/g, "\"Patent Stage Life Cycle\":");
     str = str.replace(/\"technologAreas\":/g, "\"Technology Area\":");
+    str = str.replace(/\"ferIssuedDate\":/g, "\"FERIssuedDate\":");
+    str = str.replace(/\"ferReplyDate\":/g, "\"FERReplyDate\":");
+    str = str.replace(/\"hearingNoticeDate\":/g, "\"HearingNoticeDate\":");
+    str = str.replace(/\"grantDate\":/g, "\"GrantDate\":");
     this.excelList = JSON.parse(str);
     this.excelList.forEach((x) => {
-      delete x.rowNumber;delete x.isInHouse;delete x.inventors;delete x.applicants;delete x.ferIssuedDate;delete x.ferReplyDate;delete x.hearingNoticeDate;delete x.grantDate;delete x.patentCountryId;
+      delete x.rowNumber;delete x.isInHouse;delete x.inventors;delete x.applicants;delete x.patentCountryId;
       delete x.correspondance;delete x.patentApplicantTypeId;delete x.patentApplicantTypeName;delete x.patentOfficeId;  
     });
     this.excel.exportAsExcelFile(this.excelList, "Patent_Mine");

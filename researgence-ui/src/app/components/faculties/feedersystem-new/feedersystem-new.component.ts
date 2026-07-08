@@ -227,7 +227,7 @@ export class FeedersystemNewComponent implements OnInit {
   maxDate: Date = new Date(this.currentYear,11,31);
   toYear:number;
   tempfromYear:string|null=null;
-
+ isInstituteSelected: Boolean[] = []
   constructor(public facService: FacultiesService, private menuService: MenuService, private router: Router, private route: ActivatedRoute,
     private fb: FormBuilder, private modalService: NgbModal, private datePipe: DatePipe, private authservice: AuthService, private clientservice: AdminclientService) {
 
@@ -253,7 +253,12 @@ export class FeedersystemNewComponent implements OnInit {
       correspondingAuthor: [''],
     });
   }
-
+pHomeSchoolDrop = false;
+ipHomeDeptDrop = false;
+ipHomeInstDrop = false;
+fillHomeSchool: any[] = [];
+fillHomeDept: any[] = [];
+fillHomeInst: any[] = [];
   ngOnInit() {
 
         this.route.params.subscribe(params => {    
@@ -266,12 +271,12 @@ export class FeedersystemNewComponent implements OnInit {
     this.roleId = this.authservice.getProfileObs();
     this.user = this.authservice.getUserDetail();
     this.Name=this.user['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
-    this.authservice.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
-      this.role=x;
-      const data=this.role.filter(item=> item.roleId==this.roleId);
-      this.roleName=data[0].roleName;
+    // this.authservice.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
+      this.role=JSON.parse(localStorage.getItem('RoleSelection'));
+      const dataRole=this.role.filter(item=> item.roleId==this.roleId);
+      this.roleName=dataRole[0].roleName;
       console.log(this.roleName)
-      })
+      // })
   
     this.route.paramMap.subscribe(paramMap => {
       console.log(paramMap);
@@ -1539,7 +1544,48 @@ export class FeedersystemNewComponent implements OnInit {
         this.allowedAuthorText=2;   
         this.enableEdit=false;
       }
-
+validateAddHome(f: any, i: any) {
+      // Required fields: author(fullName), countryName, stateName, locationName, schoolName (if applicable), instituteName, departmentName
+      if (!f || typeof f !== 'object') {
+        alert('No author data available');
+        return;
+      }
+      if (!f.fullName || (typeof f.fullName === 'string' && f.fullName.trim() === '')) {
+        alert('Author is mandatory');
+        return;
+      }
+      if (!f.countryName || (typeof f.countryName === 'string' && f.countryName.trim() === '')) {
+        alert('Country is mandatory');
+        return;
+      }
+      if (!f.stateName || (typeof f.stateName === 'string' && f.stateName.trim() === '')) {
+        alert('State is mandatory');
+        return;
+      }
+      if (!f.locationName || (typeof f.locationName === 'string' && f.locationName.trim() === '')) {
+        alert('Location is mandatory');
+        return;
+      }
+      // If school selection is applicable for this feeder, validate
+      if (f.schoolEnable !== false) {
+        if (!f.schoolName || (typeof f.schoolName === 'string' && f.schoolName.trim() === '')) {
+          alert('School is mandatory');
+          return;
+        }
+      }
+      if (!f.instituteName || (typeof f.instituteName === 'string' && f.instituteName.trim() === '')) {
+        alert('Institute is mandatory');
+        return;
+      }
+      if (!f.departmentName || (typeof f.departmentName === 'string' && f.departmentName.trim() === '')) {
+        alert('Department is mandatory');
+        return;
+      }
+ 
+      // All validations passed — proceed with existing add flow
+      this.addNewDetails('home');
+    }
+ 
   newEdit(val){
       console.log(val);
       this.feeders=[];
@@ -1949,4 +1995,49 @@ export class FeedersystemNewComponent implements OnInit {
       
      }
 
+     SearchHomeDepartment(event, i) {
+    if (event == "" || event == null) {
+      // this.ipHomeDeptDrop = true;
+      // this.feeders[i].departmentName = "";
+      this.fillHomeDept = this.layerDept;
+      this.ipHomeDeptDrop = this.fillHomeDept?.length > 0;
+      this.feeders[i].departmentName = "";
+    } else {
+      this.fillHomeDept = this.layerDept.filter(x => x && x.toLowerCase().includes(event.toLowerCase()));
+      this.ipHomeDeptDrop = this.fillHomeDept.length > 0;
+      this.feeders[i].departmentName = event;
+     
+    }
+  }
+ 
+  onSelectHomeDepartment(name, i) {
+    this.ipHomeDeptDrop = false;
+    this.feeders[i].departmentName = name;
+    if ((this as any).baseDeptfilter) {
+      (this as any).baseDeptfilter(name, i);
+    }
+  }
+ 
+  SearchHomeInstitute(event, i) {
+    if (event == "" || event == null) {
+      this.ipHomeInstDrop = true;
+      this.feeders[i].instituteName = "";
+      this.fillHomeInst = this.layerIns;
+    } else {
+      this.fillHomeInst = this.layerIns.filter(x => x && x.toLowerCase().includes(event.toLowerCase()));
+      this.ipHomeInstDrop = true;
+      this.feeders[i].instituteName = event;
+       this.isInstituteSelected[i] = false;
+    }
+  }
+ 
+  onSelectHomeInstitute(name, i) {
+    this.ipHomeInstDrop = false;
+    this.feeders[i].instituteName = name;
+    this.isInstituteSelected[i] = true;
+    if ((this as any).baseInstfilter) {
+      (this as any).baseInstfilter(name, i);
+    }
+  }
+     
 }

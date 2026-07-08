@@ -64,6 +64,7 @@ export class PublicationDashboardComponent implements OnInit {
   @Input() digits: any | 'auto' = 'auto';
   @Input() endCounterValue: number = 0;
   numbers: number[] = [];
+  // moduleList: any;
   
     constructor(private menuService: MenuService, private service: FacultiesService,private renderer: Renderer2,
     private http: HttpClient,private datePipe: DatePipe,private elementRef: ElementRef,
@@ -81,12 +82,16 @@ export class PublicationDashboardComponent implements OnInit {
           this.roleId=this.authService.getProfileObs();
           this.universityName= this.userDetail.University;
           this.Name=this.userDetail['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
-          this.authService.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
-          this.role=x;
+          // this.authService.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
+            this.role=JSON.parse(localStorage.getItem('RoleSelection'));
           console.log(this.role);     
           const data=this.role.filter(item=> item.roleId==this.roleId);
           this.roleName=data[0].roleName;
-        })
+          // const moduleData = JSON.parse(localStorage.getItem('UnivSubcripModuleConsolidated'));
+          // this.moduleList = moduleData?.univModuleCheck || [];
+          // console.log("Module List:", this.moduleList);
+          // this. sendActivityLog("LOGIN");
+        // })
 
          this.service.getProfileDashboardCount(this.userDetail.UniversityId,this.roleId,this.userDetail.UserId,this.levelId,this.locationid,this.schoolid,this.instituteid,this.deptid,null).subscribe(x=>{
           console.log(x);
@@ -289,5 +294,92 @@ export class PublicationDashboardComponent implements OnInit {
                        }
                    }
                }
+               
+//                sendActivityLog(activityType: string) {
+
+//   try {
+
+//     const currentUser: any = this.authService.getUserDetail();
+//     const now = new Date().toISOString();
+
+
+// // determine moduleId dynamically from moduleList (use fallback 1 for Publications)
+
+//     let moduleId = 0;
+
+//     if (this.moduleList?.length) {
+//       const module = this.moduleList.find(
+//         (m: any) => m.moduleName === 'Publications' && m.isApplicable === "True"
+//       );
+
+//       if (module) {
+//         moduleId = +module.moduleId;
+//       }
+//     }
+
+//     console.log("Selected ModuleId:", moduleId);
+
+
+// const payload = {
+
+//   roleId: this.roleId ? Number(this.roleId) : 0,
+// universityId:currentUser?Number(currentUser.UniversityId) || currentUser.UniversityId : 0,
+// userId: currentUser? Number(currentUser.UserId) || currentUser.UserId : 0,
+
+  
+
+//   loginTime: now,
+
+//   //logoutTime: now,
+// // sessionID: sessionId ? Number(sessionId) || sessionId : null,
+//   sessionToken: localStorage.getItem('token'),
+
+//   //ipAddress: '127.0.0.1',
+
+//   browser: navigator.userAgent ,
+
+//   location: currentUser?.LocationName ,
+
+//   isActive: true,
+
+//   sessionID: 1236,
+
+
+
+//   moduleId: moduleId,
+
+ 
+
+//   activityType: 'ACTIVITY',
+
+//   activityDescription: activityType === "LOGIN" ? "User logged in" : "User activity",
+
+//   pageUrl: window.location.href ,
+
+//   activityTime: now
+
+// };
+
+//     console.log("User Activity Payload:", payload);
+
+//     // Call API when backend gives endpoint
+
+//     this.authService.logActivity(payload).subscribe({
+
+//       next: (res: any) => {
+//         console.log("Activity saved successfully", res);
+//       },
+
+//       error: (err: any) => {
+//         console.error("Activity log failed", err);
+//       }
+
+//     });
+
+//   } catch (error) {
+//     console.error("Activity log error:", error);
+//   }
+
+// }
 
  }

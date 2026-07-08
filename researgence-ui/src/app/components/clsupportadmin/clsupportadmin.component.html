@@ -99,7 +99,7 @@
                 </div>
                 <div class="col-lg-4">
                   <input autocomplete="off" type="text" placeholder="From Year" class="form-control" style="height: 39px; border-radius: 5px; border: #ccc 1px solid;" bsDatepicker [(ngModel)]="tempfromYear" [(bsValue)]="fromYear"
-                  [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }" >     
+                  [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }" [readonly]="true">     
                   </div>
                   <div class="col-lg-5">
                     <select class="form-select time-drop" style="width: 96%;" [(ngModel)]="monthFrom">

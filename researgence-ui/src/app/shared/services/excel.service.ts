@@ -421,10 +421,10 @@ export class ExcelExportService {
             });
 
             // ---- Row Heights ----
-            worksheet.getRow(1).height = 21;
-            worksheet.getRow(2).height = 45;
+            worksheet.getRow(1).height = 30;
+            worksheet.getRow(2).height = 30;
             for (let i = 3; i <= worksheet.rowCount; i++) {
-                worksheet.getRow(i).height = 45;
+                worksheet.getRow(i).height = 30;
             }
 
             // ---- Column Widths ----

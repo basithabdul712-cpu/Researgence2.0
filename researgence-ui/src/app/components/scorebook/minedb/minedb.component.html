@@ -172,7 +172,7 @@
                 <tr>
                   <td class="column-label" ><label>From</label></td>
                   <td  class="newone"><input type="text" placeholder="Year" class="form-control" style="height: 39px; border-radius: 5px; border: #ccc 1px solid;" bsDatepicker [(ngModel)]="tempfromYear" [(bsValue)]="fromYear"
-                    [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }">
+                    [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }" [readonly]="true">
                   </td>
                   <td class="newtd">
                    
@@ -183,7 +183,7 @@
                     </select></td>
                   <td class="column-label2"><label>To</label></td>
                   <td class="newone"><input class="form-control" placeholder="Year" type="text" style="height: 39px; border-radius: 5px; border: #ccc 1px solid;"  bsDatepicker [(ngModel)]="temptoYear" [(bsValue)]="toYear"
-                    [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }">
+                    [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }" [readonly]="true">
                   </td>
                   <td class="newtd">
                     <select class="form-select time-drop" style="width: 96%;"  name="pubDateMonthto" [(ngModel)]="pubDateMonthto">
@@ -220,7 +220,7 @@
                       <input type="radio" id="inlineRadio1" [(ngModel)]="andorType" value="AND" name="radioInline" checked="">
                       <label for="inlineRadio1"> And</label>
                     </a>
-                    <a class="radio radio-inline" style="margin-left: 20px;">
+                    <a class="radio radio-info radio-inline" style="margin-left: 20px;">
                       <input type="radio" id="inlineRadio2"[(ngModel)]="andorType" value="OR" name="radioInline">
                       <label for="inlineRadio2"> Or </label>
                     </a></td>
@@ -251,11 +251,11 @@
                         </label>
                       </div></div></td>
                         <td ><a class="radio radio-info radio-inline">
-                            <input type="radio" id="inlineRadio3" [(ngModel)]="andorTypeJournal" value="AND" name="radioInline" checked="">
+                            <input type="radio" id="inlineRadio3" [(ngModel)]="andorTypeJournal" value="AND" name="radioInline1" checked="">
                             <label for="inlineRadio3"> And</label>
                           </a>
-                          <a class="radio radio-inline" style="margin-left: 20px;">
-                            <input type="radio" id="inlineRadio4"[(ngModel)]="andorTypeJournal" value="OR" name="radioInline">
+                          <a class="radio radio-info radio-inline" style="margin-left: 20px;">
+                            <input type="radio" id="inlineRadio4"[(ngModel)]="andorTypeJournal" value="OR" name="radioInline1">
                             <label for="inlineRadio4"> Or </label>
                           </a></td>
                       </tr>

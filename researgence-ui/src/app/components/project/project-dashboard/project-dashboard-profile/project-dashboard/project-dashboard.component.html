@@ -3,7 +3,7 @@
         <div class="row">
       <div class="alert alert-dismissible alert-info" style="background-color: #ececec;color: #000000;border:none;text-align: right;font-size: 12px;padding: 5px;padding-right: 35px;">
         <button type="button" style="border:none" class="close" data-dismiss="alert"><i class="fa fa-remove"></i></button>
-        Currently logged in as VALIAPARAMPIL JOSEPH SEBASTIAN(Management) </div>
+        Currently logged in as {{Name}}({{roleName}}) </div>
       </div>
     </div>
  
@@ -19,7 +19,15 @@
                                       <h3 style="margin-top: 60px; margin-bottom: 30px;color: #fff;">Projects</h3>
                                   <div class="incremental-counter main_score" >
                                   <ng-container *ngIf="digits && endCounterValue">
-                                    <div class="num" *ngFor="let num of numbers">{{ num }}</div>
+                                    <!-- <div class="num" *ngFor="let num of numbers">{{ num }}</div> -->
+                                     <div class="number-inline">
+                                        <span class="digit-box" *ngFor="let char of formattedDisplayChars">
+                                          {{ char }}
+                                        </span>
+                              
+                                        <!-- Suffix (K, M, Cr) without box -->
+                                        <span class="suffix">{{ formattedSuffix }}</span>
+                                     </div>
                                   </ng-container>
                                   </div>		
                                   </div>
@@ -67,7 +75,15 @@
                                 <h3 style="margin-top: 60px; margin-bottom: 30px;color: #fff;">Projects</h3>
                                 <div class="incremental-counter main_score" >
                                   <ng-container *ngIf="digits && endCounterValue">
-                                  <div class="num" *ngFor="let num of numbers">{{ num }}</div>
+                                  <!-- <div class="num" *ngFor="let num of numbers">{{ num }}</div> -->
+                                   <div class="number-inline">
+                                      <span class="digit-box" *ngFor="let char of formattedDisplayChars">
+                                        {{ char }}
+                                      </span>
+                            
+                                      <!-- Suffix (K, M, Cr) without box -->
+                                      <span class="suffix">{{ formattedSuffix }}</span>
+                                   </div>
                                   </ng-container>
                                 </div>		
                               </div>
@@ -116,7 +132,15 @@
                               <h3 style="margin-top: 60px; margin-bottom: 30px;color: #fff;">Projects</h3>
                               <div class="incremental-counter main_score" >
                                 <ng-container *ngIf="digits && endCounterValue">
-                                <div class="num" *ngFor="let num of numbers">{{ num }}</div>
+                                <!-- <div class="num" *ngFor="let num of numbers">{{ num }}</div> -->
+                                  <div class="number-inline">
+                                      <span class="digit-box" *ngFor="let char of formattedDisplayChars">
+                                        {{ char }}
+                                      </span>
+                            
+                                      <!-- Suffix (K, M, Cr) without box -->
+                                      <span class="suffix">{{ formattedSuffix }}</span>
+                                  </div>
                                 </ng-container>
                               </div>		
                             </div>
@@ -165,7 +189,15 @@
                       <h3 style="margin-top: 60px; margin-bottom: 30px;color: #fff;">Projects</h3>
                       <div class="incremental-counter main_score" >
                         <ng-container *ngIf="digits && endCounterValue">
-                        <div class="num" *ngFor="let num of numbers">{{ num }}</div>
+                        <!-- <div class="num" *ngFor="let num of numbers">{{ num }}</div> -->
+                          <div class="number-inline">
+                              <span class="digit-box" *ngFor="let char of formattedDisplayChars">
+                                {{ char }}
+                              </span>
+                    
+                              <!-- Suffix (K, M, Cr) without box -->
+                              <span class="suffix">{{ formattedSuffix }}</span>
+                          </div>
                         </ng-container>
                       </div>		
                     </div>
@@ -214,7 +246,15 @@
                       <h3 style="margin-top: 60px; margin-bottom: 30px;color: #fff;">Projects</h3>
                       <div class="incremental-counter main_score" >
                         <ng-container *ngIf="digits && endCounterValue">
-                        <div class="num" *ngFor="let num of numbers">{{ num }}</div>
+                        <!-- <div class="num" *ngFor="let num of numbers">{{ num }}</div> -->
+                          <div class="number-inline">
+                              <span class="digit-box" *ngFor="let char of formattedDisplayChars">
+                                {{ char }}
+                              </span>
+                    
+                              <!-- Suffix (K, M, Cr) without box -->
+                              <span class="suffix">{{ formattedSuffix }}</span>
+                          </div>
                         </ng-container>
                       </div>		
                     </div>
@@ -263,7 +303,15 @@
                         <h3 style="margin-top: 60px; margin-bottom: 30px;color: #fff;">Projects</h3>
                         <div class="incremental-counter main_score" >
                           <ng-container *ngIf="digits && endCounterValue">
-                          <div class="num" *ngFor="let num of numbers">{{ num }}</div>
+                          <!-- <div class="num" *ngFor="let num of numbers">{{ num }}</div> -->
+                           <div class="number-inline">
+                              <span class="digit-box" *ngFor="let char of formattedDisplayChars">
+                                {{ char }}
+                              </span>
+                    
+                              <!-- Suffix (K, M, Cr) without box -->
+                              <span class="suffix">{{ formattedSuffix }}</span>
+                           </div>
                           </ng-container>
                         </div>		
                       </div>

@@ -188,12 +188,12 @@ export class ProjectUserDetailComponent implements OnInit {
           this.Name=this.user['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
           this.userName=this.authservice.getProfileObs();
            //For rolename getting
-           this.authservice.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
-            this.role=x;
+          //  this.authservice.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
+            this.role=JSON.parse(localStorage.getItem('RoleSelection'));
             const data=this.role.filter(item=> item.roleId==this.userName);
             this.roleName=data[0].roleName;
             console.log(this.roleName)
-            }) 
+            // }) 
 
             this.route.params.subscribe(params => {     
               this.projectId=params.projectId;  
@@ -870,7 +870,7 @@ export class ProjectUserDetailComponent implements OnInit {
         this.researchArea=this.tags[0];
       }
       else{
-      this.researchArea=this.tags.join(',');
+      this.researchArea=this.tags.join(';');
       }     
     }
 
@@ -1023,7 +1023,7 @@ export class ProjectUserDetailComponent implements OnInit {
               
             this.facultyservice.addNewProject(data,this.user.UserId,this.userName).subscribe(x=>{
               console.log("Data save suceessfully");
-              this.router.navigate(['/Home']);
+              this.router.navigate(['/Project/added/list']);
              });      
            });
          }
@@ -1125,7 +1125,7 @@ export class ProjectUserDetailComponent implements OnInit {
         
             this.facultyservice.addNewProject(data,this.user.UserId,this.userName).subscribe(x=>{
               console.log("Data save suceessfully"); 
-              this.router.navigate(['/Home']);
+              this.router.navigate(['/Project/added/list']);
             });   
           
         }

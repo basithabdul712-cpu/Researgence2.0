@@ -160,16 +160,6 @@ GetUserList(data){
       return this.http.get(url,this.jwt()).pipe(map((res) => res))
     }
 
-    getSummary(roleId,userId){
-          const url=environment.commonUrl+"/api/Account/GetUniversityPlanExpirySummary?userid="+userId+"&loginUserId="+userId+"&LoginUserRoleId="+roleId;
-          return this.http.get(url,this.jwt()).pipe(map((res) => res))
-        }
-
-    getSummarylist(roleId,userId){
-          const url=environment.commonUrl+"/api/Account/GetUniversityPlanExpiryAlerts?userid="+userId+"&loginUserId="+userId+"&LoginUserRoleId="+roleId;
-          return this.http.get(url,this.jwt()).pipe(map((res) => res))
-        }
-
     // To view source request detail
     viewDfsSourceRequest(queueId,sourceId){
       let url=environment.commonUrl+"/api/Journal/GetDFSPubSrcForEdit?DFSPubSourceQueueId="+queueId+"&publicationSourceId="+sourceId;
@@ -293,5 +283,11 @@ GetUserList(data){
             return this.http.post(url,data,this.jwt()).pipe(map((res) => res))
           }
 
+    //       GetUniversityPlanExpiryAlerts(){
+    //     // let url=environment.commonUrl+"/api/Account/GetUniversityPlanExpirySummary?roleId="+roleId+"&loginUserId="+userId;
+    //     let url=environment.commonUrl+"/api/Account/GetUniversityPlanExpiryAlerts?roleId=6&loginUserId=12123";
+    //     return this.http.get(url,this.jwt()).pipe(map((res) => res))
+    //  }
 
-        }
+
+}

@@ -81,7 +81,23 @@ export class MonthlyBulletinComponent implements OnInit,AfterViewInit {
     {id:5,value:"https://researgence.ai/univ-assets/icon/srmist-logo.png"},
     {id:35,value:"https://researgence.ai/univ-assets/icon/shctpt-logo.png"},
     {id:45366,value:"https://researgence.ai/univ-assets/icon/bschool-logo.png"},
-    {id:2043,value:"https://researgence.ai/univ-assets/icon/dsu-logo.png"}
+    {id:2043,value:"https://researgence.ai/univ-assets/icon/dsu-logo.png"},
+
+    {id:6123,value:"https://researgence.ai/univ-assets/icon/mahindrauniversity-logo.png"},
+    {id:8132,value:"https://researgence.ai/univ-assets/icon/pccoepune-logo.png"},
+    {id:475,value:"https://researgence.ai/univ-assets/icon/adtu-logo.png"},
+    {id:8126,value:"https://researgence.ai/univ-assets/icon/tcgcrest-logo.png"},
+    {id:7723,value:"https://researgence.ai/univ-assets/icon/jainuniversity-logo.png"},
+    {id:1805,value:"https://researgence.ai/univ-assets/icon/jaipur-manipal-logo.png"},
+    {id:1199,value:"https://researgence.ai/univ-assets/icon/siu-logo.png"},
+    {id:2747,value:"https://researgence.ai/univ-assets/icon/bvuniversity-logo.png"},
+    {id:1927,value:"https://researgence.ai/univ-assets/icon/sgrru-logo.png"},
+    {id:17310,value:"https://researgence.ai/univ-assets/icon/jspmuni-logo.png"},
+    {id:26625,value:"https://researgence.ai/univ-assets/icon/mnruniversity-logo.png"},
+    {id:3,value:"https://researgence.ai/univ-assets/icon/rajalakshmi-logo.png"},
+    
+  
+  
   ];
   logoImg:string;
   showMsgScreen:boolean=false;

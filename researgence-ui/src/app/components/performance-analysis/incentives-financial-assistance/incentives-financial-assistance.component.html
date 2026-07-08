@@ -1,0 +1,256 @@
+<style>
+  /* .menu-opens {
+  padding-left: 0%;
+} */
+ 
+.menu-closeds {
+  padding-left: 260px;
+}
+/* normalize filter control alignment */
+.filter { display:flex; flex-wrap:wrap; align-items:center; }
+.filter .sort { display: flex; flex-direction: column; justify-content: flex-start; margin-top: 0 !important; align-self: center !important; }
+.custom-dropdown { display: flex; flex-direction: column; }
+.custom-dropdown label.heading_sm, .custom-dropdown .control-label { margin: 0 0 4px 0; font-weight: 600; font-size: 12px; line-height: 16px; }
+.custom-dropdown select { height: 34px; padding: 4px 8px; box-sizing: border-box; }
+.custom-dropdown > div { height: 34px; display: flex; align-items: center; padding: 0 8px; box-sizing: border-box; }
+.sort { align-items: center; }
+.budget-label { padding: 0; background: transparent; border-radius: 0; min-width: 140px; height: auto; display:flex; align-items:center; font-weight:600; color: #333; }
+</style>
+<div class="content-wrapper" [ngClass]="{'menu-opens': !isMenuOpen, 'menu-closeds': isMenuOpen}"  style="font-family: 'Red Hat Display', sans-serif; background: var(--background-white);background-size: cover;background-attachment: fixed;">
+<div class="container-fluid" [ngClass]="{'pageBlur':enableBox}">
+  <div class="row" style="margin-bottom: -23px;">
+    <div class="alert alert-dismissible alert-info" >
+      <button type="button" class="close" data-dismiss="alert" style="background: unset; top: -26%;" ><i class="fa fa-remove"></i></button>
+        Currently logged in as {{Name}}({{roleName}}) </div>
+    </div>
+    <div class="row" style="margin-left: -24px;">
+      <div class="video_bar bluebar_expand" [ngClass]="{'bluebar_expand': !isScrolled,'bluebar_collapse': isScrolled}" [ngStyle] = "{
+        'position' : stickyEnable ? 'fixed' : 'relative','padding-right':stickyEnable ? '150px':'unset'
+      }" #blueheader style="padding-left: 7px;">
+           <div class="container container-90 ">
+          <div class="row">
+         <div class="col-lg-7 col-md-7 col-sm-7 text-white" [ngStyle] = "{'margin-top' : stickyEnable ? '' : '20px'}">
+                 <h2>Welcome to Your Researgence Repository</h2>
+                 <p style="margin-top: 0;">Learn more about ROR's coverage by watching this video.</p>
+           <p><img src="https://researgence.ai/univ-assets/cssimage/help-icon.png" alt="help" width="30" style="margin-right: 15px;">For support, click <a class="link-green" href="/newrequest">here</a> to contact our team.</p>
+               </div>
+               <div class="col-lg-5 col-md-5 col-sm-5" style="margin-left: -5px;"><a class="link-green help-btn" href="/newrequest"><img src="https://researgence.ai/univ-assets/cssimage/help-icon.png" alt="help" width="20" style="margin-right: 10px;">Support</a>
+                <!-- <a href="https://www.youtube.com/watch?v=3wzpI7orqxo" target="_blank" class="video_btn mediabox"><span>Watch Video</span><img src="https://researgence.ai/univ-assets/cssimage/srp_video_cover.jpg" alt="srp video" class="head-video-cover" /></a> -->
+              </div>
+       </div>
+      </div>
+       </div>
+     </div>
+ 
+    <div class="container container-90" style="width: 2500px;">
+      <div class="content-pushed" [ngStyle] = "{'padding-top' : stickyEnable ? '170px' : '20px'}">
+       
+           
+       
+                </div>
+            
+             
+      <!-- <div class="content-pushed" [ngStyle] = "{'padding-top' : stickyEnable ? '170px' : '20px'}"> -->
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="inner-page-header gradient-box">
+              <div class="row">
+                <div class="col-lg-6">
+                  <h3 class="page_title" style="font-size: 24px;">Incentives and Financial Assistance Module for Calendar Year 2025</h3>
+                </div>
+               <div class="col-lg-6">
+                 <a   style="cursor: pointer;" class="btn-outline float-right ml-20" routerLink="/performance-analysis-dashboard">Back</a>
+  <a class="btn-outline float-right ml-20" style="cursor: pointer;" (click)="exportexcel()">Downoad</a>
+  <!-- <a class="btn-outline float-right ml-20" style="cursor: pointer;" (click)="filterRecords()">Filter</a>
+  <a class="btn-outline float-right ml" style="cursor: pointer;" (click)="clearFilter()">Clear</a> -->
+</div>
+ 
+              </div>
+            </div>
+          </div>
+        </div>
+           
+        <div class="row">
+          <div class="col-lg-12">
+              <div class="filter" style="display: flex;flex-flow: wrap;">
+               
+                <div class="sort " style="margin-right: 60px !important;" *ngIf="layerType=='3LType1'||layerType=='3LType2'||layerType=='4LType1'"> <span
+                    class="custom-dropdown">
+                    <label class="control-label heading_sm">Campus</label>
+                    <select style="width: 135px" [(ngModel)]="filterCamp" (change)="filters('loc')">
+                      <option disabled selected value="">Select Campus</option>
+                      <option value="">All Campus</option>
+                      <option *ngFor="let item of layerCampus">{{item}}</option>
+                    </select>
+                  </span> </div>
+                <div class="sort" style="margin-right: 60px !important;" *ngIf="layerType=='4LType1'||layerType=='4LType2'||layerType=='3LType3'"> <span
+                    class="custom-dropdown">
+                    <label class="control-label heading_sm">School</label>
+                    <select style="width: 135px" [(ngModel)]="filterSchool" (change)="filters('scl')">
+                      <option disabled selected value="">Select School</option>
+                      <option value="">All School</option>
+                      <option *ngFor="let item of layerSchool">{{item}}</option>
+                    </select>
+                  </span> </div>
+                <div class="sort" style="margin-right: 60px !important;"
+                  *ngIf="layerType=='2LType1'||layerType=='3LType1'||layerType=='3LType3'||layerType=='4LType1'||layerType=='4LType2'">
+                  <span class="custom-dropdown">
+                    <label class="control-label heading_sm">Institute</label>
+                    <select style="width: 135px" [(ngModel)]="filterInst" (change)="filters('inst')" (click)="filterInstClicked = true">
+                      <option disabled selected value="">Select Institute</option>
+                      <option value="">All Institute</option>
+                      <option *ngFor="let item of layerInst">{{item}}</option>
+                    </select>
+                  </span> </div>
+                <div class="sort" style="margin-right: 60px !important;"
+                  *ngIf="layerType=='2LType1'||layerType=='3LType1'||layerType=='3LType2'||layerType=='3LType3'||layerType=='2LType2'||layerType=='4LType1'||layerType=='4LType2'">
+                  <span class="custom-dropdown">
+                    <label class="control-label heading_sm">Department</label>
+                    <select style="width: 130px" [(ngModel)]="filterDepart" (change)="filters('dept')" [disabled]="!filterInstClicked">
+                      <option disabled selected value="">Select Department</option>
+                      <option value="">All Department</option>
+                      <option *ngFor="let item of layerDept" [value]="item.departmentName">{{item.departmentName}}
+                      </option>
+                    </select>
+                  </span> </div>
+
+                <!-- Faculty filter: populated from API and filters by facultyName -->
+                <div class="sort" style="margin-right: 60px !important;"> <span class="custom-dropdown">
+                    <label class="control-label heading_sm">Faculty</label>
+                    <select style="width: 140px" [(ngModel)]="filterFaculty" (change)="filters('faculty')">
+                      <option disabled selected value="">Select Faculty</option>
+                      <option value="">All Faculty</option>
+                      <option *ngFor="let f of layerFaculty" [value]="f">{{f}}</option>
+                    </select>
+                  </span> </div>
+
+                <!-- Budget display (read-only) as a label -->
+                <!-- <div class="sort"
+     style="margin-right:45px; align-self:center;
+            background:#e8f1ff;
+            padding:5px 0px;
+            border-radius:6px;
+            border:1px solid #0151be;"> -->
+                <div class="sort" style="margin-right: 60px !important; align-self: center;">
+                   <span class="custom-dropdown">
+                    <label class="control-label heading_sm" style="margin-bottom:4px;">Budget</label>
+                    <div class="budget-label" aria-hidden="true">
+                      <span *ngIf="budget !== undefined && budget !== null">₹ {{ budget | number:'1.2-2' }}</span>
+                      <span *ngIf="budget === undefined || budget === null">-</span>
+                    </div>
+                  </span> </div>
+
+                <!-- <div class="sort" style="margin-right: 21px !important;"> <span class="custom-dropdown">
+                    <div>
+                      <label class="control-label heading_sm">Show</label>
+                      <label>
+                        <select class="form-control input-sm ts" [(ngModel)]="pageSize"
+                          (change)="onPageSizeChange($event.target.value)">
+                          <option *ngFor="let size of pageSizes" [value]="size">{{ size }}</option>
+                          <option *ngIf="tcollectionSize>100"  [value]="tcollectionSize">All</option>
+                        </select>
+                        <span class="caret"></span>
+                      </label>
+                    </div>
+                  </span> </div> -->
+                  <!-- <div *ngIf="userRole==12"  class="sort" style="margin-right: 11px !important;margin-top: 5px;"> <span class="custom-dropdown">
+                    <div>
+                      <label class="control-label heading_sm">{{tempUnivName}}</label>
+                    </div>
+                  </span></div> -->
+                  <div class="sort" style="margin-right: 60px !important; align-self: center;"> <span class="custom-dropdown">
+                    <div style="display:flex; gap:10px; align-items:center;">
+                      <!-- buttons aligned inline, remove floats -->
+                      <input type="button" style="float:none;" class="btn-solid-blue" data-toggle="modal" data-target="#add_new" value="Clear" (click)="clearFilter()">
+                      <input type="button" style="float:none; margin-right: 0;" class="btn-solid-blue" data-toggle="modal" data-target="#add_new" (click)="filterRecords()" value="Filter">
+                    </div>
+                  </span></div>
+              
+            
+ 
+             
+ 
+            
+                <!-- <input type="button" class="btn-solid-blue float-right" data-toggle="modal" data-target="#add_new" (click)="filterRecords()" value="Filter">
+                <input style="margin-left: 5px;" type="button" class="btn-solid-blue float-right" data-toggle="modal" data-target="#add_new"  value="Clear" (click)="clearFilter()"> -->
+              </div>
+       
+       <div class="result col-lg-12" style="padding-left: unset;padding-right: unset;">
+        <div class="content-wrapper-white" style="overflow: auto;margin-top: 20px;margin-bottom: 20px;padding: 15px;background: #fff;border: 1px solid #e5e5e5;position: relative;transition: 0.3s;">
+          <div>
+            <h6 class="text"> Showing  {{ startrow + 1 }} to {{ endrow}} of {{this.collectionSize}} records</h6>
+           </div>
+          
+          <table id="example" class="table table-bordered"  >
+            <thead style="    background: #0151be;
+            color: #fff;">
+              <tr>
+                   <th style="width: 2%;"style="color: white;">S.No</th>
+                   <th style="width: 5%;" scope="col" class="name" style="color: white;">Anurag Employee ID</th>
+                   <th style="width: 12%;" scope="col" class="name" style="color: white;">Name of Faculty</th>
+                   <th style="width: 5%;" scope="col" class="name" style="color: white;">Eligible Papers</th>
+                   <th style="width: 8%;" scope="col" class="name" style="color: white;">Faculty Incentive Value</th>
+                   <th style="width: 8%;" scope="col" class="name" style="color: white;">Bonus</th>
+                   <th style="width: 8%;" scope="col" class="name" style="color: white;">Total Incentive Value</th>
+                  <th style="width: 10%;" scope="col" class="name" style="color: white;">Designation</th>
+                  <th style="width: 12%;" scope="col" class="name" style="color: white;">Department</th>
+                  <th style="width: 12%;" scope="col" class="name" style="color: white;">Institute</th>
+                  </tr>
+                  </thead>
+                  <tbody *ngIf="dataList?.length">
+                  <tr *ngFor="let item of dataList | slice: (page-1) * pageSize : (page-1) * pageSize + pageSize; let i=index">
+                      <!-- <td>{{ i + 1 + (page - 1) * pageSize }}</td> -->
+                       <td>{{ i + 1 + (page - 1) * pageSize }}</td>
+ 
+                      <td>{{item.employeeId}}</td>
+                      <!-- <td style="display:flex; align-items:center; gap:8px;">
+                        <p style="margin:0;">{{item.facultyName}}</p>
+                        <button type="button" class="btn btn-sm btn-link" title="Download faculty data" (click)="downloadFaculty(item)">
+                          
+                          <i class="fa fa-download" aria-hidden="true"></i>
+                        </button>
+                      </td> -->
+                      <td>
+  <p style="display:flex; align-items:center; gap:8px; margin-bottom:0;">
+    {{ item.facultyName }}
+
+    <i class="fa fa-download"
+       style="cursor:pointer; color:#0151be;"
+       title="Download"
+       (click)="downloadFaculty(item)">
+    </i>
+  </p>
+</td>
+                      <td>
+                        <p>{{item.totalEligiblePublications}}</p>
+                      </td>
+                      <td >₹{{item.facultyIncentiveValue}}</td>
+                      <td>₹{{item.bonus}}</td>
+                      <td>₹{{item.totalIncentiveValue}}</td>
+                      <!-- <td>{{item.alertMessage}}</td> -->
+                      <td>{{item.designation}}</td>
+                      <td>{{item.department}}</td>
+                      <td>{{item.institute}}</td>
+                      
+ 
+                  </tr>
+                  </tbody>
+                </table>
+          </div>     
+          <br>
+          <ngb-pagination style="float: right;" [maxSize]="3" [pageSize] = "pageSize" (pageChange)="onPageChange($event)"[collectionSize]="collectionSize" [(page)]="page" aria-label="Default pagination"></ngb-pagination>
+          <br>
+          <br>
+          <br>  
+                      </div>
+                  </div>
+                 </div>
+                <!-- </div> -->
+             </div>
+          </div>
+        </div>
+ 
+ 
+      
+ 
+      <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">

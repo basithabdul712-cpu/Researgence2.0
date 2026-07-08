@@ -22,10 +22,11 @@ import { ProjectEditByMineComponent } from './project-edit-by-mine/project-edit-
 import { ProjectQCComponent } from './project-qc/project-qc.component';
 import { ProjectEditByMineDetailComponent } from './project-edit-by-mine/project-edit-by-mine-detail/project-edit-by-mine-detail.component';
 import { ProjectAdminEditComponent } from './project-admin-edit/project-admin-edit.component';
+import { ProjectUserDetailEditComponent } from './project-user-detail-edit/project-user-detail-edit.component';
 
 @NgModule({
   declarations: [ProjectDashboardComponent, ProjectFacultyProfileComponent, AddedProjectListComponent,
-    ProjectMineComponent, ProjectSearchComponent,ProjectDashboardLevel,ProjectUserDetailComponent,ProjectEditByMineComponent,ProjectQCComponent, ProjectEditByMineDetailComponent, ProjectAdminEditComponent],
+    ProjectMineComponent, ProjectSearchComponent,ProjectDashboardLevel,ProjectUserDetailComponent,ProjectEditByMineComponent,ProjectQCComponent, ProjectEditByMineDetailComponent, ProjectAdminEditComponent, ProjectUserDetailEditComponent],
   imports: [
     CommonModule,
     FormsModule,

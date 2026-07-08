@@ -87,11 +87,11 @@
                                 </span> </div>
                                 <div  class="sort"> <span class="custom-dropdown">
                                   <label class="control-label heading_sm" style="text-transform: unset;">From Year</label>
-                                  <input type="text" style="width: 77px;height: 27px;margin:0px 0 0 0;" placeholder="FROM YEAR"   bsDatepicker [(ngModel)]="tempfromYear" [(bsValue)]="fromYear" [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }" (ngModelChange)="selectFromDt()">
+                                  <input type="text" style="width: 77px;height: 27px;margin:0px 0 0 0;" placeholder="FROM YEAR"   bsDatepicker [(ngModel)]="tempfromYear" [(bsValue)]="fromYear" [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }" (ngModelChange)="selectFromDt()"  [readonly]="true">
                                   </span> </div>
                                 <div  class="sort"> <span class="custom-dropdown">
                                   <label class="control-label heading_sm" style="text-transform: unset;">To Year</label>
-                                  <input type="text" style="width: 70px;height: 27px;margin:0px 0 0 0;" placeholder="TO YEAR"   bsDatepicker [(ngModel)]="temptoYear" [(bsValue)]="toYear" [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }" (ngModelChange)="selectToDt()">
+                                  <input type="text" style="width: 70px;height: 27px;margin:0px 0 0 0;" placeholder="TO YEAR"   bsDatepicker [(ngModel)]="temptoYear" [(bsValue)]="toYear" [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }" (ngModelChange)="selectToDt()" [readonly]="true">
                                   </span> </div>
                           <input  type="button" class="btn-solid-black float-right ml-20" data-toggle="modal" data-target="#add_new" (click)="filter1()" value="Filter">
                         </div>

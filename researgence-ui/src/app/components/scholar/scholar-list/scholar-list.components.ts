@@ -127,12 +127,12 @@ export class ScholarListComponent implements OnInit {
         });
 
       //For rolename getting
-          this.authservice.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
-            this.role=x;
+          // this.authservice.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
+            this.role=JSON.parse(localStorage.getItem('RoleSelection'));
             const data=this.role.filter(item=> item.roleId==this.tempRole);
             this.roleName=data[0].roleName;
             console.log(this.roleName)
-            })       
+            // })       
            this.onWindowScroll();      
            this.service.getUnivLocSchInstDept(this.userDetail.UniversityId,this.userRole,this.userDetail.UserId,this.locationFilterId,this.schoolFilterId,this.instituteFilterId,this.deptFilterId).subscribe(x=>{
             this.layerFilter=x;

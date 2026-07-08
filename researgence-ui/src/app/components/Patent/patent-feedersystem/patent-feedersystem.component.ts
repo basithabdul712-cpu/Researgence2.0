@@ -333,12 +333,12 @@ export class PatentFeedersystemComponent implements OnInit {
       this.roleId = this.authservice.getProfileObs();
       this.user = this.authservice.getUserDetail();
       this.Name=this.user['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
-      this.authservice.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
-        this.role=x;
+      // this.authservice.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
+        this.role=JSON.parse(localStorage.getItem('RoleSelection'));
         const data=this.role.filter(item=> item.roleId==this.roleId);
         this.roleName=data[0].roleName;
         console.log(this.roleName)
-        });
+        // });
 
         this.facService.patentCountry().subscribe(x=>{
           this.patCountryList=x;
@@ -1416,6 +1416,45 @@ export class PatentFeedersystemComponent implements OnInit {
   }
 
   addNewDetails(val){
+    // If adding Home author, validate mandatory fields
+      if (val === 'home') {
+        const f = this.feeders[0];
+        if (!f || typeof f !== 'object') {
+          alert('No author data available');
+          return;
+        }
+        if (!f.fullName || (typeof f.fullName === 'string' && f.fullName.trim() === '')) {
+          alert('Author is mandatory');
+          return;
+        }
+        if (!f.countryName || (typeof f.countryName === 'string' && f.countryName.trim() === '')) {
+          alert('Country is mandatory');
+          return;
+        }
+        if (!f.stateName || (typeof f.stateName === 'string' && f.stateName.trim() === '')) {
+          alert('State is mandatory');
+          return;
+        }
+        if (!f.locationName || (typeof f.locationName === 'string' && f.locationName.trim() === '')) {
+          alert('Location is mandatory');
+          return;
+        }
+        // School may be optional depending on config; enforce when enabled
+        if (f.schoolEnable !== false) {
+          if (!f.schoolName || (typeof f.schoolName === 'string' && f.schoolName.trim() === '')) {
+            alert('School is mandatory');
+            return;
+          }
+        }
+        if (!f.instituteName || (typeof f.instituteName === 'string' && f.instituteName.trim() === '')) {
+          alert('Institute is mandatory');
+          return;
+        }
+        if (!f.departmentName || (typeof f.departmentName === 'string' && f.departmentName.trim() === '')) {
+          alert('Department is mandatory');
+          return;
+        }
+      }
 
       if(this.feeders[0].PatentAplicntInvntrTypeId==""){
          alert("Please select Type before Add")
@@ -1448,6 +1487,45 @@ export class PatentFeedersystemComponent implements OnInit {
       }
 
       addNewApplicantDetails(val: 'home' | 'away') {
+        // If adding Home author, validate mandatory fields
+      if (val === 'home') {
+        const f = this.applicantFeeders[0];
+        if (!f || typeof f !== 'object') {
+          alert('No author data available');
+          return;
+        }
+        if (!f.fullName || (typeof f.fullName === 'string' && f.fullName.trim() === '')) {
+          alert('Author is mandatory');
+          return;
+        }
+        if (!f.countryName || (typeof f.countryName === 'string' && f.countryName.trim() === '')) {
+          alert('Country is mandatory');
+          return;
+        }
+        if (!f.stateName || (typeof f.stateName === 'string' && f.stateName.trim() === '')) {
+          alert('State is mandatory');
+          return;
+        }
+        if (!f.locationName || (typeof f.locationName === 'string' && f.locationName.trim() === '')) {
+          alert('Location is mandatory');
+          return;
+        }
+        // School may be optional depending on config; enforce when enabled
+        if (f.schoolEnable !== false) {
+          if (!f.schoolName || (typeof f.schoolName === 'string' && f.schoolName.trim() === '')) {
+            alert('School is mandatory');
+            return;
+          }
+        }
+        if (!f.instituteName || (typeof f.instituteName === 'string' && f.instituteName.trim() === '')) {
+          alert('Institute is mandatory');
+          return;
+        }
+        if (!f.departmentName || (typeof f.departmentName === 'string' && f.departmentName.trim() === '')) {
+          alert('Department is mandatory');
+          return;
+        }
+      }
 
         if(this.applicantFeeders[0].PatentAplicntInvntrTypeId==""){
           alert("Please select Type before Add")

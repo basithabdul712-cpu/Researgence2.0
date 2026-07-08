@@ -40,14 +40,12 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
 import { AgGridComponent } from './faculty-compare/ag-grid/ag-grid.component';
 import { AddedPatentListComponent } from './added-patent-list/added-patent-list.component';
 import { DfsPublicationEditComponent } from './dfs-publication-edit/dfs-publication-edit.component';
-import { PRSKRAEligibilityListComponent } from './prs-kra-eligibility-list/prs-kra-eligibility-list.component';
-import { PRSKRAScoringComponent } from './prs-kra-scoring/prs-kra-scoring.component';
 
 @NgModule({
   declarations: [ FacultiesDetailComponent,FacultiesListComponent, FacultyCompareComponent,FacultyServiceRequestComponent,AddedPatentListComponent,
     FacultyEditComponent, FeedersystemComponent, FacultyNewComponent, RfsListFacultyComponent,DashboardCompareComponent,
     FacultyViewComponent,RfsComponent,PublicationDashboardLevelComponent, RfsEditComponent,DfsEditComponent,DfsPublicationEditComponent,FeedersystemNewComponent,
-  AboutUniversityComponent,ResearchPolicyComponent,ViceChancellorComponent, PRSKRAEligibilityListComponent, PRSKRAScoringComponent],
+  AboutUniversityComponent,ResearchPolicyComponent,ViceChancellorComponent],
   providers:[FacultiesService,DatePipe],
   imports: [
 

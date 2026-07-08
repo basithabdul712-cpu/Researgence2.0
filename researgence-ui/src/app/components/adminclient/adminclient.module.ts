@@ -30,12 +30,12 @@ import { SupportPubMineComponent } from './support-pub-mine/support-pub-mine.com
 import { SupportPubMineDetailComponent } from './support-pub-mine-detail/support-pub-mine-detail.component';
 import { FacultyCompareTimelineComponent } from '../R+Subscription/faculty-compare-timeline/faculty-compare-timeline.component';
 import { PublicationQcListComponent } from './publication-qc-list/publication-qc-list.component';
-import { SummaryReportComponent } from './summary-report/summary-report.component';
+import { SubcriptionReportComponent } from './subcription-report/subcription-report.component';
 
 @NgModule({
   declarations: [AdminclientComponent,UniversityComponent, UserListComponent,RfsListComponent,RfsApprovalComponent,AdddfsNewComponent,LibrarianUncatogorypublicationComponent, PublicationQcListComponent,
     AdddfsComponent,DfsListComponent,RfsuniversityComponent,RfsAdvanceSearchComponent,AdminServiceRequestsComponent,SourceRequestComponent,SupportPubMineComponent,FacultyCompareTimelineComponent,
-    RequestEvaluationComponent,AdminrequestAdvanceSearchComponent,SupportadminRequestComponent,ClientUsageReportComponent, UserReportComponent,SupportPubMineDetailComponent, SummaryReportComponent],
+    RequestEvaluationComponent,AdminrequestAdvanceSearchComponent,SupportadminRequestComponent,ClientUsageReportComponent, UserReportComponent,SupportPubMineDetailComponent, SubcriptionReportComponent],
   imports: [
     AdminclientRoutingModule,
     CommonModule,

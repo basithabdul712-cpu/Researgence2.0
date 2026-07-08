@@ -1,3 +1,11 @@
+/*
+ * Minimal polyfills inlined in main.ts
+ * - zone.js: Required by Angular for change detection
+ * - global shim: Now defined in index.html before webpack loads
+ */
+import '@angular/localize/init'
+import 'zone.js';
+
 import { enableProdMode } from '@angular/core';
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 

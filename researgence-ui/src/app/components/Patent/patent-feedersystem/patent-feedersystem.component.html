@@ -210,20 +210,12 @@
                       <div class="form-group">
                         <div class="input-group p-set">
                           <label>COUNTRY</label>
-                          <!-- <select class="form-select"style="position: relative;z-index: 0;" 
-                            [(ngModel)]="countryModel"
+                          <select class="form-select"style="position: relative;z-index: 0;" 
+                            [(ngModel)]="countryModel" style="border: 1px solid #555;border-radius: 8px;"
                             (ngModelChange)="countryModelFilter(countryModel)">
                             <option disabled selected value="undefined">Select Country</option>
                             <option *ngFor="let item of countryList">{{item.countryName}}</option>
-                        </select> -->
-                          <ng-select
-                            [items]="countryList"
-                            bindLabel="countryName"
-                            [(ngModel)]="countryModel"
-                            [searchable]="true"
-                            [virtualScroll]="true"
-                            placeholder="Select Country">
-                          </ng-select>
+                        </select>
 
                         </div>
                         <br>
@@ -650,7 +642,7 @@
                       <div class="form-group">
                         <div class="input-group p-set">
                           <label>COUNTRY</label>
-                          <select class="custom-select line-select" [(ngModel)]="countryModel"
+                          <select style="border: 1px solid #555; border-radius: 8px;" class="custom-select line-select" [(ngModel)]="countryModel"
                             (ngModelChange)="countryModelFilter(countryModel)">
                             <option disabled selected value="undefined">Select Country</option>
                             <option *ngFor="let item of countryList">{{item.countryName}}</option>

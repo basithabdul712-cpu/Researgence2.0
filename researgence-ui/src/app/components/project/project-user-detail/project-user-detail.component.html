@@ -82,7 +82,7 @@
                                                         <div class="col-lg-3" style="text-align: right;"><label style="font-size: 14px;font-weight: 600;">Technology Areas<span style="color: red;"  >*</span></label>
                                                         </div>
                                                         <div class="col-lg-9">
-                                                            <input style="border: 0;border-bottom: #ccc 2px solid;der: 1px solid lightgray;"  type="text" class="form-control" placeholder="Enter ResearchArea" [(ngModel)]="newTag" (keydown.enter)="addTag()" (keyup)="onResearcher(newTag)" #inputBox/>
+                                                            <input style="border: 0;border-bottom: #ccc 2px solid;border: 1px solid lightgray;"  type="text" class="form-control" placeholder="Enter ResearchArea" [(ngModel)]="newTag" (keydown.enter)="addTag()" (keyup)="onResearcher(newTag)" #inputBox/>
                                                             <ul *ngIf="researchDrop"  class="editDrop" style="background: #d2d4d6;">
                                                             <li *ngFor="let list of researchname"  (click)="onInputTag(list.value)">
                                                                 {{ list.value }}
@@ -221,12 +221,12 @@
 
                                               <div class="col-lg-3">
                                                   <input type="text" placeholder="From Year" [(ngModel)]="grant.fromYear" name="fromYear{{i}}" bsDatepicker [(bsValue)]="grant.fromYear"
-                                                  [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }" (ngModelChange)="changeFromDt(grant.fromYear,i)">
+                                                  [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }" [readonly]="true" (ngModelChange)="changeFromDt(grant.fromYear,i)">
                                                 </div>
 
                                                 <div class="col-lg-4" style="margin-left: 80px;">
                                                   <input type="text" placeholder="To Year" [(ngModel)]="grant.toYear" name="toYear{{i}}" bsDatepicker [(bsValue)]="grant.toYear"
-                                                   [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }" (ngModelChange)="changeToDt(grant.toYear,i)">
+                                                   [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }" [readonly]="true"  (ngModelChange)="changeToDt(grant.toYear,i)">
                                                 </div>
                                             </div>
                                           </div>

@@ -90,12 +90,12 @@ groupedTestimonials = [];
           this.Name=this.user['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
           localStorage.removeItem('ManagementUnivId');
         //For rolename getting
-        this.authService.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
-          this.role=x;
+        // this.authService.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
+          this.role=JSON.parse(localStorage.getItem('RoleSelection'));
           const data=this.role.filter(item=> item.roleId==this.userName);
           this.roleName=data[0].roleName;
           console.log(this.roleName)
-       });
+      //  });
 
        this.service.GetUniversity(this.user.UserId,this.userName).subscribe(x=>{
         this.universityList=x;
@@ -266,9 +266,6 @@ groupedTestimonials = [];
           }
           else if(name=="Client Usage Report"){
             this.router.navigate(['/clientadmin/main/report'])
-          }
-           else if(name=="Subscription Status"){
-            this.router.navigate(['/clientadmin/main/report/summary'])
           }
           else if(name=="ACSR Report"){
             this.router.navigate(['/clientadmin/main/ACSR/report'])

@@ -94,14 +94,13 @@ export class DashboarddetailComponent implements OnInit,AfterViewInit {
     this.userDetail=this.authservice.getUserDetail();
     this.Name=this.userDetail['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
     //For rolename getting
-    this.authservice.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
-       this.role=x;
-       console.log(x);
+    // this.authservice.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
+       this.role=JSON.parse(localStorage.getItem('RoleSelection'));
        
        const data=this.role.filter(item=> item.roleId==this.userName);
        this.roleName=data[0].roleName;
        console.log(this.roleName)
-       })
+      //  })
     //for accessing menuopen 
     this.menuService.isMenuOpen$.subscribe(isOpen => {
       this.isMenuOpen = isOpen;
@@ -114,8 +113,16 @@ export class DashboarddetailComponent implements OnInit,AfterViewInit {
       this.filteredItems = this.models;
       console.log(this.filteredItems);
 
-      this.service.getUnivCheckModule(this.userDetail.UniversityId).subscribe(t=>{  
-        this.moduleList=t;
+      // this.service.getUnivCheckModule(this.userDetail.UniversityId).subscribe(t=>{  
+        const data = (() => {
+          try {
+            return JSON.parse(localStorage.getItem('UnivSubcripModuleConsolidated'));
+          } catch (e) {
+            console.error('Failed to parse UnivSubcripModuleConsolidated from localStorage:', e);
+            return null;
+          }
+        })();
+        this.moduleList=data.univModuleCheck;
         for(let i=0;i<this.filteredItems.length;i++){
            if(this.moduleList.length>0){
               for(let j=0;j<this.moduleList.length;j++){
@@ -126,7 +133,7 @@ export class DashboarddetailComponent implements OnInit,AfterViewInit {
              }
            }
 
-      });
+      // });
 
       this.filteredExperts=this.filteredItems.filter(item => item.moduleName!="Publications"&&item.moduleName!="Projects"&&item.moduleName!="Consultancy"&&
       item.moduleName!="Faculty"&&item.moduleName!="Scholar"&&item.moduleName!="Startups"&&item.moduleName!="Edited Publications")

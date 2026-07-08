@@ -21,11 +21,25 @@
         		<div class="col-lg-12">
           			<h3 style="margin-top: 60px; margin-bottom: 30px;">Projects</h3>
 					  <p style="color: #fff;">{{locationname}}</p>
-					  <div class="incremental-counter main_score" >
+					  <!-- <div class="incremental-counter main_score" >
 						<ng-container *ngIf="digits && endCounterValue">
 						  <div class="num" *ngFor="let num of numbers">{{ num }}</div>
 						</ng-container>
-					  </div>		
+					  </div>		 -->
+					   <div class="incremental-counter main_score">
+      <ng-container *ngIf="digits && endCounterValue">
+
+        <div class="number-inline">
+          <span class="digit-box" *ngFor="let char of formattedDisplayChars">
+            {{ char }}
+          </span>
+
+          <!-- Suffix (K, M, Cr) without box -->
+          <span class="suffix">{{ formattedSuffix }}</span>
+        </div>
+
+      </ng-container>
+    </div>
         		</div>
       		</div>
 			<div class="row">
@@ -70,11 +84,20 @@
 		   <div class="col-lg-12">
 				 <h3 style="margin-top: 60px; margin-bottom: 30px;">Projects</h3>
 				 <p style="color: #fff;">{{schoolname}}</p>
-				 <div class="incremental-counter main_score" >
-				   <ng-container *ngIf="digits && endCounterValue">
-					 <div class="num" *ngFor="let num of numbers">{{ num }}</div>
-				   </ng-container>
-				 </div>		
+				  <div class="incremental-counter main_score">
+      <ng-container *ngIf="digits && endCounterValue">
+
+        <div class="number-inline">
+          <span class="digit-box" *ngFor="let char of formattedDisplayChars">
+            {{ char }}
+          </span>
+
+          <!-- Suffix (K, M, Cr) without box -->
+          <span class="suffix">{{ formattedSuffix }}</span>
+        </div>
+
+      </ng-container>
+    </div>
 		   </div>
 		 </div>
 	   <div class="row">
@@ -118,11 +141,25 @@
 	   <div class="col-lg-12">
 			 <h3 style="margin-top: 60px; margin-bottom: 30px;">Filed Applications</h3>
 			 <p style="color: #fff;">{{locationname}}</p>
-			 <div class="incremental-counter main_score" >
+			 <!-- <div class="incremental-counter main_score" >
 			   <ng-container *ngIf="digits && endCounterValue">
 				 <div class="num" *ngFor="let num of numbers">{{ num }}</div>
 			   </ng-container>
-			 </div>		
+			 </div>		 -->
+			 <div class="incremental-counter main_score">
+      <ng-container *ngIf="digits && endCounterValue">
+
+        <div class="number-inline">
+          <span class="digit-box" *ngFor="let char of formattedDisplayChars">
+            {{ char }}
+          </span>
+
+          <!-- Suffix (K, M, Cr) without box -->
+          <span class="suffix">{{ formattedSuffix }}</span>
+        </div>
+
+      </ng-container>
+    </div>
 	   </div>
 	 </div>
    <div class="row">
@@ -167,11 +204,25 @@
 	   <div class="col-lg-12">
 			 <h3 style="margin-top: 60px; margin-bottom: 30px;">Projects</h3>
 			 <p style="color: #fff;">{{locationname}}</p>
-			 <div class="incremental-counter main_score" >
+			 <!-- <div class="incremental-counter main_score" >
 			   <ng-container *ngIf="digits && endCounterValue">
 				 <div class="num" *ngFor="let num of numbers">{{ num }}</div>
 			   </ng-container>
-			 </div>		
+			 </div>		 -->
+			  <div class="incremental-counter main_score">
+      <ng-container *ngIf="digits && endCounterValue">
+
+        <div class="number-inline">
+          <span class="digit-box" *ngFor="let char of formattedDisplayChars">
+            {{ char }}
+          </span>
+
+          <!-- Suffix (K, M, Cr) without box -->
+          <span class="suffix">{{ formattedSuffix }}</span>
+        </div>
+
+      </ng-container>
+    </div>
 	   </div>
 	 </div>
    <div class="row">
@@ -216,11 +267,25 @@
 	   <div class="col-lg-12">
 			 <h3 style="margin-top: 60px; margin-bottom: 30px;">Projects</h3>
 			 <p style="color: #fff;">{{institutename}}</p>
-			 <div class="incremental-counter main_score" >
+			 <!-- <div class="incremental-counter main_score" >
 			   <ng-container *ngIf="digits && endCounterValue">
 				 <div class="num" *ngFor="let num of numbers">{{ num }}</div>
 			   </ng-container>
-			 </div>		
+			 </div>		 -->
+			  <div class="incremental-counter main_score">
+      <ng-container *ngIf="digits && endCounterValue">
+
+        <div class="number-inline">
+          <span class="digit-box" *ngFor="let char of formattedDisplayChars">
+            {{ char }}
+          </span>
+
+          <!-- Suffix (K, M, Cr) without box -->
+          <span class="suffix">{{ formattedSuffix }}</span>
+        </div>
+
+      </ng-container>
+    </div>
 	   </div>
 	 </div>
    <div class="row">
@@ -265,11 +330,25 @@
 	   <div class="col-lg-12">
 			 <h3 style="margin-top: 60px; margin-bottom: 30px;">Projects</h3>
 			 <p style="color: #fff;">{{departmentname}}</p>
-			 <div class="incremental-counter main_score" >
+			 <!-- <div class="incremental-counter main_score" >
 			   <ng-container *ngIf="digits && endCounterValue">
 				 <div class="num" *ngFor="let num of numbers">{{ num }}</div>
 			   </ng-container>
-			 </div>		
+			 </div>		 -->
+			  <div class="incremental-counter main_score">
+      <ng-container *ngIf="digits && endCounterValue">
+
+        <div class="number-inline">
+          <span class="digit-box" *ngFor="let char of formattedDisplayChars">
+            {{ char }}
+          </span>
+
+          <!-- Suffix (K, M, Cr) without box -->
+          <span class="suffix">{{ formattedSuffix }}</span>
+        </div>
+
+      </ng-container>
+    </div>
 	   </div>
 	 </div>
    <div class="row">
@@ -305,11 +384,25 @@
 	   <div class="col-lg-12">
 			 <h3 style="margin-top: 60px; margin-bottom: 30px;">Projects</h3>
 			 <p style="color: #fff;">{{locationname}} -> {{schoolname}}</p>
-			 <div class="incremental-counter main_score" >
+			 <!-- <div class="incremental-counter main_score" >
 			   <ng-container *ngIf="digits3 && endCounterValue3">
 				 <div class="num" *ngFor="let num of numbers3">{{ num }}</div>
 			   </ng-container>
-			 </div>		
+			 </div>		 -->
+			  <div class="incremental-counter main_score">
+      <ng-container *ngIf="digits3 && endCounterValue3">
+
+        <div class="number-inline">
+          <span class="digit-box" *ngFor="let char of formattedDisplayChars3">
+            {{ char }}
+          </span>
+
+          <!-- Suffix (K, M, Cr) without box -->
+          <span class="suffix">{{ formattedSuffix }}</span>
+        </div>
+
+      </ng-container>
+    </div>
 	   </div>
 	 </div>
    <div class="row">
@@ -354,11 +447,25 @@
 	   <div class="col-lg-12">
 			 <h3 style="margin-top: 60px; margin-bottom: 30px;">Projects</h3>
 			 <p style="color: #fff;">{{schoolname}} -> {{institutename}}</p>
-			 <div class="incremental-counter main_score" >
+			 <!-- <div class="incremental-counter main_score" >
 			   <ng-container *ngIf="digits3 && endCounterValue3">
 				 <div class="num" *ngFor="let num of numbers3">{{ num }}</div>
 			   </ng-container>
-			 </div>		
+			 </div>		 -->
+			  <div class="incremental-counter main_score">
+      <ng-container *ngIf="digits3 && endCounterValue3">
+
+        <div class="number-inline">
+          <span class="digit-box" *ngFor="let char of formattedDisplayChars3">
+            {{ char }}
+          </span>
+
+          <!-- Suffix (K, M, Cr) without box -->
+          <span class="suffix">{{ formattedSuffix }}</span>
+        </div>
+
+      </ng-container>
+    </div>
 	   </div>
 	 </div>
    <div class="row">
@@ -403,11 +510,25 @@
 	   <div class="col-lg-12">
 			 <h3 style="margin-top: 60px; margin-bottom: 30px;">Projects</h3>
 			 <p style="color: #fff;">{{locationname}} -> {{institutename}}</p>
-			 <div class="incremental-counter main_score" >
+			 <!-- <div class="incremental-counter main_score" >
 			   <ng-container *ngIf="digits3 && endCounterValue3">
 				 <div class="num" *ngFor="let num of numbers3">{{ num }}</div>
 			   </ng-container>
-			 </div>		
+			 </div>		 -->
+			  <div class="incremental-counter main_score">
+      <ng-container *ngIf="digits3 && endCounterValue3">
+
+        <div class="number-inline">
+          <span class="digit-box" *ngFor="let char of formattedDisplayChars3">
+            {{ char }}
+          </span>
+
+          <!-- Suffix (K, M, Cr) without box -->
+          <span class="suffix">{{ formattedSuffix }}</span>
+        </div>
+
+      </ng-container>
+    </div>
 	   </div>
 	 </div>
    <div class="row">
@@ -452,11 +573,25 @@
 	   <div class="col-lg-12">
 			 <h3 style="margin-top: 60px; margin-bottom: 30px;">Projects</h3>
 			 <p style="color: #fff;">{{locationname}} -> {{departmentname}}</p>
-			 <div class="incremental-counter main_score" >
+			 <!-- <div class="incremental-counter main_score" >
 			   <ng-container *ngIf="digits3 && endCounterValue3">
 				 <div class="num" *ngFor="let num of numbers3">{{ num }}</div>
 			   </ng-container>
-			 </div>		
+			 </div>		 -->
+			  <div class="incremental-counter main_score">
+      <ng-container *ngIf="digits3 && endCounterValue3">
+
+        <div class="number-inline">
+          <span class="digit-box" *ngFor="let char of formattedDisplayChars3">
+            {{ char }}
+          </span>
+
+          <!-- Suffix (K, M, Cr) without box -->
+          <span class="suffix">{{ formattedSuffix }}</span>
+        </div>
+
+      </ng-container>
+    </div>
 	   </div>
 	 </div>
    <div class="row">
@@ -489,11 +624,25 @@
 	   <div class="col-lg-12">
 			 <h3 style="margin-top: 60px; margin-bottom: 30px;">Projects</h3>
 			 <p style="color: #fff;">{{institutename}} -> {{departmentname}}</p>
-			 <div class="incremental-counter main_score" >
+			 <!-- <div class="incremental-counter main_score" >
 			   <ng-container *ngIf="digits3 && endCounterValue3">
 				 <div class="num" *ngFor="let num of numbers3">{{ num }}</div>
 			   </ng-container>
-			 </div>		
+			 </div>		 -->
+			  <div class="incremental-counter main_score">
+      <ng-container *ngIf="digits3 && endCounterValue3">
+
+        <div class="number-inline">
+          <span class="digit-box" *ngFor="let char of formattedDisplayChars3">
+            {{ char }}
+          </span>
+
+          <!-- Suffix (K, M, Cr) without box -->
+          <span class="suffix">{{ formattedSuffix }}</span>
+        </div>
+
+      </ng-container>
+    </div>
 	   </div>
 	 </div>
    <div class="row">
@@ -528,11 +677,25 @@
 	   <div class="col-lg-12">
 			 <h3 style="margin-top: 60px; margin-bottom: 30px;">Projects</h3>
 			 <p style="color: #fff;">{{locationname}} -> {{schoolname}} -> {{institutename}}</p>
-			 <div class="incremental-counter main_score" >
+			 <!-- <div class="incremental-counter main_score" >
 			   <ng-container *ngIf="digits4 && endCounterValue4">
 				 <div class="num" *ngFor="let num of numbers4">{{ num }}</div>
 			   </ng-container>
-			 </div>		
+			 </div>		 -->
+			  <div class="incremental-counter main_score">
+      <ng-container *ngIf="digits4 && endCounterValue4">
+
+        <div class="number-inline">
+          <span class="digit-box" *ngFor="let char of formattedDisplayChars4">
+            {{ char }}
+          </span>
+
+          <!-- Suffix (K, M, Cr) without box -->
+          <span class="suffix">{{ formattedSuffix }}</span>
+        </div>
+
+      </ng-container>
+    </div>
 	   </div>
 	 </div>
    <div class="row">
@@ -578,11 +741,25 @@
 	   <div class="col-lg-12">
 			 <h3 style="margin-top: 60px; margin-bottom: 30px;">Projects</h3>
 			 <p style="color: #fff;">{{schoolname}} -> {{institutename}} -> {{departmentname}}</p>
-			 <div class="incremental-counter main_score" >
+			 <!-- <div class="incremental-counter main_score" >
 			   <ng-container *ngIf="digits4 && endCounterValue4">
 				 <div class="num" *ngFor="let num of numbers4">{{ num }}</div>
 			   </ng-container>
-			 </div>		
+			 </div>		 -->
+			  <div class="incremental-counter main_score">
+      <ng-container *ngIf="digits4 && endCounterValue4">
+
+        <div class="number-inline">
+          <span class="digit-box" *ngFor="let char of formattedDisplayChars4">
+            {{ char }}
+          </span>
+
+          <!-- Suffix (K, M, Cr) without box -->
+          <span class="suffix">{{ formattedSuffix }}</span>
+        </div>
+
+      </ng-container>
+    </div>
 	   </div>
 	 </div>
    <div class="row">
@@ -616,11 +793,25 @@
 	   <div class="col-lg-12">
 			 <h3 style="margin-top: 60px; margin-bottom: 30px;">Projects</h3>
 			 <p style="color: #fff;">{{locationname}} -> {{institutename}} -> {{departmentname}}</p>
-			 <div class="incremental-counter main_score" >
+			 <!-- <div class="incremental-counter main_score" >
 			   <ng-container *ngIf="digits4 && endCounterValue4">
 				 <div class="num" *ngFor="let num of numbers4">{{ num }}</div>
 			   </ng-container>
-			 </div>		
+			 </div>		 -->
+			  <div class="incremental-counter main_score">
+      <ng-container *ngIf="digits4 && endCounterValue4">
+
+        <div class="number-inline">
+          <span class="digit-box" *ngFor="let char of formattedDisplayChars">
+            {{ char }}
+          </span>
+
+          <!-- Suffix (K, M, Cr) without box -->
+          <span class="suffix">{{ formattedSuffix }}</span>
+        </div>
+
+      </ng-container>
+    </div>
 	   </div>
 	 </div>
    <div class="row">
@@ -656,11 +847,25 @@
 	   <div class="col-lg-12">
 			 <h3 style="margin-top: 60px; margin-bottom: 30px;">Projects</h3>
 			 <p style="color: #fff;">{{locationname}} -> {{schoolname}} -> {{institutename}} -> {{departmentname}}</p>
-			 <div class="incremental-counter main_score" >
+			 <!-- <div class="incremental-counter main_score" >
 			   <ng-container *ngIf="digits5 && endCounterValue5">
 				 <div class="num" *ngFor="let num of numbers5">{{ num }}</div>
 			   </ng-container>
-			 </div>		
+			 </div>		 -->
+			  <div class="incremental-counter main_score">
+      <ng-container *ngIf="digits && endCounterValue">
+
+        <div class="number-inline">
+          <span class="digit-box" *ngFor="let char of formattedDisplayChars">
+            {{ char }}
+          </span>
+
+          <!-- Suffix (K, M, Cr) without box -->
+          <span class="suffix">{{ formattedSuffix }}</span>
+        </div>
+
+      </ng-container>
+    </div>
 	   </div>
 	 </div>
    <div class="row">
@@ -687,3 +892,4 @@
   <br>
   <br>
 </body>
+

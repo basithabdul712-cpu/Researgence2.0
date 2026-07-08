@@ -103,12 +103,12 @@ export class FacultyCompareComponent implements OnInit {
     }
     this.Name = this.user['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
       //For rolename getting
-      this.authservice.RoleSelection(this.user.UniversityId, this.user.UserId).subscribe(x => {
-        this.role = x;
-        const data = this.role.filter(item => item.roleId == this.userRole);
-        this.roleName = data[0].roleName;
+      // this.authservice.RoleSelection(this.user.UniversityId, this.user.UserId).subscribe(x => {
+        this.role = JSON.parse(localStorage.getItem('RoleSelection'));
+        const dataRole = this.role.filter(item => item.roleId == this.userRole);
+        this.roleName = dataRole[0].roleName;
         console.log(this.roleName)
-      })
+      // })
       if(this.userRole==12){
         var tempUnivId=localStorage.getItem("NewUnivId");
         this.service.getUnivLocSchInstDept(tempUnivId,this.userRole,this.user.UserId,this.locationFilterId,this.schoolFilterId,this.instituteFilterId,this.deptFilterId).subscribe(x=>{

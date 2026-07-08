@@ -604,7 +604,7 @@ $landing-color : #2c91fb;
     background-position: center;
     z-index: 3;
     //animation: move-img1 8s linear infinite;
-    background-image: url(../../assets/images/landing/New-2.png);
+    // background-image: url(../../assets/images/landing/New-2.png);
   }
 }
 
@@ -641,7 +641,7 @@ $landing-color : #2c91fb;
     background-size: cover;
     background-position: center;
       //animation: move-img_before 6s linear infinite;
-      background-image: url(../../assets/images/landing/second_img.png);
+      // background-image: url(../../assets/images/landing/second_img.png);
   }
 @keyframes move-img_before {
   0% {
@@ -912,7 +912,7 @@ $landing-color : #2c91fb;
   background-image: url("../../assets/images/landing/Email-template_background.jpg")!important;
 }
 .footer-bg{
-  background-image: url("../../assets/images/landing/footer-bg.jpg")!important;
+  // background-image: url("../../assets/images/landing/footer-bg.jpg")!important;
 }
 .ptb50{
   padding: 80px 0;

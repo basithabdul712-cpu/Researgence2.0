@@ -11,6 +11,8 @@ import { ProjectEditByMineComponent } from './project-edit-by-mine/project-edit-
 import { ProjectQCComponent } from './project-qc/project-qc.component';
 import { ProjectEditByMineDetailComponent } from './project-edit-by-mine/project-edit-by-mine-detail/project-edit-by-mine-detail.component';
 import { ProjectAdminEditComponent } from './project-admin-edit/project-admin-edit.component';
+import { ProjectUserDetailEditComponent } from './project-user-detail-edit/project-user-detail-edit.component';
+import { FacultiesDetailComponent } from '../faculties/faculties-detail/faculties-detail.components';
 
 
 const routes: Routes = [
@@ -21,10 +23,12 @@ const routes: Routes = [
   {path:'mineResult', component: ProjectSearchComponent},
   {path:'added/list', component: AddedProjectListComponent},
   {path:'user/details/:projectId', component: ProjectUserDetailComponent},
+  {path:'user/details/edit/:projectId', component: ProjectUserDetailEditComponent},
   {path: 'edit/mine/search',component: ProjectEditByMineComponent},
   {path:'Admin/QC/:univ', component: ProjectQCComponent},
   {path: 'edit/mine/search/detail',component: ProjectEditByMineDetailComponent},
   {path:'admin/details/:projectId/:univ', component: ProjectAdminEditComponent},
+  {path:'user/edit/:id', component: FacultiesDetailComponent},
   
 ];
 

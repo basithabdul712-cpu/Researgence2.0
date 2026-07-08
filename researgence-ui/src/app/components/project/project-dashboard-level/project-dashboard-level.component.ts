@@ -11,8 +11,7 @@ import { AuthService } from 'src/app/shared/services/firebase/auth.service';
   styleUrls: ['./project-dashboard-level.component.scss','./../../../../assets/given/newcss/style.css']
 })
 export class ProjectDashboardLevel implements OnInit {
-
-  isMenuOpen: boolean;
+   isMenuOpen: boolean;
   layerType:any;
   userDetail:any;
   roleId:any;
@@ -26,6 +25,7 @@ export class ProjectDashboardLevel implements OnInit {
   @Input() digits: any | 'auto' = 'auto';
   @Input() endCounterValue: number = 0;
   numbers: number[] = [];
+  
   filteredValues:{departmentId:string;departmentName:string;departmentShortName:string;instituteId:string;instituteName:string;instituteShortName:string;layerLevel:string;layerTypeDesc:string;layerTypeName:string;locationId:string;locationName:string;locationShortName:string;schoolId:string;schoolName:string;schoolShortName:string;projectCount:number;totCount:number;universityId:string;universityName:string,departmentGroupId:string}[]=[];
   filteredItems:{layerTypeName:string;layerTypeDesc:string;layerLevel: string;universityId:string;locationId: string;schoolId:string;instituteId:string;departmentId:string;projectFundingAgencyName:string;stageLevelCount:string;totCount: string}[]=[];
   profCount:any;
@@ -48,6 +48,7 @@ export class ProjectDashboardLevel implements OnInit {
   @Input() digits3: any | 'auto' = 'auto';
   @Input() endCounterValue3: number = 0;
   numbers3: number[] = [];
+  formattedDisplayChars3:string[] = [];
   profCountLevel4:any;
   totalCount4:any;
   pubDbCount4:any;
@@ -56,16 +57,19 @@ export class ProjectDashboardLevel implements OnInit {
   @Input() digits4: any | 'auto' = 'auto';
   @Input() endCounterValue4: number = 0;
   numbers4: number[] = [];
+  formattedDisplayChars4:string[] = [];
   profCountLevel5:any;
   totalCount5:any;
   @Input() digits5: any | 'auto' = 'auto';
   @Input() endCounterValue5: number = 0;
   numbers5: number[] = [];
+  formattedDisplayChars5:string[] = [];;
   pubDbCount5:any;
   filteredItems5:{layerTypeName:string;layerTypeDesc:string;layerLevel: string;universityId:string;locationId: string;schoolId:string;instituteId:string;departmentId:string;projectFundingAgencyName:string;stageLevelCount:string;totCount: string}[]=[];
   filteredValues5:{departmentId:string;departmentName:string;departmentShortName:string;instituteId:string;instituteName:string;instituteShortName:string;layerLevel:string;layerTypeDesc:string;layerTypeName:string;locationId:string;locationName:string;locationShortName:string;schoolId:string;schoolName:string;schoolShortName:string;projectCount:number;totCount:number;universityId:string;universityName:string,departmentGroupId:string}[]=[];
   deptGroupId:any;
-
+formattedDisplayChars: string[] = [];
+  formattedSuffix: string = '';
   constructor(private router:Router,private menuService: MenuService, private authService:AuthService, private service:GeneralApiService
     ,private route: ActivatedRoute) { }
 
@@ -123,8 +127,18 @@ export class ProjectDashboardLevel implements OnInit {
           else{
             this.totalCount=0;
           }
-          this.endCounterValue=parseInt(this.totalCount);
-          console.log(this.endCounterValue);
+            // Original API value (Example: "323.31 Cr")
+      
+
+      // Detect suffix Cr/K/M/B
+      this.extractSuffix(this.totalCount);
+
+      // Convert "323.31 Cr" → 323
+      this.endCounterValue = this.convertFormattedValue(this.totalCount);
+
+      console.log("Original:", this.totalCount);
+      console.log("Counter stops at:", this.endCounterValue);
+      console.log("Suffix:", this.formattedSuffix);
           if(this.totalCount){
           this.initializeCounter();
           }
@@ -136,68 +150,76 @@ export class ProjectDashboardLevel implements OnInit {
     })
       
   }
+convertFormattedValue(val: string): number {
+    if (!val) return 0;
 
+    val = val.toUpperCase().trim();
+
+    let numericPart = parseFloat(val); // extracts 323.31
+    if (isNaN(numericPart)) return 0;
+
+    return Math.floor(numericPart); // 323
+  }
+
+  extractSuffix(val: string) {
+    let raw = val.toUpperCase();
+
+    if (raw.includes("CR")) this.formattedSuffix = "Cr";
+    else if (raw.includes("L")) this.formattedSuffix = "L";
+    else if (raw.includes("K")) this.formattedSuffix = "K";
+    else if (raw.includes("M")) this.formattedSuffix = "M";
+    else if (raw.includes("B")) this.formattedSuffix = "B";
+    else this.formattedSuffix = "";
+  }
+
+  formatNumber(value: number) {
+    let formatted = Math.floor(value).toString(); // Only integer
+    this.formattedDisplayChars = formatted.split('');
+     this.formattedDisplayChars3 = formatted.split('');
+      this.formattedDisplayChars4 = formatted.split('');
+       this.formattedDisplayChars5 = formatted.split('');
+  }
+  
  initializeCounter() {
-    const digits = this.digits === 'auto' || this.digits < String(this.endCounterValue).length ? String(this.endCounterValue).length : this.digits;
-    // Set initial values
+    const digits = (this.digits === 'auto' || this.digits < String(this.endCounterValue).length)
+      ? String(this.endCounterValue).length
+      : this.digits;
+
     let currentValue = 0;
     this.numbers = this.padNumber(currentValue, digits);
-    // Start the counting process
     this.startCounting(currentValue);
   }
 
   private startCounting(currentValue: number): void {
-    const endValue = this.endCounterValue;    
-    let currentSpeed = 20;
-    if (endValue === 0) {
-      return;
-    } 
-     else if (endValue - currentValue < 5) {
-      currentSpeed = 200;
-      currentValue += 1;
-    } else if (endValue - currentValue < 15) {
-      currentSpeed = 50;
-      currentValue += 1;
-    } else if (endValue - currentValue < 50) {
-      currentSpeed = 25;
-      currentValue += 3;
-    } 
-    else if (endValue - currentValue < 100) {
-      currentSpeed = 20;
-      currentValue += 5;
-    } 
-    else if (endValue - currentValue < 300) {
-      currentSpeed = 20;
-      currentValue += 10;
-    } 
-    else if (endValue - currentValue < 1000) {
-      currentSpeed = 15;
-      currentValue += 50;
-    }
-    else if (endValue - currentValue < 10000) {
-      currentSpeed = 10;
-      currentValue += 100;
-    }
-    else {
-      currentSpeed = 5;
-      currentValue += 1000;           
-    }
-    // Update current value
+    const endValue = this.endCounterValue;
+    let speed = 20;
+
+    if (endValue === 0) return;
+
+    const diff = endValue - currentValue;
+
+    if (diff < 5) { speed = 200; currentValue += 1; }
+    else if (diff < 15) { speed = 50; currentValue += 1; }
+    else if (diff < 50) { speed = 25; currentValue += 3; }
+    else if (diff < 100) { speed = 20; currentValue += 5; }
+    else if (diff < 300) { speed = 20; currentValue += 10; }
+    else if (diff < 1000) { speed = 15; currentValue += 50; }
+    else if (diff < 10000) { speed = 10; currentValue += 100; }
+    else { speed = 5; currentValue += 1000; }
+
     this.numbers = this.padNumber(currentValue, this.digits);
-    // Recursive call until the end value is reached
-    if (endValue !== currentValue) {
-      setTimeout(() => {
-        this.startCounting(currentValue);
-      }, currentSpeed);
+    this.formatNumber(currentValue);
+
+    if (currentValue !== endValue) {
+      setTimeout(() => this.startCounting(currentValue), speed);
     }
   }
 
   private padNumber(num: number, width: number, z: string = '0'): number[] {
-    let numStr = num + '';
-    numStr = numStr.padStart(width, z);
-    return numStr.split('').map(Number);
+    let str = num + '';
+    str = str.padStart(width, z);
+    return str.split('').map(Number);
   }
-
 
   viewLevel(val,levelval,name,groupId){
     console.log(val);
@@ -245,8 +267,20 @@ export class ProjectDashboardLevel implements OnInit {
     else{
      this.totalCount3=0;
    }
-   this.endCounterValue3=parseInt(this.totalCount3);
-   console.log(this.endCounterValue3);
+  //  this.endCounterValue3=parseInt(this.totalCount3);
+  //  console.log(this.endCounterValue3);
+    // Original API value (Example: "323.31 Cr")
+      
+
+      // Detect suffix Cr/K/M/B
+      this.extractSuffix(this.totalCount3);
+
+      // Convert "323.31 Cr" → 323
+      this.endCounterValue3 = this.convertFormattedValue(this.totalCount3);
+
+      console.log("Original:", this.totalCount3);
+      console.log("Counter stops at:", this.endCounterValue3);
+      console.log("Suffix:", this.formattedSuffix);
    if(this.totalCount3){
    this.initializeCounter3();
       }
@@ -261,6 +295,8 @@ export class ProjectDashboardLevel implements OnInit {
   // LEVEL -3
   private initializeCounter3() {
     const digits = this.digits3 === 'auto' || this.digits3 < String(this.endCounterValue3).length ? String(this.endCounterValue3).length : this.digits3;
+     
+
     // Set initial values
     let currentValue = 0;
     this.numbers3 = this.padNumber3(currentValue, digits);
@@ -305,14 +341,14 @@ export class ProjectDashboardLevel implements OnInit {
     }
     // Update current value
     this.numbers3 = this.padNumber3(currentValue, this.digits3);
+    this.formatNumber(currentValue);
 
     // Recursive call until the end value is reached
-    if (endValue !== currentValue) {
-      setTimeout(() => {
-        this.startCounting3(currentValue);
-      }, currentSpeed);
+    if (currentValue !== endValue) {
+      setTimeout(() => this.startCounting3(currentValue), currentSpeed);
     }
-  }
+    }
+  
   private padNumber3(num: number, width: number, z: string = '0'): number[] {
     let numStr = num + '';
     numStr = numStr.padStart(width, z);
@@ -356,8 +392,20 @@ export class ProjectDashboardLevel implements OnInit {
       else{
         this.totalCount4=0;
       }    
-      this.endCounterValue4=parseInt(this.totalCount4);
-      console.log(this.endCounterValue4);
+      // this.endCounterValue4=parseInt(this.totalCount4);
+      // console.log(this.endCounterValue4);
+        // Original API value (Example: "323.31 Cr")
+     
+
+      // Detect suffix Cr/K/M/B
+      this.extractSuffix(this.totalCount4);
+
+      // Convert "323.31 Cr" → 323
+      this.endCounterValue4 = this.convertFormattedValue(this.totalCount4);
+
+      console.log("Original:", this.totalCount4);
+      console.log("Counter stops at:", this.endCounterValue4);
+      console.log("Suffix:", this.formattedSuffix);
       if(this.totalCount4){
       this.initializeCounter4();
       }  
@@ -371,6 +419,8 @@ export class ProjectDashboardLevel implements OnInit {
    // Level -4 
    private initializeCounter4() {
     const digits = this.digits4 === 'auto' || this.digits4 < String(this.endCounterValue4).length ? String(this.endCounterValue4).length : this.digits4;
+     
+
     // Set initial values
     let currentValue = 0;
     this.numbers4 = this.padNumber4(currentValue, digits);
@@ -415,13 +465,13 @@ export class ProjectDashboardLevel implements OnInit {
     }
     // Update current value
     this.numbers4 = this.padNumber4(currentValue, this.digits4);
+    this.formatNumber(currentValue);
     // Recursive call until the end value is reached
-    if (endValue !== currentValue) {
-      setTimeout(() => {
-        this.startCounting4(currentValue);
-      }, currentSpeed);
+    if (currentValue !== endValue) {
+      setTimeout(() => this.startCounting(currentValue), currentSpeed);
     }
-  }
+    }
+  
   private padNumber4(num: number, width: number, z: string = '0'): number[] {
     let numStr = num + '';
     numStr = numStr.padStart(width, z);
@@ -452,8 +502,20 @@ export class ProjectDashboardLevel implements OnInit {
         else{
           this.totalCount5=0;
         }
-        this.endCounterValue5=parseInt(this.totalCount5);
-        console.log(this.endCounterValue5);
+        // this.endCounterValue5=parseInt(this.totalCount5);
+        // console.log(this.endCounterValue5);
+          // Original API value (Example: "323.31 Cr")
+      
+
+      // Detect suffix Cr/K/M/B
+      this.extractSuffix(this.totalCount);
+
+      // Convert "323.31 Cr" → 323
+      this.endCounterValue5 = this.convertFormattedValue(this.totalCount5);
+
+      console.log("Original:", this.totalCount5);
+      console.log("Counter stops at:", this.endCounterValue5);
+      console.log("Suffix:", this.formattedSuffix);
         if(this.totalCount5){
         this.initializeCounter5();
         }
@@ -466,7 +528,9 @@ export class ProjectDashboardLevel implements OnInit {
 
      // Level - 5
      private initializeCounter5() {
-      const digits = this.digits5 === 'auto' || this.digits5 < String(this.endCounterValue5).length ? String(this.endCounterValue5).length : this.digits5;
+       const digits = this.digits5 === 'auto' || this.digits5 < String(this.endCounterValue5).length ? String(this.endCounterValue5).length : this.digits5;
+       
+
       // Set initial values
       let currentValue = 0;
       this.numbers5 = this.padNumber5(currentValue, digits);
@@ -511,13 +575,17 @@ export class ProjectDashboardLevel implements OnInit {
       }
       // Update current value
       this.numbers5 = this.padNumber5(currentValue, this.digits4);
+      this.formatNumber(currentValue);
       // Recursive call until the end value is reached
-      if (endValue !== currentValue) {
-        setTimeout(() => {
-          this.startCounting5(currentValue);
-        }, currentSpeed);
-      }
+      // if (endValue !== currentValue) {
+      //   setTimeout(() => {
+      //     this.startCounting5(currentValue);
+      //   }, currentSpeed);
+       if (currentValue !== endValue) {
+      setTimeout(() => this.startCounting5(currentValue), currentSpeed);
     }
+      }
+    
     private padNumber5(num: number, width: number, z: string = '0'): number[] {
       let numStr = num + '';
       numStr = numStr.padStart(width, z);
@@ -525,3 +593,7 @@ export class ProjectDashboardLevel implements OnInit {
     }
 
 }
+
+
+
+

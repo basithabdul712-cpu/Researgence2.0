@@ -12,15 +12,12 @@ import { Ng2GoogleChartsModule } from 'ng2-google-charts';
 import { SharedModule } from "../../shared/shared.module";
 import { NewrequestRoutingModule } from './Newrequest-routing.module';
 import { NewrequestComponent } from './Newrequest/newrequest.component';
-import { PRSKRAScoringComponent } from './Newrequest/prs-kra-scoring/prs-kra-scoring.component';
-import { AgGridComponent } from '../faculties/faculty-compare/ag-grid/ag-grid.component';
-import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 
 
 
 @NgModule({
   declarations: [
-    NewrequestComponent,PRSKRAScoringComponent
+    NewrequestComponent
   ],
   imports: [
     CommonModule,
@@ -34,8 +31,6 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
     NgxChartsModule,
     Ng2GoogleChartsModule,
     SharedModule,
-    AgGridComponent,
-    BsDatepickerModule.forRoot(),
     // NgxDatatableModule
   ]
 })

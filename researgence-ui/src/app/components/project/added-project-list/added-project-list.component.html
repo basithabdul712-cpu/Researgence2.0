@@ -20,7 +20,7 @@
       }" #blueheader style="padding-left: 7px;">
            <div class="container container-90 ">
           <div class="row">
-         <div class="col-lg-7 col-md-7 col-sm-7 text-white" [ngStyle] = "{'margin-top' : stickyEnable ? '' : '20px'}" style="">
+         <div class="col-lg-7 col-md-7 col-sm-7 text-white" [ngStyle] = "{'margin-top' : stickyEnable ? '' : '20px'}" >
                  <h2>Welcome to Your Researgence Repository</h2>
                  <p style="margin-top: 0;">Learn more about ROR's coverage by watching this video.</p>
            <p><img src="https://researgence.ai/univ-assets/cssimage/help-icon.png" alt="help" width="30" style="margin-right: 15px;">For support, click <a class="link-green" href="/newrequest">here</a> to contact our team.</p>
@@ -88,6 +88,7 @@
                     <th  scope="col" class="name" (click)="sortdate('projectEndDAte')">End Date<span [ngClass]="'sorting_'+ currentSortDirection+'_'+(currentSortColumn == 'projectEndDAte' ? 'projectEndDAte' : 'undefined')"></span></th>
                     <th  scope="col" class="name" (click)="sort('createdBy')">CreatedBy<span [ngClass]="'sorting_'+ currentSortDirection+'_'+(currentSortColumn == 'createdBy' ? 'createdBy' : 'undefined')"></span></th>
                     <th  scope="col" class="name" (click)="sortdate('completionDate')">Completion Date<span [ngClass]="'sorting_'+ currentSortDirection+'_'+(currentSortColumn == 'completionDate' ? 'completionDate' : 'undefined')"></span></th>
+                    <th  style="width: 35%;" scope="col" class="name" >Project Detailing</th>
                     <th  scope="col" class="name">Action</th>
                   </tr>
                   </thead>
@@ -110,6 +111,20 @@
                       <td>{{item.projectEndDAte | date:'dd/MM/yyyy'}}</td>
                       <td>{{item.createdBy}}</td>
                       <td>{{item.completionDate | date:'dd/MM/yyyy'}}</td>
+                      <!-- <td>{{item.projectEntryCompletionPercentage}}</td> -->
+                       <th style="width: 35%;" scope="col" class="name">
+                          Project Detailing
+                          <div class="progress" style="height: 20px; margin-top: 5px;">
+                            <div class="progress-bar" role="progressbar"
+                                [ngStyle]="{ 'width': item.projectEntryCompletionPercentage + '%' }"
+                                [attr.aria-valuenow]="item.projectEntryCompletionPercentage"
+                                aria-valuemin="0" aria-valuemax="100"
+                                style="background-color: mediumseagreen !important;">
+                              {{item.projectEntryCompletionPercentage}}%
+                            </div>
+                          </div>
+                        </th>
+
                       <td>
                         
                           <a style="font-size: 20px;cursor: pointer;" (click)="gotoedit(item.projectId)" class="fa fa-edit control-btn"></a>
@@ -254,7 +269,7 @@
                       </div>
                       <div class="col-lg-9">
                         <!-- <input style="height: 35px;border: 1px solid lightgray;" type="text" id="" placeholder="<Enter the Technology Areas>" name="patTitle" [(ngModel)]="projectBasicDl" >      -->
-                          <input style="border: 0;border-bottom: #ccc 2px solid;der: 1px solid lightgray;"  type="text" class="form-control" placeholder="Enter ResearchArea" [(ngModel)]="newTag" (keydown.enter)="addTag()" (keyup)="onResearcher(newTag)" #inputBox/>
+                          <input style="border: 0;border-bottom: #ccc 2px solid;border: 1px solid lightgray;"  type="text" class="form-control" placeholder="Enter ResearchArea" [(ngModel)]="newTag" (keydown.enter)="addTag()" (keyup)="onResearcher(newTag)" #inputBox/>
                           <ul *ngIf="researchDrop"  class="editDrop" style="background: #d2d4d6;">
                             <li *ngFor="let list of researchname"  (click)="onInputTag(list.value)">
                                {{ list.value }}

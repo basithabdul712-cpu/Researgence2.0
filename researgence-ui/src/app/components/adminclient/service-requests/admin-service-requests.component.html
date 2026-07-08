@@ -113,21 +113,22 @@
                   <thead style="background: #0151be;color: #fff;">
                     <tr>
                       <th scope="col" class="name">S.NO</th>
-                      <th style="width: 15%;" scope="col" class="name">UNIVERSITY</th>
-                      <th style="width: 15%" scope="col" class="name">REQUESTED BY</th>
+                      <!-- <th style="width: 15%;" scope="col" class="name">UNIVERSITY</th> -->
+                      <th style="width: 15%" scope="col" class="name">ASSIGNED BY</th>
                       <th style="width: 20%" scope="col" class="name">QUERY</th>
                       <th scope="col" class="name">PRIORITY</th>
                       <th scope="col" class="name">STATUS</th>
                       <th style="width: 20%" scope="col" class="name">CREATED ON</th>
                       <th scope="col" class="name">TYPE</th>
                       <th style="width: 20%" scope="col" class="name">CATEGORY </th>
+                      <th scope="col" class="name">REMARK</th>
                       <th scope="col" class="name">ACTION</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr *ngFor="let d of data ,let i=index">
                       <td class="td">{{i+1}}</td>
-                      <td class="td">{{d.universityName}}</td>
+                      <!-- <td class="td">{{d.universityName}}</td> -->
                       <td class="td">{{d.resolvedBy}}</td>
                       <td class="td">{{d.requestDescription}}</td>
                       <td class="td">{{d.priority}}</td>
@@ -135,6 +136,7 @@
                       <td class="td">{{d.createdOn}}</td>
                       <td class="td">{{d.serviceType}}</td>
                       <td class="td">{{d.category}}</td>
+                      <td class="td">{{d.remark}}</td>
                       <td class="td" *ngIf="d.status!='Resolved'"><button type="button" class="btn btn-primary"
                           (click)="evaluate(d.universityId,d.serviceRequestId)">EVALUATION</button></td>
                       <td class="td" *ngIf="d.status=='Resolved'"><button type="button" class="btn btn-primary"

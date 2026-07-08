@@ -337,12 +337,12 @@ export class PatentEditComponent implements OnInit {
      this.roleId = this.authservice.getProfileObs();
      this.user = this.authservice.getUserDetail();
      this.Name=this.user['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
-     this.authservice.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
-          this.role=x;
+    //  this.authservice.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
+          this.role=JSON.parse(localStorage.getItem('RoleSelection'));
           const data=this.role.filter(item=> item.roleId==this.roleId);
           this.roleName=data[0].roleName;
           console.log(this.roleName)
-      });
+      // });
 
       this.facService.patentEditRecord(this.patId,this.univId,this.user.UserId,this.roleId).subscribe(t=>{
           this.patEditList=t;

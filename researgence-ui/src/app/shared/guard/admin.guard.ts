@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { AuthService } from '../services/firebase/auth.service';
+import { EncryptService } from '../services/encrypt.service';
 
 @Injectable({
   providedIn: 'root'
@@ -9,7 +10,7 @@ import { AuthService } from '../services/firebase/auth.service';
 export class AdminGuard implements CanActivate {
   checkSubscription:any[];
   scorebookEnable:boolean=false;
-  constructor(public authService: AuthService,
+  constructor(public authService: AuthService, private encrypt:EncryptService,
     public router: Router) { }
   canActivate(next: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
     // Guard for user is login or not
@@ -18,8 +19,13 @@ export class AdminGuard implements CanActivate {
     let userRole=this.authService.getProfileObs();
     let userDetail=this.authService.getUserDetail();
 
-    this.authService.getUnivSubscriptionModule(userDetail.UniversityId,userRole,userDetail.UserId).subscribe((x:any)=>{
-      this.checkSubscription=x;
+    const data = JSON.parse(localStorage.getItem('UnivSubcripModuleConsolidated'));
+        console.log(data);
+        
+
+    // this.authService.getUnivSubscriptionModule(userDetail.UniversityId,userRole,userDetail.UserId).subscribe((x:any)=>{
+    if(data){
+      this.checkSubscription=data.univSubscriptionModuleCheck;
       let scorbookCheck= this.checkSubscription.filter(item=> item.subscriptionModule==="Scorebook"&&item.isApplicable==="0");    
       console.log(scorbookCheck);
       if(scorbookCheck.length>0){
@@ -27,7 +33,8 @@ export class AdminGuard implements CanActivate {
             console.log(this.scorebookEnable);
             
           }
-    })
+        }
+    // })
     
     if (!user) {
       this.router.navigate(['/auth/login']);

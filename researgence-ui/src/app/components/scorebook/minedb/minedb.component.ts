@@ -215,6 +215,22 @@ export class MinedbComponent implements OnInit {
   rankingValue: any;
   rankingId: any;
   selectAllRankingPubType: boolean=false;
+journalMetricMap: any = {
+   ImpactFactor: 'Impact Factor',
+  CiteScore: 'Cite Score',
+  QRankSC: 'SCS Quartile',
+  QRankWOS: 'WOS Quartile',
+  SNIP: 'SNIP',
+  SJR: 'SJR',
+  SCI: 'SCI',
+  ABDC: 'ABDC',
+  UGC: 'UGC',
+  UGCCareGroup1: 'UGCCareGroup1',
+  UGCLink: 'UGCLink',
+  Nature: 'Nature',
+  SSCI: 'SSCI',
+  ScimagoHindex: 'ScimagoHindex'
+};
 
   constructor( private router:Router,private authService:AuthService,private scoreservice:ScorebookService,private modalService: NgbModal,
     private menuService:MenuService,private facultyservice: FacultiesService,private fb: FormBuilder,private service:AdminclientService) {
@@ -247,14 +263,14 @@ export class MinedbComponent implements OnInit {
       this.universityName=this.user.University;
       this.userId=this.user.UserId;
       
-      this.authService.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
-              this.role=x;
+      // this.authService.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
+        this.role=JSON.parse(localStorage.getItem('RoleSelection'));
         console.log(this.role);
         
               const data=this.role.filter(item=> item.roleId==this.roleId);
                this.roleName=data[0].roleName;
               console.log(this.roleName)
-             }) 
+        //      }) 
         this.menuService.isMenuOpen$.subscribe(isOpen => {
           this.isMenuOpen = isOpen;
       });
@@ -1137,7 +1153,7 @@ export class MinedbComponent implements OnInit {
           
           this.selectedTab = 'apa';
           
-            if(this.publicationTitle!=null||this.tempfromYear!=undefined||this.checkedList.length>0||this.temptoYear!=undefined||this.pubtype!=undefined||
+            if(this.publicationTitle!=null||this.tempfromYear!=undefined||this.checkedList.length>0||this.checkedListJournal.length>0||this.temptoYear!=undefined||this.pubtype!=undefined||
               this.authorname!=undefined||this.facultyname!=undefined||this.journalname!=undefined||this.Campusfiter!=undefined||this.filterSchool!=undefined||this.Institutefilter!=undefined||this.departmentfilter!=undefined||this.quartile!=undefined||this.issn!=undefined||this.isbn!=undefined||this.rankingValue!=undefined){
                 
                   this.enableMine=true;
@@ -1296,20 +1312,28 @@ export class MinedbComponent implements OnInit {
                     });
                   }
 
-                  if(this.checkedListJournal.length>0){
-                    // convert list to string and separte by values from List od DB
-                    let idsJournal = this.checkedListJournal.map(item => item.id).join(',');
-                    let valuesJournal = this.checkedListJournal.map(item => item.value).join(',');
+                 if (this.checkedListJournal.length > 0) {
 
-                    this.pubSearchList.push({
-                      columnName: "PublicationSourceDBName",
-                      searchType: this.andorTypeJournal,
-                      searchId: idsJournal,
-                      searchValue: valuesJournal,
-                      rangeFrom: null,
-                      rangeTo: null,
-                    });
-                  }
+  // map UI values to API values
+  const mappedValues = this.checkedListJournal.map(item =>
+    this.journalMetricMap[item.value] || item.value
+  );
+
+  const idsJournal = this.checkedListJournal.map(item => item.id).join(',');
+  const valuesJournal = mappedValues.join(',');
+
+  console.log('Journal Filter Sent:', valuesJournal); // 🔍 DEBUG
+
+  this.pubSearchList.push({
+    columnName: 'PublicationSourceDBName',
+    searchType: this.andorTypeJournal, // AND / OR
+    searchId: idsJournal,
+    searchValue: valuesJournal,
+    rangeFrom: null,
+    rangeTo: null
+  });
+}
+
 
                   // if(this.authorname!=undefined){
                   //   this.pubSearchList.push({

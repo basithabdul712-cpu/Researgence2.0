@@ -79,7 +79,7 @@ export class HeaderComponent implements OnInit {
     private advancesearch:CommonsearchService,
     private menuService:MenuService, private service:FacultiesService, private http: HttpClient) {
       
-    translate.setDefaultLang('en');
+    // translate.setDefaultLang('en');
   }
 
 
@@ -254,6 +254,39 @@ export class HeaderComponent implements OnInit {
     else if(this.tempUnivName.includes("Mahindra University")){
       this.univImage="https://researgence.ai/univ-assets/icon/mahindrauniversity-logo.png";
     }
+     else if(this.tempUnivName.includes("Pimpri Chinchwad College Of Engineering")){
+      this.univImage="https://researgence.ai/univ-assets/icon/pccoepune-logo.png";
+    }
+    else if(this.tempUnivName.includes("Assam down town University")){
+      this.univImage="https://researgence.ai/univ-assets/icon/adtu-logo.png";
+    }
+    else if(this.tempUnivName.includes("TCG Centres for Research and Education in Science and Technology")){
+      this.univImage="https://researgence.ai/univ-assets/icon/tcgcrest-logo.png";
+    }
+    else if(this.tempUnivName.includes("JAIN (Deemed-to-be University)")){
+      this.univImage="https://researgence.ai/univ-assets/icon/jainuniversity-logo.png";
+    }
+    else if(this.tempUnivName.includes("Manipal University Jaipur")){
+      this.univImage="https://researgence.ai/univ-assets/icon/jaipur-manipal-logo.png";
+    }
+    else if(this.tempUnivName.includes("SYMBIOSIS INTERNATIONAL (Deemed University)")){
+      this.univImage="https://researgence.ai/univ-assets/icon/siu-logo.png";
+    }
+      else if(this.tempUnivName.includes("Bharati Vidyapeeth (Deemed to be University)")){
+      this.univImage="https://researgence.ai/univ-assets/icon/bvuniversity-logo.png";
+    }
+    else if(this.tempUnivName.includes("Shri Guru Ram Rai University")){
+      this.univImage="https://researgence.ai/univ-assets/icon/sgrru-logo.png";
+    }
+    else if(this.tempUnivName.includes("JSPM University")){
+      this.univImage="https://researgence.ai/univ-assets/icon/jspmuni-logo.png";
+    }
+    else if(this.tempUnivName.includes("MNR University")){
+      this.univImage="https://researgence.ai/univ-assets/icon/mnruniversity-logo.png";
+    }
+    else if(this.tempUnivName.includes("Rajalakshmi Engineering College")){
+      this.univImage="https://researgence.ai/univ-assets/icon/rajalakshmi-logo.png";
+    }
     else{
 
       // For Prod and Dev
@@ -267,14 +300,21 @@ export class HeaderComponent implements OnInit {
     this.Name=this.userDetail['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
     
         //For rolename getting
-        this.authservice.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
-           this.role=x;
-           if(this.username){
+
+        this.role = JSON.parse(localStorage.getItem('RoleSelection'));
+        console.log(this.role);
+        
+
+        // this.authservice.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
+        //    this.role=x;
+           if(this.username && this.role && Array.isArray(this.role)){
             const data=this.role.filter(item=> item.roleId==this.username);
-            this.roleName=data[0].roleName;
-            console.log(this.roleName)
+            if(data && data.length > 0) {
+              this.roleName=data[0].roleName;
+              console.log(this.roleName);
             }
-         })
+            }
+        //  })
     if(this.username){
        this.getNotification();
       //  this.timerSubscription = interval(300000) 
@@ -288,10 +328,12 @@ export class HeaderComponent implements OnInit {
     
     this.user=this.authService.getUserDetail();
     this.universityName= this.userDetail.University;
-    this.authService.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
-      this.role=x
-      console.log(x)
-     })
+    // this.authService.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
+    //   this.role=x
+    //   console.log(x)
+    //  })
+
+     this.role = JSON.parse(localStorage.getItem('RoleSelection'));
 
     
     this.navServices.items.subscribe(menuItems => {
@@ -326,8 +368,8 @@ export class HeaderComponent implements OnInit {
 
   fetchImage() {
 
-    this.service.GetPath(this.user.UniversityId,this.user.UserId,'1').subscribe(x=>{
-      this.imgPath=x;
+    // this.service.GetPath(this.user.UniversityId,this.user.UserId,'1').subscribe(x=>{
+      this.imgPath=JSON.parse( localStorage.getItem('profileDocumentPath'));
       console.log(this.imgPath);  
       if(this.imgPath){  
         if(this.imgPath.proposedFileName!=null){
@@ -348,7 +390,7 @@ export class HeaderComponent implements OnInit {
         console.error('Error fetching Image:', error);
       });
     }
-  }) 
+  // }) 
 
 }
 
@@ -442,6 +484,7 @@ export class HeaderComponent implements OnInit {
      else {
       console.log(val);
       localStorage.removeItem('profile');
+      localStorage.removeItem('dashboardData');
       this.authService.setProfileObs(val);
       alert("Role Switched to " + name);
       setTimeout(() => {

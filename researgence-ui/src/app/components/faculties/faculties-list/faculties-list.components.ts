@@ -137,12 +137,12 @@ export class FacultiesListComponent implements OnInit {
         });
 
       //For rolename getting
-          this.authservice.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
-            this.role=x;
-            const data=this.role.filter(item=> item.roleId==this.tempRole);
-            this.roleName=data[0].roleName;
+          // this.authservice.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
+            this.role=JSON.parse(localStorage.getItem('RoleSelection'));
+            const dataRole=this.role.filter(item=> item.roleId==this.tempRole);
+            this.roleName=dataRole[0].roleName;
             console.log(this.roleName)
-            });
+            // });
 
            this.onWindowScroll();     
 
@@ -167,8 +167,17 @@ export class FacultiesListComponent implements OnInit {
                 }   
             });
 
-            this.service.getUnivCheckModule(this.userDetail.UniversityId).subscribe(t=>{  
-              this.moduleList=t;
+            const data = (() => {
+                  try {
+                    return JSON.parse(localStorage.getItem('UnivSubcripModuleConsolidated'));
+                  } catch (e) {
+                    console.error('Failed to parse UnivSubcripModuleConsolidated from localStorage:', e);
+                    return null;
+                  }
+                })();
+
+            // this.service.getUnivCheckModule(this.userDetail.UniversityId).subscribe(t=>{  
+              this.moduleList=data.univModuleCheck;
               if(this.moduleList.length>0){
               let pubList=this.moduleList.filter(x=>x.moduleName=="Publications"||x.moduleName=="Patents"||x.moduleName=="Edited Publications"||x.moduleName=="Design Patent"||x.moduleName=="Copyrights"||x.moduleName=="Trademarks"||x.moduleName=="Projects");
                  for(let i=0;i<pubList.length;i++){
@@ -195,7 +204,7 @@ export class FacultiesListComponent implements OnInit {
                   }
                  }
                 }
-            });
+            // });
            
           } 
 

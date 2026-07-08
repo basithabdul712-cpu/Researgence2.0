@@ -494,7 +494,7 @@
                   <div class="col-lg-3 mt-1x">
                     <div class="input">
                       <input placeholder="Year" type="text" style="height: 39px; border-radius: 5px; border: #ccc 1px solid;"  bsDatepicker [(ngModel)]="tempfromYear" (ngModelChange)="onSelectYear(temptoYear)" [(bsValue)]="toYear"
-                                      [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }">
+                                      [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }" [readonly]="true">
                       <!-- <input type="text" placeholder="" name="checkValues.year" [(ngModel)]="checkValues.year"> -->
                       <!-- <label>Year</label> -->
                     </div>
@@ -663,7 +663,7 @@
                         <label>State</label>
                       </div>
                       <div class="input" *ngIf="i === editRowId">
-                        <select class="form-select" name="f.stateName" [(ngModel)]="f.stateName" (ngModelChange)="stateFiltersHome(f.stateName,i)">
+                        <select class="form-select" name="f.stateName" [(ngModel)]="f.stateName" (ngModelChange)="stateFiltersHome(f.stateName,i)"[disabled]="!f.countryName">
                           <option value="" selected disabled>Select State</option>
                           <option *ngFor="let item of uniqState" >{{item}}</option>                      
                         </select>
@@ -675,38 +675,41 @@
                         <label>Location</label>
                       </div>
                       <div class="input" *ngIf="i === editRowId">
-                        <select class="form-select" name="f.locationName" [(ngModel)]="f.locationName" (ngModelChange)="baseLocfilter(f.locationName,i)">
+                        <select class="form-select" name="f.locationName" [(ngModel)]="f.locationName" (ngModelChange)="baseLocfilter(f.locationName,i)"[disabled]="!f.stateName">
                           <option value="" selected disabled>Select Location</option>
                           <option *ngFor="let item of uniqueLocationNames" >{{item}}</option>                      
                         </select>
                       </div>
                     </div>
-                    <div class="col-lg-3 mt-1x" *ngIf="i !== editRowId&&f.schoolEnable!=false">
+                   <div class="col-lg-3 mt-1x" *ngIf="i !== editRowId&&f.schoolEnable!=false">
                       <div class="input"  [ngClass]="{ 'filled': f.schoolName }" style="color: black;">
-                        <input type="text" placeholder="" name="f.schoolName" [(ngModel)]="f.schoolName" readonly > 
-                        <label>School</label>
+                        <input type="text" placeholder="" name="f.schoolName" [(ngModel)]="f.schoolName" readonly >
+                        <label>School<span style="color: red;">*</span></label>
                       </div>
                       </div>
                     <div class="col-lg-3 mt-1x" *ngIf="i === editRowId&&f.schoolEnable!=false">
                       <div class="input" >
-                        <select class="form-select" name="f.schoolName" [(ngModel)]="f.schoolName" (ngModelChange)="baseSchfilter(f.schoolName,i)">
+                        <select class="form-select" name="f.schoolName" [(ngModel)]="f.schoolName" (ngModelChange)="baseSchfilter(f.schoolName,i)"[disabled]="!f.locationName">
                           <option value="" selected disabled>Select School</option>
                           <option *ngFor="let item of layerSchool" >{{item}}</option>                      
                         </select>
                       </div>
                     </div>
-                    <div class="col-lg-3 mt-1x">
+                        <div class="col-lg-3 mt-1x">
                       <div class="input" *ngIf="i !== editRowId" [ngClass]="{ 'filled': f.instituteName }" style="color: black;">
                         <input type="text" placeholder="" name="f.instituteName" [(ngModel)]="f.instituteName" readonly >
                         <label>Institute</label>
                       </div>
                       <div class="input" *ngIf="i === editRowId">
-                        <select class="form-select" name="f.instituteName" [(ngModel)]="f.instituteName" (ngModelChange)="baseInstfilter(f.instituteName,i)">
-                          <option value="" selected disabled>Select Institute</option>
-                          <option *ngFor="let item of layerIns" >{{item}}</option>                      
-                        </select>
+                        <input autocomplete="off" type="text" placeholder="" name="f.instituteName" [(ngModel)]="f.instituteName" (keyup)="SearchHomeInstitute(f.instituteName,i)" (click)="SearchHomeInstitute(f.instituteName,i)"[disabled]="f.schoolEnable ? !f.schoolName : !f.locationName">
+                        <label>Institute</label>
                       </div>
-                    </div> 
+                      <ul class="editAuthor" *ngIf="ipHomeInstDrop&&i==editRowId" style="background: #d2d4d6; z-index: 999; position: absolute; max-height: 200px; overflow-y: auto;" (mouseleave)="ipHomeInstDrop=false">
+                        <li *ngFor="let item of fillHomeInst"  (click)="onSelectHomeInstitute(item,i)">
+                           {{item}}
+                        </li>
+                      </ul>
+                    </div>
                   </div>
                   <div class="row">
                     <div class="col-lg-3 mt-1x">
@@ -715,11 +718,14 @@
                         <label>Department</label>
                       </div>
                       <div class="input" *ngIf="i === editRowId">
-                        <select class="form-select" name="f.departmentName" [(ngModel)]="f.departmentName" (ngModelChange)="baseDeptfilter(f.departmentName,i)">
-                          <option value="" selected disabled>Select Department</option>
-                          <option *ngFor="let item of layerDept" >{{item}}</option>                      
-                        </select>
+                        <input autocomplete="off" type="text" placeholder="" name="f.departmentName" [(ngModel)]="f.departmentName" (keyup)="SearchHomeDepartment(f.departmentName,i)" (click)="SearchHomeDepartment(f.departmentName,i)"[disabled]="!f.instituteName">
+                        <label>Department</label>
                       </div>
+                      <ul class="editAuthor" *ngIf="ipHomeDeptDrop&&i==editRowId && isInstituteSelected[i] && fillHomeDept?.length > 0" style="background: #d2d4d6;" (mouseleave)="ipHomeDeptDrop=false">
+                        <li *ngFor="let item of fillHomeDept"  (click)="onSelectHomeDepartment(item,i)">
+                           {{item}}
+                        </li>
+                      </ul>
                       </div>
                     <div class="col-lg-3 mt-1x">
                       <div class="input" *ngIf="i === editRowId">
@@ -750,20 +756,23 @@
                         </li>
                     </ul>
                     </div>
-                    <div class="col-lg-3 mt-1x" *ngIf="!rfsEnable" style="display: flex;flex-flow: row-reverse;">
+                    <div class="col-lg-3 mt-1x" *ngIf="!rfsEnable" style="display: flex;flex-flow: row-reverse;align-items: baseline;">
                       <button class="btn-solid-blue float-right" style="margin-left: 5px;" (click)="clearDetails()">Clear</button>
                       <button class="btn-solid-blue float-right" style="margin-left: 5px;" (click)="editDetailsHome(i)">Edit</button>
-                      <button class="btn-solid-blue float-right"  (click)="addNewDetails('home')">Add</button>
+                      <!-- <button class="btn-solid-blue float-right"  (click)="addNewDetails('home')">Add</button> -->
+                       <button class="btn-solid-blue float-right"  (click)="validateAddHome(f,i)">Add</button>
                     </div>
                   </div>
                   <div class="row"*ngIf="rfsEnable"  >
                     <div class="col-lg-9 mt-1x">
-                      </div>
+                     
                       <div class="col-lg-3 mt-1x" style="display: flex;flex-flow: row-reverse;">
                         <button class="btn-solid-blue float-right" style="margin-left: 5px;" (click)="clearDetails()">Clear</button>
                         <button class="btn-solid-blue float-right" style="margin-left: 5px;" (click)="editDetailsHome(i)">Edit</button>
-                        <button class="btn-solid-blue float-right"  (click)="addNewDetails('home')">Add</button>
+                        <!-- <button class="btn-solid-blue float-right"  (click)="addNewDetails('home')">Add</button> -->
+                         <button class="btn-solid-blue float-right"  (click)="validateAddHome(f,i)">Add</button>
                       </div>
+                       </div>
                   </div>
                 </div>
               </div>

@@ -67,6 +67,13 @@ export class AgGridComponent implements OnInit,OnChanges {
   ngOnInit(): void {
 
       let pathName = window.location.pathname.split("/")[1];
+
+      console.log(pathName);
+      if(pathName=="performance-analysis-dashboard"){
+         pathName=window.location.pathname;
+      }
+      console.log(pathName);
+        
        
   if(pathName == "facultyProfiles"){
 
@@ -336,17 +343,18 @@ export class AgGridComponent implements OnInit,OnChanges {
               { headerName:"User ID",field: "userId",hide: true},
               { headerName:"Name of Faculty",field: "authorName",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell',cellRenderer: AuthorLinkRendererComponent},
               { headerName:"Total",field: "totalPubCount",autoHeight:true,width: 90},
-              { headerName:"2025",field: "year1",autoHeight:true,width: 80},
-              { headerName:"2024",field: "year2",autoHeight:true,width: 80},
-              { headerName:"2023",field: "year3",autoHeight:true,width: 80},
-              { headerName:"2022",field: "year4",autoHeight:true,width: 80},
-              { headerName:"2021",field: "year5",autoHeight:true,width: 80},
-              { headerName:"2020",field: "year6",autoHeight:true,width: 80},
-              { headerName:"2019",field: "year7",autoHeight:true,width: 80},
-              { headerName:"2018",field: "year8",autoHeight:true,width: 80},
-              { headerName:"2017",field: "year9",autoHeight:true,width: 80},
-              { headerName:"2016",field: "year10",autoHeight:true,width: 80},
-              { headerName:"<2016 Year",field: "otherYears",autoHeight:true},
+               { headerName:"2026",field: "year1",autoHeight:true,width: 80},
+              { headerName:"2025",field: "year2",autoHeight:true,width: 80},
+              { headerName:"2024",field: "year3",autoHeight:true,width: 80},
+              { headerName:"2023",field: "year4",autoHeight:true,width: 80},
+              { headerName:"2022",field: "year5",autoHeight:true,width: 80},
+              { headerName:"2021",field: "year6",autoHeight:true,width: 80},
+              { headerName:"2020",field: "year7",autoHeight:true,width: 80},
+              { headerName:"2019",field: "year8",autoHeight:true,width: 80},
+              { headerName:"2018",field: "year9",autoHeight:true,width: 80},
+              { headerName:"2017",field: "year10",autoHeight:true,width: 80},
+              // { headerName:"2016",field: "year11",autoHeight:true,width: 80},
+              { headerName:"<2017 Year",field: "otherYears",autoHeight:true},
               { headerName:"Article Name",field: "articleTypeName",autoHeight:true,width:140},
               { headerName:"Publication DB Name",field: "publicationDBName",autoHeight:true,width:140},    
               { headerName:"Location",field: "location",filter: "agTextColumnFilter",cellClass: 'left-align-cell'},
@@ -360,17 +368,18 @@ export class AgGridComponent implements OnInit,OnChanges {
                     { headerName:"User ID",field: "userId",hide: true},
                     { headerName:"Name of Faculty",field: "authorName",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell',cellRenderer: AuthorLinkRendererComponent},
                     { headerName:"Total",field: "totalPubCount",autoHeight:true,width: 90},
-                    { headerName:"2025",field: "year1",autoHeight:true,width: 80},
-                    { headerName:"2024",field: "year2",autoHeight:true,width: 80},
-                    { headerName:"2023",field: "year3",autoHeight:true,width: 80},
-                    { headerName:"2022",field: "year4",autoHeight:true,width: 80},
-                    { headerName:"2021",field: "year5",autoHeight:true,width: 80},
-                    { headerName:"2020",field: "year6",autoHeight:true,width: 80},
-                    { headerName:"2019",field: "year7",autoHeight:true,width: 80},
-                    { headerName:"2018",field: "year8",autoHeight:true,width: 80},
-                    { headerName:"2017",field: "year9",autoHeight:true,width: 80},
-                    { headerName:"2016",field: "year10",autoHeight:true,width: 80},
-                    { headerName:"<2016 Year",field: "otherYears",autoHeight:true},
+                     { headerName:"2026",field: "year1",autoHeight:true,width: 80},
+                    { headerName:"2025",field: "year2",autoHeight:true,width: 80},
+                    { headerName:"2024",field: "year3",autoHeight:true,width: 80},
+                    { headerName:"2023",field: "year4",autoHeight:true,width: 80},
+                    { headerName:"2022",field: "year5",autoHeight:true,width: 80},
+                    { headerName:"2021",field: "year6",autoHeight:true,width: 80},
+                    { headerName:"2020",field: "year7",autoHeight:true,width: 80},
+                    { headerName:"2019",field: "year8",autoHeight:true,width: 80},
+                    { headerName:"2018",field: "year9",autoHeight:true,width: 80},
+                    { headerName:"2017",field: "year10",autoHeight:true,width: 80},
+                    // { headerName:"2016",field: "year11",autoHeight:true,width: 80},
+                    { headerName:"<2017 Year",field: "otherYears",autoHeight:true},
                     { headerName:"Article Name",field: "articleTypeName",autoHeight:true,width:140},
                     { headerName:"Publication DB Name",field: "publicationDBName",autoHeight:true,width:140},    
                     { headerName:"Institute",field: "institute",autoHeight:true,filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
@@ -384,17 +393,18 @@ export class AgGridComponent implements OnInit,OnChanges {
                           { headerName:"User ID",field: "userId",hide: true},
                           { headerName:"Name of Faculty",field: "authorName",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell',cellRenderer: AuthorLinkRendererComponent},
                           { headerName:"Total",field: "totalPubCount",autoHeight:true,width: 90},
-                          { headerName:"2025",field: "year1",autoHeight:true,width: 80},
-                          { headerName:"2024",field: "year2",autoHeight:true,width: 80},
-                          { headerName:"2023",field: "year3",autoHeight:true,width: 80},
-                          { headerName:"2022",field: "year4",autoHeight:true,width: 80},
-                          { headerName:"2021",field: "year5",autoHeight:true,width: 80},
-                          { headerName:"2020",field: "year6",autoHeight:true,width: 80},
-                          { headerName:"2019",field: "year7",autoHeight:true,width: 80},
-                          { headerName:"2018",field: "year8",autoHeight:true,width: 80},
-                          { headerName:"2017",field: "year9",autoHeight:true,width: 80},
-                          { headerName:"2016",field: "year10",autoHeight:true,width: 80},
-                          { headerName:"<2016 Year",field: "otherYears",autoHeight:true},
+                          { headerName:"2026",field: "year1",autoHeight:true,width: 80},
+                          { headerName:"2025",field: "year2",autoHeight:true,width: 80},
+                          { headerName:"2024",field: "year3",autoHeight:true,width: 80},
+                          { headerName:"2023",field: "year4",autoHeight:true,width: 80},
+                          { headerName:"2022",field: "year5",autoHeight:true,width: 80},
+                          { headerName:"2021",field: "year6",autoHeight:true,width: 80},
+                          { headerName:"2020",field: "year7",autoHeight:true,width: 80},
+                          { headerName:"2019",field: "year8",autoHeight:true,width: 80},
+                          { headerName:"2018",field: "year9",autoHeight:true,width: 80},
+                          { headerName:"2017",field: "year10",autoHeight:true,width: 80},
+                          // { headerName:"2016",field: "year11",autoHeight:true,width: 80},
+                          { headerName:"<2017 Year",field: "otherYears",autoHeight:true},
                           { headerName:"Article Name",field: "articleTypeName",autoHeight:true,width:140},
                           { headerName:"Publication DB Name",field: "publicationDBName",autoHeight:true,width:140},    
                           { headerName:"Department",field: "department",autoHeight:true,filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'}
@@ -407,17 +417,18 @@ export class AgGridComponent implements OnInit,OnChanges {
                                 { headerName:"User ID",field: "userId",hide: true},
                                 { headerName:"Name of Faculty",field: "authorName",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell',cellRenderer: AuthorLinkRendererComponent},
                                 { headerName:"Total",field: "totalPubCount",autoHeight:true,width: 90},
-                                { headerName:"2025",field: "year1",autoHeight:true,width: 80},
-                                { headerName:"2024",field: "year2",autoHeight:true,width: 80},
-                                { headerName:"2023",field: "year3",autoHeight:true,width: 80},
-                                { headerName:"2022",field: "year4",autoHeight:true,width: 80},
-                                { headerName:"2021",field: "year5",autoHeight:true,width: 80},
-                                { headerName:"2020",field: "year6",autoHeight:true,width: 80},
-                                { headerName:"2019",field: "year7",autoHeight:true,width: 80},
-                                { headerName:"2018",field: "year8",autoHeight:true,width: 80},
-                                { headerName:"2017",field: "year9",autoHeight:true,width: 80},
-                                { headerName:"2016",field: "year10",autoHeight:true,width: 80},
-                                { headerName:"<2016 Year",field: "otherYears",autoHeight:true},
+                                { headerName:"2026",field: "year1",autoHeight:true,width: 80},
+                                { headerName:"2025",field: "year2",autoHeight:true,width: 80},
+                                { headerName:"2024",field: "year3",autoHeight:true,width: 80},
+                                { headerName:"2023",field: "year4",autoHeight:true,width: 80},
+                                { headerName:"2022",field: "year5",autoHeight:true,width: 80},
+                                { headerName:"2021",field: "year6",autoHeight:true,width: 80},
+                                { headerName:"2020",field: "year7",autoHeight:true,width: 80},
+                                { headerName:"2019",field: "year8",autoHeight:true,width: 80},
+                                { headerName:"2018",field: "year9",autoHeight:true,width: 80},
+                                { headerName:"2017",field: "year10",autoHeight:true,width: 80},
+                                // { headerName:"2016",field: "year11",autoHeight:true,width: 80},
+                                { headerName:"<2017 Year",field: "otherYears",autoHeight:true},
                                 { headerName:"Article Name",field: "articleTypeName",autoHeight:true,width:140},
                                 { headerName:"Publication DB Name",field: "publicationDBName",autoHeight:true,width:140},    
                                 { headerName:"Location",field: "location",filter: "agTextColumnFilter",cellClass: 'left-align-cell'},
@@ -432,17 +443,18 @@ export class AgGridComponent implements OnInit,OnChanges {
                                       { headerName:"User ID",field: "userId",hide: true},
                                       { headerName:"Name of Faculty",field: "authorName",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell',cellRenderer: AuthorLinkRendererComponent},
                                       { headerName:"Total",field: "totalPubCount",autoHeight:true,width: 90},
-                                      { headerName:"2025",field: "year1",autoHeight:true,width: 80},
-                                      { headerName:"2024",field: "year2",autoHeight:true,width: 80},
-                                      { headerName:"2023",field: "year3",autoHeight:true,width: 80},
-                                      { headerName:"2022",field: "year4",autoHeight:true,width: 80},
-                                      { headerName:"2021",field: "year5",autoHeight:true,width: 80},
-                                      { headerName:"2020",field: "year6",autoHeight:true,width: 80},
-                                      { headerName:"2019",field: "year7",autoHeight:true,width: 80},
-                                      { headerName:"2018",field: "year8",autoHeight:true,width: 80},
-                                      { headerName:"2017",field: "year9",autoHeight:true,width: 80},
-                                      { headerName:"2016",field: "year10",autoHeight:true,width: 80},
-                                      { headerName:"<2016 Year",field: "otherYears",autoHeight:true},
+                                      { headerName:"2026",field: "year1",autoHeight:true,width: 80},
+                                      { headerName:"2025",field: "year2",autoHeight:true,width: 80},
+                                      { headerName:"2024",field: "year3",autoHeight:true,width: 80},
+                                      { headerName:"2023",field: "year4",autoHeight:true,width: 80},
+                                      { headerName:"2022",field: "year5",autoHeight:true,width: 80},
+                                      { headerName:"2021",field: "year6",autoHeight:true,width: 80},
+                                      { headerName:"2020",field: "year7",autoHeight:true,width: 80},
+                                      { headerName:"2019",field: "year8",autoHeight:true,width: 80},
+                                      { headerName:"2018",field: "year9",autoHeight:true,width: 80},
+                                      { headerName:"2017",field: "year10",autoHeight:true,width: 80},
+                                      // { headerName:"2016",field: "year11",autoHeight:true,width: 80},
+                                      { headerName:"<2017 Year",field: "otherYears",autoHeight:true},
                                       { headerName:"Article Name",field: "articleTypeName",autoHeight:true,width:140},
                                       { headerName:"Publication DB Name",field: "publicationDBName",autoHeight:true,width:140},    
                                       { headerName:"School",field: "school",autoHeight:true,filter: "agTextColumnFilter",width:450,cellClass: 'left-align-cell'},
@@ -457,17 +469,18 @@ export class AgGridComponent implements OnInit,OnChanges {
                                             { headerName:"User ID",field: "userId",hide: true},
                                             { headerName:"Name of Faculty",field: "authorName",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell',cellRenderer: AuthorLinkRendererComponent},
                                             { headerName:"Total",field: "totalPubCount",autoHeight:true,width: 90},
-                                            { headerName:"2025",field: "year1",autoHeight:true,width: 80},
-                                            { headerName:"2024",field: "year2",autoHeight:true,width: 80},
-                                            { headerName:"2023",field: "year3",autoHeight:true,width: 80},
-                                            { headerName:"2022",field: "year4",autoHeight:true,width: 80},
-                                            { headerName:"2021",field: "year5",autoHeight:true,width: 80},
-                                            { headerName:"2020",field: "year6",autoHeight:true,width: 80},
-                                            { headerName:"2019",field: "year7",autoHeight:true,width: 80},
-                                            { headerName:"2018",field: "year8",autoHeight:true,width: 80},
-                                            { headerName:"2017",field: "year9",autoHeight:true,width: 80},
-                                            { headerName:"2016",field: "year10",autoHeight:true,width: 80},
-                                            { headerName:"<2016 Year",field: "otherYears",autoHeight:true},
+                                            { headerName:"2026",field: "year1",autoHeight:true,width: 80},
+                                            { headerName:"2025",field: "year2",autoHeight:true,width: 80},
+                                            { headerName:"2024",field: "year3",autoHeight:true,width: 80},
+                                            { headerName:"2023",field: "year4",autoHeight:true,width: 80},
+                                            { headerName:"2022",field: "year5",autoHeight:true,width: 80},
+                                            { headerName:"2021",field: "year6",autoHeight:true,width: 80},
+                                            { headerName:"2020",field: "year7",autoHeight:true,width: 80},
+                                            { headerName:"2019",field: "year8",autoHeight:true,width: 80},
+                                            { headerName:"2018",field: "year9",autoHeight:true,width: 80},
+                                            { headerName:"2017",field: "year10",autoHeight:true,width: 80},
+                                            // { headerName:"2016",field: "year11",autoHeight:true,width: 80},
+                                            { headerName:"<2017 Year",field: "otherYears",autoHeight:true},
                                             { headerName:"Article Name",field: "articleTypeName",autoHeight:true,width:140},
                                             { headerName:"Publication DB Name",field: "publicationDBName",autoHeight:true,width:140},    
                                             { headerName:"Location",field: "location",filter: "agTextColumnFilter",cellClass: 'left-align-cell'},
@@ -493,52 +506,286 @@ export class AgGridComponent implements OnInit,OnChanges {
     ];
   
   }
-  if(pathName == "performance-analysis-dashboard"){
-   this.columnDefs = [
-    { headerName:"SNo", field:"sNo", width:70 },
-    { headerName:"Emp ID", field:"employeeId", width: 110,cellClass: 'left-align-cell' },
-    {  headerName:"Name of Faculty",field: "name",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell',cellRenderer: AuthorLinkRendererComponent},
-    { headerName:"Department", field:"department", autoHeight:true,filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell' },
-    { headerName:"School", field:"school", autoHeight:true,filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell' },
-    { headerName:"Institute", field:"institute", autoHeight:true,filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell' },
-    { headerName:"Campus", field:"campus", autoHeight:true,filter: "agTextColumnFilter",width: 200,cellClass: 'left-align-cell' },
-    { headerName:"Article Type", field:"articleType", width:150 },
-    { headerName:"Title of Publication", field:"titleOfPublication", autoHeight:true,width:500, cellClass:'left-align-cell' },
-    { headerName:"Name of Source", field:"nameOfSource", autoHeight:true,width:250, cellClass:'left-align-cell' },
-    { headerName:"Authors", field:"authors", width:250, cellClass:'left-align-cell' },
-    { headerName:"Scopus", field:"scopus", width:100 },
-    { headerName:"Web of Science", field:"webofScience", width:130 },
-    { headerName:"Impact Factor", field:"impactFactor", width:130 },
-    { headerName:"Publisher", field:"publisherName",autoHeight:true, width:200, cellClass:'left-align-cell' },
-    { headerName:"Weblink", field:"weblink", width:250, cellRenderer: (params:any) => {
-        return params.value ? `<a href="${params.value}" target="_blank">${params.value}</a>` : '';
-      }},
-    { headerName:"DOI", field:"doi", width:200 },
-    { headerName:"Author Position", field:"authorPosition", width:150 },
-    { headerName:"Corresponding Author", field:"correspondingAuthor", width:180 },
-    { headerName:"Total Authors", field:"totalAuthorsCount", width:150 },
-    { headerName:"Home Authors", field:"totalHomeAuthorsCount", width:160 },
-    { headerName:"Author Share %", field:"authorSharePercentage", width:150 },
-  ];
-  
-  }
-  if(pathName == "newrequest"){
-    this.columnDefs = [
-    { headerName:"SNo", field:"sNo", width:70 },
-    { headerName:"Emp ID", field:"employeeId", width: 110,cellClass: 'left-align-cell' },
-    { headerName:"Name of Faculty",field: "name",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell',cellRenderer: AuthorLinkRendererComponent },
-    { headerName:"Department", field:"department",autoHeight:true,filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
-    { headerName:"School", field:"school", autoHeight:true,filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell' },
-    { headerName:"Institute", field:"institute", autoHeight:true,filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell' },
-    { headerName:"Campus", field:"campus", width:200 },
-    { headerName:"Books", field:"books", width:150 },
-    { headerName:"Conference", field:"conference", width:500 },
-    { headerName:"ResearchPapers", field:"researchPapers", width:250 },
-    { headerName:"GrandTotal", field:"grandTotal", width:250 },
-   
-  ];
-}
- 
+
+  // /performance-analysis-dashboard/prs-kra-eligibility-list
+if(pathName == "/performance-analysis-dashboard/prs-kra-eligibility-list"){
+
+      if(this.layerType == "3LType2"){
+        this.columnDefs = [
+          { headerName:"SNo",field: "sNo", width: 70},
+          { headerName:"Emp ID",field: "employeeId",width: 110,cellClass: 'left-align-cell'},
+          { headerName:"Name of Faculty",field: "name",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Publication Title",field: "titleOfPublication",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Source Name",field: "nameOfSource",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Publisher Name",field: "publisherName",autoHeight:true,width: 90},
+          { headerName:"Article Type",field: "articleType",autoHeight:true,width: 90},
+          { headerName:"Authors",field: "authors",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Total Authors Count",field: "totalAuthorsCount",autoHeight:true,width: 90},
+          { headerName:"Total Home Authors Count",field: "totalHomeAuthorsCount",autoHeight:true,width: 90},
+          { headerName:"Base Points",field: "basePoints"},
+          { headerName:"Author Share Percentage",field: "authorSharePercentage",autoHeight:true,width: 90},
+          { headerName:"Faculty KRA Points",field: "facultyKRAPoints",autoHeight:true,width: 90},
+          { headerName:"Author Position",field: "authorPosition"},
+          { headerName:"SCS",field: "scopus"},
+          { headerName:"WOS",field: "webofScience"},
+          { headerName:"SCI",field: "sci"},
+          { headerName:"ABDC",field: "abdc"},
+          { headerName:"Impact Factor",field: "impactFactor"},
+          { headerName:"Web Link",field: "weblink",width: 300,cellClass: 'left-align-cell'},
+          { headerName:"DOI",field: "doi",width: 300,cellClass: 'left-align-cell'},
+          { headerName:"Location",field: "campus",filter: "agTextColumnFilter",cellClass: 'left-align-cell'},
+          { headerName:"Department",field: "department",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          
+        ];
+      }
+
+      else if(this.layerType == "2LType1"){
+        this.columnDefs = [
+          { headerName:"SNo",field: "sNo", width: 70},
+          { headerName:"Emp ID",field: "employeeId",width: 110,cellClass: 'left-align-cell'},
+          { headerName:"Name of Faculty",field: "name",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Publication Title",field: "titleOfPublication",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Source Name",field: "nameOfSource",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Publisher Name",field: "publisherName",autoHeight:true,width: 90},
+          { headerName:"Article Type",field: "articleType",autoHeight:true,width: 90},
+          { headerName:"Authors",field: "authors",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Total Authors Count",field: "totalAuthorsCount",autoHeight:true,width: 90},
+          { headerName:"Total Home Authors Count",field: "totalHomeAuthorsCount",autoHeight:true,width: 90},
+          { headerName:"Base Points",field: "basePoints"},
+          { headerName:"Author Share Percentage",field: "authorSharePercentage",autoHeight:true,width: 90},
+          { headerName:"Faculty KRA Points",field: "facultyKRAPoints",autoHeight:true,width: 90},
+          { headerName:"Author Position",field: "authorPosition"},
+          { headerName:"SCS",field: "scopus"},
+          { headerName:"WOS",field: "webofScience"},
+          { headerName:"SCI",field: "sci"},
+          { headerName:"ABDC",field: "abdc"},
+          { headerName:"Impact Factor",field: "impactFactor"},
+          { headerName:"Web Link",field: "weblink",width: 300,cellClass: 'left-align-cell'},
+          { headerName:"DOI",field: "doi",width: 300,cellClass: 'left-align-cell'},
+          { headerName:"Institute",field: "institute",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          { headerName:"Department",field: "department",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          
+        ];
+      }
+
+      else if(this.layerType == "2LType2"){
+        this.columnDefs = [
+         { headerName:"SNo",field: "sNo", width: 70},
+          { headerName:"Emp ID",field: "employeeId",width: 110,cellClass: 'left-align-cell'},
+          { headerName:"Name of Faculty",field: "name",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Publication Title",field: "titleOfPublication",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Source Name",field: "nameOfSource",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Publisher Name",field: "publisherName",autoHeight:true,width: 90},
+          { headerName:"Article Type",field: "articleType",autoHeight:true,width: 90},
+          { headerName:"Authors",field: "authors",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Total Authors Count",field: "totalAuthorsCount",autoHeight:true,width: 90},
+          { headerName:"Total Home Authors Count",field: "totalHomeAuthorsCount",autoHeight:true,width: 90},
+          { headerName:"Base Points",field: "basePoints"},
+          { headerName:"Author Share Percentage",field: "authorSharePercentage",autoHeight:true,width: 90},
+          { headerName:"Faculty KRA Points",field: "facultyKRAPoints",autoHeight:true,width: 90},
+          { headerName:"Author Position",field: "authorPosition"},
+          { headerName:"SCS",field: "scopus"},
+          { headerName:"WOS",field: "webofScience"},
+          { headerName:"SCI",field: "sci"},
+          { headerName:"ABDC",field: "abdc"},
+          { headerName:"Impact Factor",field: "impactFactor"},
+          { headerName:"Web Link",field: "weblink",width: 300,cellClass: 'left-align-cell'},
+          { headerName:"DOI",field: "doi",width: 300,cellClass: 'left-align-cell'},
+          { headerName:"Department",field: "department",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          
+        ];
+      }
+
+      else if(this.layerType == "3LType1"){
+        this.columnDefs = [
+          { headerName:"SNo",field: "sNo", width: 70},
+          { headerName:"Emp ID",field: "employeeId",width: 110,cellClass: 'left-align-cell'},
+          { headerName:"Name of Faculty",field: "name",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Publication Title",field: "titleOfPublication",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Source Name",field: "nameOfSource",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Publisher Name",field: "publisherName",autoHeight:true,width: 90},
+          { headerName:"Article Type",field: "articleType",autoHeight:true,width: 90},
+          { headerName:"Authors",field: "authors",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Total Authors Count",field: "totalAuthorsCount",autoHeight:true,width: 90},
+          { headerName:"Total Home Authors Count",field: "totalHomeAuthorsCount",autoHeight:true,width: 90},
+          { headerName:"Base Points",field: "basePoints"},
+          { headerName:"Author Share Percentage",field: "authorSharePercentage",autoHeight:true,width: 90},
+          { headerName:"Faculty KRA Points",field: "facultyKRAPoints",autoHeight:true,width: 90},
+          { headerName:"Author Position",field: "authorPosition"},
+          { headerName:"SCS",field: "scopus"},
+          { headerName:"WOS",field: "webofScience"},
+          { headerName:"SCI",field: "sci"},
+          { headerName:"ABDC",field: "abdc"},
+          { headerName:"Impact Factor",field: "impactFactor"},
+          { headerName:"Web Link",field: "weblink",width: 300,cellClass: 'left-align-cell'},
+          { headerName:"DOI",field: "doi",width: 300,cellClass: 'left-align-cell'},
+          { headerName:"Location",field: "campus",filter: "agTextColumnFilter",cellClass: 'left-align-cell'},
+          { headerName:"Institute",field: "institute",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          { headerName:"Department",field: "department",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          
+        ];
+      }
+
+      else if(this.layerType == "4LType2"||this.layerType == "3LType3"){
+        this.columnDefs = [
+          { headerName:"SNo",field: "sNo", width: 70},
+          { headerName:"Emp ID",field: "employeeId",width: 110,cellClass: 'left-align-cell'},
+          { headerName:"Name of Faculty",field: "name",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Publication Title",field: "titleOfPublication",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Source Name",field: "nameOfSource",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Publisher Name",field: "publisherName",autoHeight:true,width: 90},
+          { headerName:"Article Type",field: "articleType",autoHeight:true,width: 90},
+          { headerName:"Authors",field: "authors",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Total Authors Count",field: "totalAuthorsCount",autoHeight:true,width: 90},
+          { headerName:"Total Home Authors Count",field: "totalHomeAuthorsCount",autoHeight:true,width: 90},
+          { headerName:"Base Points",field: "basePoints"},
+          { headerName:"Author Share Percentage",field: "authorSharePercentage",autoHeight:true,width: 90},
+          { headerName:"Faculty KRA Points",field: "facultyKRAPoints",autoHeight:true,width: 90},
+          { headerName:"Author Position",field: "authorPosition"},
+          { headerName:"SCS",field: "scopus"},
+          { headerName:"WOS",field: "webofScience"},
+          { headerName:"SCI",field: "sci"},
+          { headerName:"ABDC",field: "abdc"},
+          { headerName:"Impact Factor",field: "impactFactor"},
+          { headerName:"Web Link",field: "weblink",width: 300,cellClass: 'left-align-cell'},
+          { headerName:"DOI",field: "doi",width: 300,cellClass: 'left-align-cell'},
+          { headerName:"School",field: "school",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          { headerName:"Institute",field: "institute",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          { headerName:"Department",field: "department",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          
+        ];
+      }
+
+      else{
+        this.columnDefs = [
+          { headerName:"SNo",field: "sNo", width: 70},
+          { headerName:"Emp ID",field: "employeeId",width: 110,cellClass: 'left-align-cell'},
+          { headerName:"Name of Faculty",field: "name",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Publication Title",field: "titleOfPublication",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Source Name",field: "nameOfSource",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Publisher Name",field: "publisherName",autoHeight:true,width: 90},
+          { headerName:"Article Type",field: "articleType",autoHeight:true,width: 90},
+          { headerName:"Authors",field: "authors",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Total Authors Count",field: "totalAuthorsCount",autoHeight:true,width: 90},
+          { headerName:"Total Home Authors Count",field: "totalHomeAuthorsCount",autoHeight:true,width: 90},
+          { headerName:"Base Points",field: "basePoints"},
+          { headerName:"Author Share Percentage",field: "authorSharePercentage",autoHeight:true,width: 90},
+          { headerName:"Faculty KRA Points",field: "facultyKRAPoints",autoHeight:true,width: 90},
+          { headerName:"Author Position",field: "authorPosition"},
+          { headerName:"SCS",field: "scopus"},
+          { headerName:"WOS",field: "webofScience"},
+          { headerName:"SCI",field: "sci"},
+          { headerName:"ABDC",field: "abdc"},
+          { headerName:"Impact Factor",field: "impactFactor"},
+          { headerName:"Web Link",field: "weblink",width: 300,cellClass: 'left-align-cell'},
+          { headerName:"DOI",field: "doi",width: 300,cellClass: 'left-align-cell'},
+          { headerName:"Location",field: "campus",filter: "agTextColumnFilter",cellClass: 'left-align-cell'},
+          { headerName:"School",field: "school",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          { headerName:"Institute",field: "institute",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          { headerName:"Department",field: "department",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          
+        ];
+      }
+
+  }    
+
+  // /performance-analysis-dashboard/prs-kra-scoring
+  if(pathName == "/performance-analysis-dashboard/prs-kra-scoring"){
+
+      if(this.layerType == "3LType2"){
+        this.columnDefs = [
+          { headerName:"SNo",field: "sNo", width: 70},
+          { headerName:"Emp ID",field: "employeeId",width: 110,cellClass: 'left-align-cell'},
+          { headerName:"Name of Faculty",field: "name",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Books",field: "books",width: 110},
+          { headerName:"Conference",field: "conference",width: 110},
+          { headerName:"Research Papers",field: "researchPapers",width: 110},
+          { headerName:"Grand Total",field: "grandTotal",width: 110},
+          { headerName:"Location",field: "campus",filter: "agTextColumnFilter",cellClass: 'left-align-cell'},
+          { headerName:"Department",field: "department",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          
+        ];
+      }
+
+      else if(this.layerType == "2LType1"){
+        this.columnDefs = [
+          { headerName:"SNo",field: "sNo", width: 70},
+          { headerName:"Emp ID",field: "employeeId",width: 110,cellClass: 'left-align-cell'},
+          { headerName:"Name of Faculty",field: "name",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Books",field: "books",width: 110},
+          { headerName:"Conference",field: "conference",width: 110},
+          { headerName:"Research Papers",field: "researchPapers",width: 110},
+          { headerName:"Grand Total",field: "grandTotal",width: 110},
+          { headerName:"Institute",field: "institute",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          { headerName:"Department",field: "department",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          
+        ];
+      }
+
+      else if(this.layerType == "2LType2"){
+        this.columnDefs = [
+          { headerName:"SNo",field: "sNo", width: 70},
+          { headerName:"Emp ID",field: "employeeId",width: 110,cellClass: 'left-align-cell'},
+          { headerName:"Name of Faculty",field: "name",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Books",field: "books",width: 110},
+          { headerName:"Conference",field: "conference",width: 110},
+          { headerName:"Research Papers",field: "researchPapers",width: 110},
+          { headerName:"Grand Total",field: "grandTotal",width: 110},
+          { headerName:"Department",field: "department",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},        
+        ];
+      }
+
+      else if(this.layerType == "3LType1"){
+        this.columnDefs = [
+          { headerName:"SNo",field: "sNo", width: 70},
+          { headerName:"Emp ID",field: "employeeId",width: 110,cellClass: 'left-align-cell'},
+          { headerName:"Name of Faculty",field: "name",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Books",field: "books",width: 110},
+          { headerName:"Conference",field: "conference",width: 110},
+          { headerName:"Research Papers",field: "researchPapers",width: 110},
+          { headerName:"Grand Total",field: "grandTotal",width: 110},
+          { headerName:"Location",field: "campus",filter: "agTextColumnFilter",cellClass: 'left-align-cell'},
+          { headerName:"Institute",field: "institute",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          { headerName:"Department",field: "department",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          
+        ];
+      }
+
+      else if(this.layerType == "4LType2"||this.layerType == "3LType3"){
+        this.columnDefs = [
+          { headerName:"SNo",field: "sNo", width: 70},
+          { headerName:"Emp ID",field: "employeeId",width: 110,cellClass: 'left-align-cell'},
+          { headerName:"Name of Faculty",field: "name",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Books",field: "books",width: 110},
+          { headerName:"Conference",field: "conference",width: 110},
+          { headerName:"Research Papers",field: "researchPapers",width: 110},
+          { headerName:"Grand Total",field: "grandTotal",width: 110},
+          { headerName:"School",field: "school",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          { headerName:"Institute",field: "institute",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          { headerName:"Department",field: "department",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          
+        ];
+      }
+
+      else{
+        this.columnDefs = [
+          { headerName:"SNo",field: "sNo", width: 70},
+          { headerName:"Emp ID",field: "employeeId",width: 110,cellClass: 'left-align-cell'},
+          { headerName:"Name of Faculty",field: "name",filter: 'agTextColumnFilter', width: 180,autoHeight:true,cellClass: 'left-align-cell'},
+          { headerName:"Books",field: "books",width: 110},
+          { headerName:"Conference",field: "conference",width: 110},
+          { headerName:"Research Papers",field: "researchPapers",width: 110},
+          { headerName:"Grand Total",field: "grandTotal",width: 110},
+          { headerName:"Location",field: "campus",filter: "agTextColumnFilter",cellClass: 'left-align-cell'},
+          { headerName:"School",field: "school",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          { headerName:"Institute",field: "institute",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          { headerName:"Department",field: "department",filter: "agTextColumnFilter",width: 450,cellClass: 'left-align-cell'},
+          
+        ];
+      }
+
+  }   
+
   // if(pathName == "clientadmin"){
   //   if(this.layerType == "3LType2"){
   //      this.columnDefs = [
@@ -689,13 +936,12 @@ export class AgGridComponent implements OnInit,OnChanges {
       if(window.location.pathname.split("/")[1]== "clientadmin") {
         this.insertDataIntoGrid(this.gridData);
       }
-      if(window.location.pathname.split("/")[1]== "performance-analysis-dashboard") {
+      if(window.location.pathname== "/performance-analysis-dashboard/prs-kra-eligibility-list") {
         this.insertDataIntoGrid(this.gridData);
       }
-      if(window.location.pathname.split("/")[1]== "newrequest") {
+       if(window.location.pathname== "/performance-analysis-dashboard/prs-kra-scoring") {
         this.insertDataIntoGrid(this.gridData);
       }
-      
       
     }else{
       this.loading=true;

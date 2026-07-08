@@ -69,12 +69,12 @@ export class ArticlesComponent implements OnInit,OnDestroy {
           this.userDetail=this.authservice.getUserDetail();
           this.userRole = this.authservice.getProfileObs();
 
-          this.authservice.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
-            this.role=x;
+          // this.authservice.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
+            this.role=JSON.parse(localStorage.getItem('RoleSelection'));
             const data=this.role.filter(item=> item.roleId==this.userRole);
             this.roleName=data[0].roleName;
             console.log(this.roleName)
-            })  
+            // })  
 
           this.Name=this.userDetail['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
           this.route.paramMap.subscribe((params) => {

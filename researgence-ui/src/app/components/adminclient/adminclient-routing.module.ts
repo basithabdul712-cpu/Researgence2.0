@@ -24,7 +24,7 @@ import { LibrarianUncatogorypublicationComponent } from "./librarian-uncatogory-
 import { SupportPubMineDetailComponent } from './support-pub-mine-detail/support-pub-mine-detail.component'; 
 import { FacultyCompareTimelineComponent } from '../R+Subscription/faculty-compare-timeline/faculty-compare-timeline.component';
 import { PublicationQcListComponent } from "./publication-qc-list/publication-qc-list.component";
-import { SummaryReportComponent } from './summary-report/summary-report.component';
+import { SubcriptionReportComponent } from './subcription-report/subcription-report.component';
 
 const routes: Routes = [
   {
@@ -55,12 +55,12 @@ const routes: Routes = [
   {path:'main/ACSR/report',component:UserReportComponent},
   {path:'main/PSR/report',component:UserReportComponent},
   {path:'report/clientusage',component:ClientUsageReportComponent},
-  {path:'main/report/summary',component:SummaryReportComponent},
   {path:'DFS/SUPPORT/REQUEST', component:SourceRequestComponent},
   {path:'LIBRARIAN/PUBLICATION', component:LibrarianUncatogorypublicationComponent},
   {path:'PUBLICATION/MINESEARCH', component:SupportPubMineComponent},
   {path:'PUBLICATION/MINESEARCH/DETAIL', component:SupportPubMineDetailComponent},
-  {path:'PERFORMANCEANALYSIS/TIMELINE', component:FacultyCompareTimelineComponent}
+  {path:'PERFORMANCEANALYSIS/TIMELINE', component:FacultyCompareTimelineComponent},
+  {path:'subcription/report', component:SubcriptionReportComponent}
 ];
 
 @NgModule({

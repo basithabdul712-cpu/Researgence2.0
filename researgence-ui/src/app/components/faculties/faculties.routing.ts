@@ -2,7 +2,6 @@ import { RouterModule, Routes } from '@angular/router';
 import { FacultiesListComponent } from './faculties-list/faculties-list.components'
 import {  FacultiesDetailComponent} from './faculties-detail/faculties-detail.components'
 import { FacultyCompareComponent } from './faculty-compare/faculty-compare.component';
-import { PRSKRAEligibilityListComponent } from './prs-kra-eligibility-list/prs-kra-eligibility-list.component';
 import { FacultyEditComponent } from './faculty-edit/faculty-edit.component';
 import { FeedersystemComponent } from './feedersystem/feedersystem.component';
 import { FacultyNewComponent } from './faculty-new/faculty-new.component';
@@ -18,14 +17,11 @@ import { ViceChancellorComponent } from './vice-chancellor/vice-chancellor.compo
 import { ResearchPolicyComponent } from './research-policy/research-policy.component';
 import{ FeedersystemNewComponent } from './feedersystem-new/feedersystem-new.component';
 import  { AddedPatentListComponent} from './added-patent-list/added-patent-list.component';
-import { PRSKRAScoringComponent } from './prs-kra-scoring/prs-kra-scoring.component';
 
 export const PagesRoutes: Routes = [
-    { path: ':id', component: FacultiesDetailComponent},
-    { path: '', component: FacultiesListComponent },
+    {path: ':id', component: FacultiesDetailComponent},
+    {path: '', component: FacultiesListComponent },
     {path:'compare/fac',component:FacultyCompareComponent},
-    {path:'compare/fac/prs',component:PRSKRAEligibilityListComponent},
-    {path:'compare/fac/kra',component:PRSKRAScoringComponent},
     {path:'edit/screen/edit/:UniversityId/:UserId',component:FacultyEditComponent},
     {path:'new/screen',component:FacultyNewComponent},
     {path:'view/screen/:UniversityId/:UserId',component:FacultyViewComponent}, 
@@ -41,7 +37,7 @@ export const PagesRoutes: Routes = [
     {path:'about/univ',component:AboutUniversityComponent},
     {path:'vice/univ',component:ViceChancellorComponent},
     {path:'research/univ',component:ResearchPolicyComponent},
-    { path: '**', redirectTo: '' }
+    {path: '**', redirectTo: '' }
 ];
 
 

@@ -13,7 +13,7 @@ export class ContactService {
       mobile: parseInt(value.mobile),
       name: value.name,
       surname: value.surname,
-      avatar: avatar ? avatar : 'assets/images/user/user.png',
+      // avatar: avatar ? avatar : 'assets/images/user/user.png',
       nameToSearch: value.name.toLowerCase()
     });
   }

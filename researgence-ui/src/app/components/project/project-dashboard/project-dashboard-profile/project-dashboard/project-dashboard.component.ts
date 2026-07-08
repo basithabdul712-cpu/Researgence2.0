@@ -35,6 +35,9 @@ export class ProjectDashboardComponent implements OnInit {
   filteredItems:{layerTypeName:string;layerTypeDesc:string;layerLevel: string;universityId:string;locationId: string;schoolId:string;instituteId:string;departmentId:string;projectFundingAgencyName:string;stageLevelCount:string;totCount: string}[]=[];
   projDbCount:any;
 
+  formattedDisplayChars: string[] = [];
+  formattedSuffix: string = '';
+
   constructor(private router:Router,private menuService: MenuService, private authService:AuthService, private service:GeneralApiService) { }
 
   ngOnInit() {
@@ -46,17 +49,19 @@ export class ProjectDashboardComponent implements OnInit {
           this.roleId=this.authService.getProfileObs();
           this.universityName= this.userDetail.University;
           this.Name=this.userDetail['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
-          this.authService.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
-          this.role=x;
+          // this.authService.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
+          this.role=JSON.parse(localStorage.getItem('RoleSelection'));
           const data=this.role.filter(item=> item.roleId==this.roleId);
           this.roleName=data[0].roleName;
-        })
+        // })
           this.service.getProjectDashboardByLayer(this.userDetail.UniversityId,this.roleId,this.userDetail.UserId,this.levelId,this.locationid,this.schoolid,this.instituteid,this.deptid,null).subscribe(x=>{
             console.log(x);
             this.projCount=x;
             this.filteredValues=this.projCount;
             this.totalCount=this.projCount[0].totCount;
-            this.endCounterValue=parseInt(this.totalCount);
+            // this.endCounterValue=parseInt(this.totalCount);
+                 this.extractSuffix(this.totalCount);
+          this.endCounterValue = this.convertFormattedValue(this.totalCount);
             console.log(this.endCounterValue);
             if(this.totalCount){
             this.initializeCounter();
@@ -68,6 +73,12 @@ export class ProjectDashboardComponent implements OnInit {
                 this.filteredItems=this.projDbCount;
             })
           })
+
+     
+          
+                console.log("Original:", this.totalCount);
+                console.log("Counter stops at:", this.endCounterValue);
+                console.log("Suffix:", this.formattedSuffix);
 
     }
 
@@ -118,6 +129,7 @@ export class ProjectDashboardComponent implements OnInit {
                   }
                   // Update current value
                   this.numbers = this.padNumber(currentValue, this.digits);
+                  this.formatNumber(currentValue);
                   // Recursive call until the end value is reached
                   if (endValue !== currentValue) {
                     setTimeout(() => {
@@ -139,5 +151,32 @@ export class ProjectDashboardComponent implements OnInit {
        }
         this.router.navigate(['/Project/Dashboard/level/'+val+'/'+levelval+'/'+layer+'/'+name]);             
       }
+
+      convertFormattedValue(val: string): number {
+    if (!val) return 0;
+ 
+    val = val.toUpperCase().trim();
+ 
+    let numericPart = parseFloat(val); // extracts 323.31
+    if (isNaN(numericPart)) return 0;
+ 
+    return Math.floor(numericPart); // 323
+  }
+ 
+  extractSuffix(val: string) {
+    let raw = val.toUpperCase();
+ 
+    if (raw.includes("CR")) this.formattedSuffix = "Cr";
+    else if (raw.includes("L")) this.formattedSuffix = "L";
+    else if (raw.includes("K")) this.formattedSuffix = "K";
+    else if (raw.includes("M")) this.formattedSuffix = "M";
+    else if (raw.includes("B")) this.formattedSuffix = "B";
+    else this.formattedSuffix = "";
+  }
+ 
+  formatNumber(value: number) {
+    let formatted = Math.floor(value).toString(); // Only integer
+    this.formattedDisplayChars = formatted.split('');
+  }
 
 }

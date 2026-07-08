@@ -230,13 +230,13 @@ export class ProjectMineComponent implements OnInit {
       this.Name=this.user['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
       this.universityName=this.user.University;
       this.userId=this.user.UserId;
-      this.authService.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
-              this.role=x;
+      // this.authService.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
+        this.role=JSON.parse(localStorage.getItem('RoleSelection'));
         console.log(this.role);
               const data=this.role.filter(item=> item.roleId==this.roleId);
                this.roleName=data[0].roleName;
               console.log(this.roleName)
-             }) 
+        //      }) 
         this.menuService.isMenuOpen$.subscribe(isOpen => {
           this.isMenuOpen = isOpen;
       });

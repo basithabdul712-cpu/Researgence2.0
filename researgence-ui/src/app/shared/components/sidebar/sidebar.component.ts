@@ -4,6 +4,7 @@ import { Component, Input, ViewEncapsulation } from '@angular/core';
 import { Router, NavigationEnd } from '@angular/router';
 import { Location } from '@angular/common';
 import { NavService, Menu } from '../../services/nav.service';
+import { DashboardDataService } from '../../services/dashboard-data.service';
 import { environment } from 'src/environments/environment';
 import { HttpClient } from '@angular/common/http';
 
@@ -64,7 +65,7 @@ export class SidebarComponent {
     public roleId: number;
     moduleList:any;
 
-  constructor(private http: HttpClient,private router: Router, public navServices: NavService,public authService:AuthService,private location: Location,private service:FacultiesService) {
+  constructor(private http: HttpClient,private router: Router, public navServices: NavService,public authService:AuthService,private location: Location,private service:FacultiesService,private dashboardDataService: DashboardDataService) {
    this.role=this.authService.getProfileObs();
    this.roleId = parseInt(this.role);
     this.user=this.authService.getUserDetail();
@@ -76,7 +77,8 @@ export class SidebarComponent {
     this.departmentName=this.user['DepartmentName']
 
     if(this.role!=undefined){
-    this.service.GetDashboard(this.user.UniversityId,this.role,this.user.UserId).subscribe(x=>{
+
+    this.dashboardDataService.getDashboardData(this.user.UniversityId,this.role,this.user.UserId).subscribe(x=>{
       this.responseData=x;
       const children = this.responseData.map((data, index) => ({
         path: data.moduleName === 'Faculty' ? '/facultyProfiles' :
@@ -350,8 +352,15 @@ export class SidebarComponent {
       if(this.subRole.includes(Number(this.role))){
           for(let i=0;i<menuItems.length;i++){
             if (this.menuItems[i].title === "R+ Subscriptions") {
-              this.service.getUnivSubscriptionModule(this.user.UniversityId,this.role,this.user.UserId).subscribe((x) => {
-                this.checkMenuAvailability = x;
+
+              const data = JSON.parse(localStorage.getItem('UnivSubcripModuleConsolidated'));
+              // Guard: only proceed if data exists and has univSubscriptionModuleCheck
+              if (!data || !data.univSubscriptionModuleCheck) {
+                console.warn('UnivSubcripModuleConsolidated missing or invalid');
+                continue;
+              }
+              // this.service.getUnivSubscriptionModule(this.user.UniversityId,this.role,this.user.UserId).subscribe((x) => {
+                this.checkMenuAvailability = data.univSubscriptionModuleCheck;
                 console.log(this.checkMenuAvailability);
             
                 // Clear subscriptionmodule array to avoid duplicates
@@ -387,7 +396,7 @@ export class SidebarComponent {
                 );
             
                 console.log("Updated menu items:", this.menuItems[i].children);
-              });
+              // });
             }
           }
         }
@@ -395,8 +404,17 @@ export class SidebarComponent {
         if(this.filterSupportTab.includes(Number(this.role))){
             for(let i=0;i<menuItems.length;i++){
               if(this.menuItems[i].title ==="Support"){
-                this.service.getUnivCheckModule(this.user.UniversityId).subscribe(t=>{ 
-                   this.moduleList=t;
+                // this.service.getUnivCheckModule(this.user.UniversityId).subscribe(t=>{ 
+                const data = (() => {
+                        try {
+                          return JSON.parse(localStorage.getItem('UnivSubcripModuleConsolidated'));
+                        } catch (e) {
+                          console.error('Failed to parse UnivSubcripModuleConsolidated from localStorage:', e);
+                          return null;
+                        }
+                      })();
+
+                   this.moduleList=data.univModuleCheck;
                   for(let k=0;k<this.moduleList.length;k++){
 
                     for(let j=0;j<this.menuItems[i].children[0].children.length;j++){
@@ -411,7 +429,7 @@ export class SidebarComponent {
                        }                
                     }
                   }
-                });
+                // });
                 console.log("Came support");
                   console.log(this.menuItems[i].children[0].children);
                 
@@ -516,8 +534,8 @@ export class SidebarComponent {
 
   fetchImage() {
 
-    this.service.GetPath(this.user.UniversityId,this.user.UserId,'1').subscribe(x=>{
-      this.imgPath=x;
+    // this.service.GetPath(this.user.UniversityId,this.user.UserId,'1').subscribe(x=>{
+      this.imgPath=JSON.parse( localStorage.getItem('profileDocumentPath'));
       console.log(this.imgPath);  
       if(this.imgPath){  
         if(this.imgPath.proposedFileName!=null){
@@ -538,7 +556,7 @@ export class SidebarComponent {
         console.error('Error fetching Image:', error);
       });
     }
-  }) 
+  // }) 
 
 }
 

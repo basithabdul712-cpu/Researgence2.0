@@ -1,3 +1,6 @@
+<head><link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet"></head>
+<body>
+  
 <div class="content-wrapper" [ngClass]="{'opensideBar': isMenuOpen}" >
   <div class="container-fluid" >
     <div class="row">
@@ -25,6 +28,12 @@
      </div>
   </div>
  
+
+
+
+
+
+
   <div class="container container-90" style="margin-top: 20px;">
     <div class="row">
       <div class="col-lg-12">
@@ -39,9 +48,46 @@
       </div>
     </div>
   </div>
+
+<div class="container container-90 home">
+  <div class="row" style="margin-top: 50px; margin-bottom: 50px;">
+  <div class="dashboard-container" [class.disabled]="disableUI">
+
+  <!-- 🔴 Modal Popup (Critical/Expired) -->
+  <div class="alert-modal" *ngIf="showModal && alertData">
+    <div class="alert-box">
+      <!-- Other roles -->
+      <h3>
+        {{ 
+          alertData.isExpired === '1' ? '⚠️ Subscription Expired' :
+          alertData.alertLevel === 'CRITICAL' ? '🚨 Subscription Expiring Soon!' :
+          '🔔 Alert' 
+        }}
+      </h3>
+      <p>{{ alertData.alertMessage }}</p>
+
+      <!-- OK button hidden for expired -->
+      <button *ngIf="!disableUI" (click)="closeModal()">OK</button>
+    </div>
+  </div>
+
+ <!-- 🟢 Scrolling Banner (Medium/Low) -->
+<div class="scrolling-banner" *ngIf="showBanner && alertData?.alertMessage">
+  <marquee behavior="scroll" direction="left">
+    <span class="star">*</span>
+    {{ alertData.alertMessage }}
+    <span class="star">*</span>
+  </marquee>
+</div>
+
+</div>
+</div>
+</div>
 </div>
 
 
+</body>
+
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
-<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
 

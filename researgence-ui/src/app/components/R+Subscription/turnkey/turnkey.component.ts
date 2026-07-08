@@ -89,15 +89,15 @@ export class TurnkeyComponent implements OnInit {
     this.universityName=this.user.University;
     this.userId=this.user.UserId;
     this.layerType=this.user.LayerType;
-    this.authService.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
-     this.role=x;
+    // this.authService.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
+      this.role=JSON.parse(localStorage.getItem('RoleSelection'));
     console.log(this.role);
     this.month=this.scoreservice.getMonths();
     
      const data=this.role.filter(item=> item.roleId==this.roleId);
      this.roleName=data[0].roleName;
      console.log(this.roleName)
-     });
+    //  });
      
       this.gservice.getTurnkeyReport(this.user.UniversityId,this.roleId,this.user.UserId).subscribe(x=>{
             this.resultList=x;

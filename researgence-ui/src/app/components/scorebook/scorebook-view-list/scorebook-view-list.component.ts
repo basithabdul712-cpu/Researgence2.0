@@ -52,12 +52,12 @@ export class ScorebookViewListComponent implements OnInit {
           this.userdetail=this.authservice.getUserDetail();
           this.Name = this.userdetail['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
           //For rolename getting
-          this.authservice.RoleSelection(this.userdetail.UniversityId, this.userdetail.UserId).subscribe(x => {
-            this.role = x;
+          // this.authservice.RoleSelection(this.userdetail.UniversityId, this.userdetail.UserId).subscribe(x => {
+            this.role=JSON.parse(localStorage.getItem('RoleSelection'));
             const data = this.role.filter(item => item.roleId == this.userRole);
             this.roleName = data[0].roleName;
             console.log(this.roleName)
-          })
+          // })
 
           this.route.params.subscribe(param=>{
            this.viewName=param.subModule.toUpperCase();

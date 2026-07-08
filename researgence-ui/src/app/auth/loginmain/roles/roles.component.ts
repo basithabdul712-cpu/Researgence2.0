@@ -1,8 +1,9 @@
-import { filter } from 'rxjs/operators';
+import { filter, take } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { Component, ElementRef, EventEmitter, OnInit, Output, ViewChild, ViewEncapsulation } from '@angular/core';
 import { AuthService } from 'src/app/shared/services/firebase/auth.service';
 import { trigger, state, style, animate, transition } from '@angular/animations';
+import { FacultiesService } from 'src/app/components/faculties/faculties.service';
 @Component({
   selector: 'app-roles',
   templateUrl: './roles.component.html',
@@ -67,7 +68,7 @@ export class RolesComponent implements OnInit {
 
   @ViewChild('slideOut') slideOut: ElementRef;
 
-  constructor(private authService:AuthService , private router:Router) {
+  constructor(private authService:AuthService , private router:Router,private service:FacultiesService) {
    }
 
   ngOnInit() {
@@ -182,8 +183,40 @@ export class RolesComponent implements OnInit {
   else if(this.universityName.includes("Mahindra University")){
     this.univImage="https://researgence.ai/univ-assets/icon/mahindrauniversity-white.png";
   }
+  else if(this.universityName.includes("Pimpri Chinchwad College Of Engineering")){
+    this.univImage="https://researgence.ai/univ-assets/icon/pccoepune-white.png";
+  }
+  else if(this.universityName.includes("Assam down town University")){
+    this.univImage="https://researgence.ai/univ-assets/icon/adtu-white.png";
+  }
+    else if(this.universityName.includes("TCG Centres for Research and Education in Science and Technology")){
+    this.univImage="https://researgence.ai/univ-assets/icon/tcgcrest-white.png";
+  }
+    else if(this.universityName.includes("JAIN (Deemed-to-be University)")){
+    this.univImage="https://researgence.ai/univ-assets/icon/jainuniversity-white.png";
+  }
+    else if(this.universityName.includes("Manipal University Jaipur")){
+    this.univImage="https://researgence.ai/univ-assets/icon/jaipur-manipal-white.png";
+  }
+    else if(this.universityName.includes("SYMBIOSIS INTERNATIONAL (Deemed University)")){
+    this.univImage="https://researgence.ai/univ-assets/icon/siu-white.png";
+  }
+  else if(this.universityName.includes("Bharati Vidyapeeth (Deemed to be University)")){
+    this.univImage="https://researgence.ai/univ-assets/icon/bvuniversity-white.png";
+  }
+    else if(this.universityName.includes("Shri Guru Ram Rai University")){
+    this.univImage="https://researgence.ai/univ-assets/icon/sgrru-white.png";
+  }
+   else if(this.universityName.includes("JSPM University")){
+    this.univImage="https://researgence.ai/univ-assets/icon/jspmuni-white.png";
+  }
+  else if(this.universityName.includes("MNR University")){
+    this.univImage="https://researgence.ai/univ-assets/icon/mnruniversity-white.png";
+  }
+  else if(this.universityName.includes("Rajalakshmi Engineering College")){
+    this.univImage="https://researgence.ai/univ-assets/icon/rajalakshmi-white.png";
+  }
   else{
-
     // For Prod and Dev
     this.univImage="assets/images/logo/cint-logo.png";
 
@@ -208,8 +241,9 @@ export class RolesComponent implements OnInit {
   }
 
   selectRole(){
-    this.authService.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x => {
-      this.roleValues = x;
+    // this.authService.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x => {
+      this.roleValues = JSON.parse(localStorage.getItem('RoleSelection'));
+       
       console.log(this.roleValues);
       const imageUrls = {
         "Faculty": "https://researgence.ai/univ-assets/roleIdImage/Faculty.png",
@@ -259,22 +293,43 @@ export class RolesComponent implements OnInit {
       
    console.log(this.rolesImage);
   
-    })
+    // })
   } 
     
     subUser(val,id,landingpage){
       console.log(val);
          this.authService.setProfileObs(id);
-         if(landingpage=="/universityselect"){
-         landingpage="/clientadmin/universitySelect";
-         }
-         else if(landingpage=="/dashboard"){
-          landingpage="/Home";
-         }
-         this.router.navigate([landingpage])
-         .then(() => {
-          window.location.reload();
-        });
+          
+             if(landingpage=="/universityselect"){
+                landingpage="/clientadmin/universitySelect";
+                }
+                else if(landingpage=="/dashboard"){
+                  landingpage="/Home";
+                }
+                // Ensure we wait for the dashboard API to complete (take(1))
+                // this.service.GetDashboard(this.user.UniversityId, id, this.user.UserId)
+                //   .pipe(take(1))
+                //   .subscribe({
+                //     next: (x) => {
+                //       // API returned data; persist then navigate
+                //       localStorage.setItem('DashboardData', JSON.stringify(x));
+                      this.router.navigate([landingpage])
+                        .then(() => {
+                          window.location.reload();
+                        })
+                        // .catch(navErr => {
+                  //         console.error('Navigation error after GetDashboard:', navErr);
+                  //       });
+                  //   },
+                  //   error: (err) => {
+                  //     console.error('GetDashboard error:', err);
+                  //     // Decide whether to still navigate on error; we'll navigate to landingpage to avoid blocking UX
+                  //     this.router.navigate([landingpage])
+                  //       .then(() => window.location.reload())
+                  //       .catch(navErr => console.error('Navigation error after GetDashboard failure:', navErr));
+                  //   }
+                  // });
+        
     }
 
 ///slideshow for paragraph
@@ -306,10 +361,8 @@ export class RolesComponent implements OnInit {
     }
 
     SignOut(){
-      this.authService.SignOut().subscribe(arg => {
-      
-        }
-    );
+      this.authService.SignOut().subscribe(arg => {   
+        });
     }
     
 }

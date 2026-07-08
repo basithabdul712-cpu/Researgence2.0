@@ -288,6 +288,9 @@ getScoreBookViewList(univId,roleId,userId,modules,submodule){
   else if(modules=="Journal Q Ranking"){
      urlName="GetPubSBJournalQRankingView";
   }
+   else if(modules=="Author Profile"){
+     urlName="GetPubSBSAuthorPrivilegesMetricsView";
+  }
   else if(modules=="Journal Scores"){
     urlName="GetPubSBJournalScoresView";
   }

@@ -89,12 +89,12 @@ export class DashboardCompareComponent implements OnInit {
     this.userdetail=this.authservice.getUserDetail();
     this.layerType=this.userdetail.LayerType;
     this.Name = this.user['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
-    this.authservice.RoleSelection(this.user.UniversityId, this.user.UserId).subscribe(x => {
-      this.role = x;
+    // this.authservice.RoleSelection(this.user.UniversityId, this.user.UserId).subscribe(x => {
+      this.role = JSON.parse(localStorage.getItem('RoleSelection'));
       const data = this.role.filter(item => item.roleId == this.userRole);
       this.roleName = data[0].roleName;
       console.log(this.roleName)
-    })
+    // })
 
     this.service.getUnivLocSchInstDept(this.user.UniversityId,this.userRole,this.user.UserId,this.locationFilterId,this.schoolFilterId,this.instituteFilterId,this.deptFilterId).subscribe(x=>{
       this.layerFilter=x;

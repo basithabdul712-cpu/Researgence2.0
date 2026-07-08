@@ -67,21 +67,29 @@ export class ScorebookComponent implements OnInit {
                  this.univUrl=this.getUnivUrlList.universityScorebook2URL;
           });
 
-          this.facService.getUnivCheckModule(this.userDetail.UniversityId).subscribe(t=>{
-               this.univModuleCheckList=t;
+            const data = (() => {
+                try {
+                  return JSON.parse(localStorage.getItem('UnivSubcripModuleConsolidated'));
+                } catch (e) {
+                  console.error('Failed to parse UnivSubcripModuleConsolidated from localStorage:', e);
+                  return null;
+                }
+              })();
+          // this.facService.getUnivCheckModule(this.userDetail.UniversityId).subscribe(t=>{
+               this.univModuleCheckList=data.univModuleCheck;
                const filterScore= this.univModuleCheckList.filter(x=>x.moduleId=="25");
                this.enableScore = filterScore[0].isApplicable;
-          })
+          // })
 
         this.scorebookcall();
 
           //For rolename getting
-          this.authservice.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
-             this.role=x;
-             const data=this.role.filter(item=> item.roleId==this.userRole);
-             this.roleName=data[0].roleName;
+          // this.authservice.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
+            this.role=JSON.parse(localStorage.getItem('RoleSelection'));
+             const dataRole=this.role.filter(item=> item.roleId==this.userRole);
+             this.roleName=dataRole[0].roleName;
              console.log(this.roleName)
-             });
+            //  });
         
             this.onWindowScroll();
   }

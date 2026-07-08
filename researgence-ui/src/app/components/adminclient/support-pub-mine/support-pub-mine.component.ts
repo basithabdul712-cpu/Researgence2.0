@@ -50,14 +50,14 @@ export class SupportPubMineComponent implements OnInit {
         this.user=this.authservice.getUserDetail();
         this.Name=this.user['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
         this.userName=this.authservice.getProfileObs();
-        this.authservice.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
-           this.role=x;
+        // this.authservice.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
+           this.role=JSON.parse(localStorage.getItem('RoleSelection'));
              console.log(this.role);
           
               const data=this.role.filter(item=> item.roleId==this.userName);
               this.roleName=data[0].roleName;
               console.log(this.roleName)
-           })
+          //  })
           this.service.GetUniversity(this.user.UserId,this.userName).subscribe(x=>{
               this.universityList=x;
               // this.fill=this.universityList;

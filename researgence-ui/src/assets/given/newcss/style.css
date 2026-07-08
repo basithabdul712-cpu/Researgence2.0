@@ -3439,7 +3439,7 @@ td, th {
 }
 
 .form-card input[type="text"]{
-    padding: 12px;
+    padding: 2px;
     border: 2px solid #c5c5c5;
     margin:0;
     width: 100%;
@@ -4870,7 +4870,7 @@ outline: none;
 	    left: -40px;
     top: 12px;
 }
-.projects .main_score::after{
+/* .projects .main_score::after{
 	content: '';
 	display: block;
 	width: 60px;
@@ -4879,7 +4879,7 @@ outline: none;
 	position: absolute;
 	    right: -40px;
     top: 12px;
-}
+} */
 .projects .incremental-counter{
 	width: 250px;
 	margin: 0 auto;

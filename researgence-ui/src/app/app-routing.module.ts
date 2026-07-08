@@ -13,6 +13,7 @@ import { JournalSearchResultComponent } from './components/R+Subscription/journa
 import { JournalAdvanceSearchComponent } from './components/R+Subscription/journalopedia/journal-advance-search/journal-advance-search.component';
 import { InformationComponent } from './components/information/information.component';
 import { MonthlyBulletinComponent } from './components/monthly-bulletin/monthly-bulletin.component';
+import { SelectivePreloadingStrategy } from './shared/services/elective-preloading-strategy.service';
  
 const routes: Routes = [
   {
@@ -70,7 +71,7 @@ const routes: Routes = [
  
 @NgModule({
   imports: [RouterModule.forRoot(routes, {
-    preloadingStrategy: PreloadAllModules,
+    preloadingStrategy: SelectivePreloadingStrategy,
     anchorScrolling: 'enabled',
     scrollPositionRestoration: 'enabled',
     relativeLinkResolution: 'legacy'

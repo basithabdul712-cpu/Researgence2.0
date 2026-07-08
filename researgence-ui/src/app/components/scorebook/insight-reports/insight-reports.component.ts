@@ -166,11 +166,11 @@ export class InsightReportsComponent implements OnInit {
      
     })
 
-    this.authservice.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
-      this.role=x;
+    // this.authservice.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
+      this.role=JSON.parse(localStorage.getItem('RoleSelection'));
       const data=this.role.filter(item=> item.roleId==this.roleId);
       this.roleName=data[0].roleName;
-    })
+    // })
 
     this.service.getLayerType(this.userDetail.UniversityId,this.roleId,this.userDetail.UserId).subscribe(x=>{
       this.universityInfoList=x;
@@ -469,7 +469,7 @@ private  exchangeData(input: any[]): any[] {
     // Create value axis
     let valueAxis = chart.yAxes.push(new am4charts.ValueAxis());
     valueAxis.renderer.inversed = false;
-    valueAxis.title.text = "Place taken";
+    valueAxis.title.text = "Publications";
     valueAxis.renderer.minLabelPosition = 0.01;
     
     // Create series
@@ -480,7 +480,7 @@ private  exchangeData(input: any[]): any[] {
     series1.bullets.push(new am4charts.CircleBullet());
     series1.tooltipText = " {name} in {categoryX}: {valueY}";
     series1.legendSettings.valueText = "{valueY}";
-    series1.visible  = false;
+    series1.visible  = false; 
     
     
     
@@ -638,7 +638,7 @@ categoryAxis.renderer.minGridDistance = 20;
 // Create value axis
 let valueAxis = chart.yAxes.push(new am4charts.ValueAxis());
 valueAxis.renderer.inversed = false;
-valueAxis.title.text = "Place taken";
+valueAxis.title.text = "Publications";
 valueAxis.renderer.minLabelPosition = 0.01;
 
 // Create series

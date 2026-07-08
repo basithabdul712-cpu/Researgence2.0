@@ -87,12 +87,12 @@ export class PublicationMineComponent implements OnInit {
       this.Name=this.user['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
       this.universityName=this.user.University;
       this.userId=this.user.UserId;
-      this.authService.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
-      this.role=x;
+      // this.authService.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
+        this.role=JSON.parse(localStorage.getItem('RoleSelection'));
        const data=this.role.filter(item=> item.roleId==this.roleId);
       this.roleName=data[0].roleName;
 
-     });
+    //  });
  
       this.menuService.isMenuOpen$.subscribe(isOpen => {
         this.isMenuOpen = isOpen;
@@ -420,6 +420,8 @@ onPageSizeChange(size: string){
 
  setExcel():Observable<any>{
 
+  this.tempList = [];
+
   const formattedList=[
   "publicationId","authors","homeAuthors","homeDepartment",
   "homeInstitute","publicationTitle","scs","wos","sci","pm","ieee","gs","ugc","ugcCare","abdc","sourcePublication","level","articleType","year","month","onlineDate","printDate","authorAffiliation",
@@ -716,6 +718,8 @@ onPageSizeChange(size: string){
   }
 
   setExcel1():Observable<any>{
+
+    this.tempList = [];
 
     const formattedList=[
     "publicationId","authors","homeAuthors","homeDepartment",

@@ -167,7 +167,7 @@
                   <td class="column-label" ><label>Grant Date From</label></td>
                   <td  class="newone">
                     <input type="text" placeholder="Year" class="form-control" style="height: 39px; border-radius: 5px; border: #ccc 1px solid;" bsDatepicker [(ngModel)]="tempfromYear" [(bsValue)]="fromYear"
-                    [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }" >
+                    [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }" [readonly]="true">
                   </td>
                   <td class="newtd">    
                     <select class="form-select time-drop" style="width: 96%;"  name="pubdDateFrom" [(ngModel)]="pubDateMonthFrom">
@@ -178,7 +178,7 @@
                   <td class="column-label2"><label>To</label></td>
                   <td class="newone">
                     <input class="form-control" placeholder="Year" type="text" style="height: 39px; border-radius: 5px; border: #ccc 1px solid;"   bsDatepicker [(ngModel)]="temptoYear" [(bsValue)]="toYear"
-                    [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }">
+                    [bsConfig]="{ dateInputFormat: 'YYYY',minMode: 'year',maxDate:maxDate }" [readonly]="true">
                   </td>
                   <td class="newtd">
                     <select class="form-select time-drop" style="width: 96%;"  name="pubDateMonthto" [(ngModel)]="pubDateMonthto">

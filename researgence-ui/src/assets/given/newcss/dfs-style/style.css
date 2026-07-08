@@ -4586,7 +4586,7 @@ p.text-size-lg, .text-size-lg {
   left: -40px;
   top: 12px;
 }
-.projects .main_score::after {
+/* .projects .main_score::after {
   content: '';
   display: block;
   width: 60px;
@@ -4595,7 +4595,7 @@ p.text-size-lg, .text-size-lg {
   position: absolute;
   right: -40px;
   top: 12px;
-}
+} */
 .projects .incremental-counter {
   width: 250px;
   margin: 0 auto;

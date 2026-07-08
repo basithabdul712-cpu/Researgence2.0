@@ -1,11 +1,13 @@
-import { AuthService } from 'src/app/shared/services/firebase/auth.service';
+import { AuthService } from './../../shared/services/firebase/auth.service';
 import { Component, OnInit, ViewEncapsulation } from "@angular/core";
 import { FacultiesService } from "../faculties/faculties.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { CommonsearchService } from "src/app/shared/services/commonsearch.service";
 import { MenuService } from 'src/app/shared/services/menu.service';
+import { DashboardDataService } from '../../shared/services/dashboard-data.service';
 import { PubSearchList } from 'src/app/shared/model/PostPayload';
-
+import { pipe } from 'rxjs';
+import { take } from 'rxjs/operators';
 
 @Component({
   selector: "app-dashboard",
@@ -54,25 +56,25 @@ export class DashboardComponent implements OnInit {
   enableHex:boolean=true;
   moduleList:any;
   public topThreeModules: any[] = [];
-  showPopup = false;
 
-  universityId: 1009 = 1009;
-  userId: 12123 = 12123;
-  
+  // getUnivUrlList:any;
+  // univUrl:any;
 
-  alertLevel: any;
-  isExpired: boolean;
-  showScrollingMsg: boolean;
-  disableAllActions: boolean;
-  alertTitle: string;
-  alertHeader: string;
-  alertMessage: string;
-  hideOkButton: boolean;
+  //SUBSCRIPTION ALERT 
+  //  alertData: any;
+  alertLevel: string = '';
+  showModal = false;
+  disableUI = false;
+  showBanner = false;
+   alertList: any[] = [];
+  alertData: any = null;
+
   constructor(
     private route: Router,private service: FacultiesService,private search: CommonsearchService,private routes: ActivatedRoute, private authservice: AuthService,
-     private menuService: MenuService) { }
+     private menuService: MenuService, private dashboardDataService: DashboardDataService) { }
 
   ngOnInit() {
+
     localStorage.removeItem('mineSearch');
     localStorage.removeItem('setFaculty');
     localStorage.removeItem('viewScore');
@@ -82,30 +84,39 @@ export class DashboardComponent implements OnInit {
      if(this.roleId==2||this.roleId==3||this.roleId==18){  
         this.enableHex=false
      }
-
-    this.loadPopup();
-
+    
     this.Name=this.userDetail['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
     //For rolename getting
-    this.authservice.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
-       this.role=x;
-       const data=this.role.filter(item=> item.roleId==this.userName);
-       this.roleid=data[0].roleId;
-       console.log(this.roleid);
-       this.roleName=data[0].roleName.toUpperCase();
-       })
+    // this.authservice.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
+       this.role=JSON.parse(localStorage.getItem('RoleSelection'));
+       console.log(this.role);
+       
+       const dataRole=this.role.filter(item=> item.roleId==this.userName);
+       this.roleid=dataRole[0].roleId;
+       this.roleName=dataRole[0].roleName.toUpperCase();
+      //  })
     //for accessing menuopen 
     this.menuService.isMenuOpen$.subscribe(isOpen => {
       this.isMenuOpen = isOpen;
     });
+           
+        this.dashboardDataService.getDashboardData(this.userDetail.UniversityId,this.userName,this.userDetail.UserId).subscribe((x) => {
+          this.models = x;
 
-    this.service.GetDashboard(this.userDetail.UniversityId,this.userName,this.userDetail.UserId).subscribe(
-      (x) => {
-      this.models = x;
+      // Ensure we pass an array to reorderModules to avoid null errors
       this.filteredItems = this.reorderModules(this.models);
-      this.service.getUnivCheckModule(this.userDetail.UniversityId).subscribe(t=>{  
-        this.moduleList=t;
-      console.log(this.filteredItems);
+
+      const data = (() => {
+        try {
+          return JSON.parse(localStorage.getItem('UnivSubcripModuleConsolidated'));
+        } catch (e) {
+          console.error('Failed to parse UnivSubcripModuleConsolidated from localStorage:', e);
+          return null;
+        }
+      })();
+      // this.service.getUnivCheckModule(this.userDetail.UniversityId).subscribe(t=>{  
+        this.moduleList=data.univModuleCheck;
+        console.log(this.filteredItems);
 
       for(let i=0;i<this.filteredItems.length;i++){
 
@@ -324,16 +335,175 @@ export class DashboardComponent implements OnInit {
 
         this.topThreeModules = enabledModules.slice(0, 3); // still picking top 3
         });
-         
-      });
 
+      // removed immediate getdata() call — wait until univInfo is available
       this.getdata();
       this.getresearcher();
+      // this. sendActivityLog("LOGIN");
+
+      
+    //  this.service.GetUniversityPlanExpiryAlerts(this.userDetail.UniversityId,this.roleId,this.userDetail.UserId)
+    //   .subscribe({
+    //     next: (res: any) => {
+    //       if (!res) return;
+    //       this.alertData = res;
+
+    //       // Example mapping (depends on your API response)
+    //       const level = res.alertLevel?.toUpperCase();
+    //       this.alertLevel = level;
+
+    //       if (level === 'EXPIRED') {
+    //         this.showModal = true;
+    //         this.disableUI = true;
+    //       } else if (level === 'CRITICAL' || level === 'HIGH') {
+    //         this.showModal = true;
+    //       } else if (level === 'MEDIUM' || level === 'LOW') {
+    //         this.showBanner = true;
+    //       }
+    //     },
+    //     error: (err) => {
+    //       console.error('Error fetching alert:', err);
+    //     }
+    //   });
+
+    
+
+
+    // this.service.GetUniversityPlanExpiryAlerts(this.userDetail.UniversityId,this.userName, this.userDetail.UserId)
+    //   .subscribe({
+    //     next: (res: any) => {
+    //       console.log('🔹 Alert API Response:', res);
+    //       // if (!Array.isArray(res) || res.length === 0) return;
+
+    //        // If response is empty or not an array, treat it as expired
+    //   if (!Array.isArray(res) || res.length === 0) {
+    //     console.warn('⚠️ No alerts found — treating as expired.');
+    //     this.alertData = {
+    //       alertLevel: '1',
+    //       message: 'Your university plan has expired.',
+    //       isExpired: '1'
+    //     };
+    //     this.showModal = true;
+    //     this.disableUI = true;
+    //     return;
+    //   }
+
+    //       this.alertList = res;
+
+    //       // Filter only the alert for this user’s universityId if needed:
+    //       // const alert = res.find(a => a.universityId === univId.toString());
+    //       // if (!alert) return;
+
+    //       // --- For Management (RoleId 6), check CRITICAL/HIGH/LOW etc ---
+    //       // Find the highest-priority alert
+    //       const critical = res.find(a => a.alertLevel.toUpperCase() === 'CRITICAL' || a.alertLevel.toUpperCase() === 'HIGH');
+    //       const expired  = res.find(a => a.isExpired === '1');
+    //       const mediumLow = res.find(a => a.alertLevel.toUpperCase() === 'LOW' || a.alertLevel.toUpperCase() === 'MEDIUM');
+
+    //       if (expired) {
+    //         this.alertData = expired;
+    //         this.showModal = true;
+    //         this.disableUI = true;
+    //       } else if (critical) {
+    //         this.alertData = critical;
+    //         this.showModal = true;
+    //       } else if (mediumLow) {
+    //         this.alertData = mediumLow;
+    //         this.showBanner = true;
+    //       }
+    //     },
+    //     error: (err) => {
+    //       console.error('❌ Error fetching alerts:', err);
+    //     }
+    //   });
+  
+
+
+    // this.service.GetUniversityPlanExpiryAlerts(this.userDetail.UniversityId,this.userName,this.userDetail.UserId).subscribe({
+    // next: (res: any) => {
+      const temRes=JSON.parse(localStorage.getItem('UnivSubcripModuleConsolidated'));
+        const res=[temRes.universityPlanExpiryAlerts];
+      console.log('🔹 Alert API Response:', res);
+
+      // Only process alerts when res is an array with elements. Otherwise skip alert logic.
+      if (!Array.isArray(res) || res.length === 0) {
+        console.info('No alert array available — skipping alert modal and leaving UI enabled.');
+        this.alertList = [];
+        this.showModal = false;
+        this.showBanner = false;
+        this.disableUI = false;
+      } else {
+        // Save the alerts list for any other use
+        this.alertList = res;
+
+        // Look for priority alerts
+        const expired  = res.find(a => a.isExpired === '1');
+        const critical = res.find(a => a.alertLevel?.toUpperCase() === 'CRITICAL' || a.alertLevel?.toUpperCase() === 'HIGH');
+        const mediumLow = res.find(a => a.alertLevel?.toUpperCase() === 'MEDIUM' || a.alertLevel?.toUpperCase() === 'LOW');
+
+        if (expired) {
+          // Expired → block entire UI
+          this.alertData = expired;
+          this.showModal = true;
+          this.disableUI = true;
+        } else if (critical) {
+          // Critical → show modal but UI not blocked
+          this.alertData = critical;
+          this.showModal = true;
+          this.disableUI = false;
+        } else if (mediumLow) {
+          // Medium/Low → scrolling banner
+          this.alertData = mediumLow;
+          this.showBanner = true;
+          this.disableUI = false;
+        } else {
+          // No alerts → normal UI
+          this.showModal = false;
+          this.showBanner = false;
+          this.disableUI = false;
+        }
+      }
+      
+    // ,
+    // error: (err) => {
+    //   console.error('❌ Error fetching alerts:', err);
+    //   // On error, optionally disable UI
+    //   this.alertData = {
+    //     alertLevel: 'CRITICAL',
+    //     alertMessage: 'Unable to fetch alerts. UI temporarily disabled.',
+    //     isExpired: '0'
+    //   };
+    //   this.showModal = true;
+    //   this.disableUI = true;
+    // }
+  // });
+
+
+  // this.service.getLayerType(this.userDetail.UniversityId,this.roleId,this.userDetail.UserId).subscribe(x=>{
+  //                this.getUnivUrlList=x;
+  //                this.univUrl=this.getUnivUrlList.universityScorebook2URL;
+  //         });
+
+  this.service.getLayerType(this.userDetail.UniversityId, this.roleId, this.userDetail.UserId)
+  .subscribe(res => {
+    localStorage.setItem('univInfo', JSON.stringify(res));
+    // now that univInfo is available, build subscription links
+    this.getdata();
+  });
+
    }
 
+   
+  closeModal() {
+    this.showModal = false;
+  }
+
+
       getdata(){
-        this.service.getUnivSubscriptionModule(this.userDetail.UniversityId,this.userName,this.userDetail.UserId).subscribe((data:any)=>{
-          this.subscription = data
+
+          const data = JSON.parse(localStorage.getItem('UnivSubcripModuleConsolidated'));
+        // this.service.getUnivSubscriptionModule(this.userDetail.UniversityId,this.userName,this.userDetail.UserId).subscribe((data:any)=>{
+          this.subscription = data.univSubscriptionModuleCheck;
           console.log(this.subscription);
           
           this.newsub = this.subscription.filter(x => x.isApplicable !== "0"&&x.subscriptionModule!=="ROR"&&x.subscriptionModule!=="Experts"&&x.subscriptionModule!=="ResearchTrends");
@@ -342,32 +512,165 @@ export class DashboardComponent implements OnInit {
             for(let i=0;i<this.newsub.length;i++){
                 if(this.newsub[i].subscriptionModule=="Scorebook"){
                   this.newsub[i].routeUrl="/scorebook";
+                  this.newsub[i].isExternal = false;
                 }
                 else if(this.newsub[i].subscriptionModule=="TurnkeyReports"){
                   this.newsub[i].routeUrl="/turnkey";
+                  this.newsub[i].isExternal = false;
                 }
+      
+
+                // WORKING RESEARCH INTEGRITY LOGIC - DO NOT DELETE
+// else if (this.newsub[i].subscriptionModule === "Research Integrity") {
+//   const univInfo = JSON.parse(localStorage.getItem('univInfo') || '{}');
+//   let url = univInfo?.universityResIntegrityURL || '';
+
+//   if (url && !url.startsWith('http')) {
+//     url = 'https://' + url;
+//   }
+
+//   if (url) {
+//     this.newsub[i].routeUrl = url;
+//     this.newsub[i].isExternal = true;
+//   } else {
+//     // fallback: keep the item visible but route internally to Home
+//     this.newsub[i].routeUrl = '/Home';
+//     this.newsub[i].isExternal = false;
+//   }
+// }
+// WORKING RESEARCH INTEGRITY LOGIC - DO NOT DELETE
+
+
+
+
+
+ 
+else if (this.newsub[i].subscriptionModule === "Research Integrity") {
+  // Requirement:
+  // - If university is 8132: Research Integrity should be available ONLY to roleId === 6
+  // - For all other universities: Research Integrity should be enabled for all roles
+ 
+  const uniId = +this.userDetail?.UniversityId; // coerce to number
+  const rId = +this.roleId;
+ 
+  // University 8132: only role 6 gets the module
+  if (uniId === 8132) {
+    if (rId === 6) {
+      const univInfo = JSON.parse(localStorage.getItem('univInfo') || '{}');
+      let url = univInfo?.universityResIntegrityURL || '';
+      if (url && !url.startsWith('http')) url = 'https://' + url;
+      if (url) {
+        this.newsub[i].routeUrl = url;
+        this.newsub[i].isExternal = true;
+      } else {
+        this.newsub[i].routeUrl = '/Home';
+        this.newsub[i].isExternal = false;
+      }
+    } else {
+      // not allowed for other roles at this university
+      this.newsub.splice(i, 1);
+      i--; // adjust loop index after removal
+    }
+  }
+  // Other universities: enable normally for all roles
+  else {
+    const univInfo = JSON.parse(localStorage.getItem('univInfo') || '{}');
+    let url = univInfo?.universityResIntegrityURL || '';
+    if (url && !url.startsWith('http')) url = 'https://' + url;
+    if (url) {
+      this.newsub[i].routeUrl = url;
+      this.newsub[i].isExternal = true;
+    } else {
+      this.newsub[i].routeUrl = '/Home';
+      this.newsub[i].isExternal = false;
+    }
+  }
+}
+ 
+
+
+// else if (this.newsub[i].subscriptionModule === "Research Integrity") {
+
+//   // Hide Research Integrity for role ids 2, 3, 4, 15, 18
+//   if (this.roleId == 2 || this.roleId == 3 || this.roleId == 4 || this.roleId == 15 || this.roleId == 18) {
+//     this.newsub.splice(i, 1);
+//     i--; // decrement index after removing item
+//   }
+
+//   else if (this.userDetail.UniversityId != 8132 && (this.roleId == 6)) {
+//     this.newsub.splice(i, 1);
+//     i--; // decrement index after removing item
+//   }
+
+//   // Allow access for specific roles
+//   // else if (this.roleId == 6 || this.roleId == 7 || this.roleId == 8 || this.roleId == 9 || this.roleId == 10 || this.roleId == 16) {
+
+//   else if (this.userDetail.UniversityId == 8132 && this.roleId == 6) {
+//     const univInfo = JSON.parse(localStorage.getItem('univInfo') || '{}');
+//     let url = univInfo?.universityResIntegrityURL || '';
+
+//     if (url && !url.startsWith('http')) {
+//       url = 'https://' + url;
+//     }
+
+//     if (url) {
+//       this.newsub[i].routeUrl = url;
+//       this.newsub[i].isExternal = true;
+//     } else {
+//       this.newsub[i].routeUrl = "/Home";
+//       this.newsub[i].isExternal = false;
+//     }
+
+    
+//   }
+
+//   // Default fallback
+//   else {
+//     this.newsub[i].routeUrl = "/Home";
+//     this.newsub[i].isExternal = false;
+//   }
+// }
+
+
+
+
                 else if(this.newsub[i].subscriptionModule=="Journalopedia"){
                   this.newsub[i].routeUrl="/journal-search";
+                  this.newsub[i].isExternal = false;
                 }
                 else if(this.newsub[i].subscriptionModule=="PerformanceAnalysis"){
-                  if(this.roleId==6||this.roleId==7||this.roleId==8||this.roleId==9||this.roleId==10||this.roleId==16){
+                  // Hide Performance Analysis for role ids 2, 3, 4, 15, 18
+                  if(this.roleId==2||this.roleId==3||this.roleId==4||this.roleId==15||this.roleId==18){
+                    this.newsub.splice(i, 1);
+                    i--; //decrement i since we're removing an item
+                  }
+                  else if(this.roleId==6||this.roleId==7||this.roleId==8||this.roleId==9||this.roleId==10||this.roleId==16){
                       this.newsub[i].routeUrl="/performance-analysis-dashboard";
+                      this.newsub[i].isExternal = false;
                   }
                   else{
                     this.newsub[i].routeUrl="/Home";
-                    // delete this.newsub[i].subscriptionModule;
-                    this.newsub.splice(i, 1)
+                    this.newsub[i].isExternal = false;
                   }
                 }
                 else{
                   this.newsub[i].routeUrl="/Home";
+                  this.newsub[i].isExternal = false;
                 }
             }
           } 
+
+           // ✅ Remove duplicate subscriptionModule names
+          this.newsub = this.newsub.filter(
+            (obj, index, self) =>
+              index === self.findIndex((t) => t.subscriptionModule === obj.subscriptionModule)
+          );
           
           console.log(this.newsub);
-        })
+        // })
       }
+
+
 
       getresearcher(){
         this.service.getresearcharea(this.userDetail.UniversityId,this.roleId,this.userDetail.UserId,this.location,this.school,this.institue,this.department).subscribe(data =>{
@@ -409,22 +712,23 @@ export class DashboardComponent implements OnInit {
         this.route.navigate(['/scorebook' ]);
          }else if(subscriptionModule=="TurnkeyReports"){
           this.route.navigate(['/turnkey' ]);
-         }else if(subscriptionModule=="Journalopedia"){
+         }
+          else if(subscriptionModule=="Journalopedia"){
           this.route.navigate(['/journal-search' ]);
          }else if(subscriptionModule=="PerformanceAnalysis"){
-          if(this.roleId==6||this.roleId==7||this.roleId==8||this.roleId==9||this.roleId==10||this.roleId==16){
-          this.route.navigate(['/facultyProfiles/compare/fac']);  
-            }
-            else{
+          // Hide Performance Analysis for role ids 2, 3, 4, 15, 18
+          if(this.roleId==2||this.roleId==3||this.roleId==4||this.roleId==15||this.roleId==18){
+              this.hoverMessage = 'The module is not available for your role';
+          }
+          else if(this.roleId==6||this.roleId==7||this.roleId==8||this.roleId==9||this.roleId==10||this.roleId==16){
+              this.route.navigate(['/facultyProfiles/compare/fac']);  
+          }
+          else{
               this.hoverMessage = 'The module to be enabled soon';
-            } 
+          }
          }else{
           this.hoverMessage = 'The module to be enabled soon';
          }
-       }
-
-       toproject(){
-        this.route.navigate(['/facultyProfiles/Project/Dashboard']);
        }
 
        topatents(val:number){
@@ -463,9 +767,31 @@ export class DashboardComponent implements OnInit {
         this.route.navigate(["/facultyProfiles/"+this.userDetail.UserId])
       }
 
+      openExternal(item: any, event: Event) {
+        event.stopPropagation();
+        event.preventDefault();
+        const url = item && item.routeUrl ? item.routeUrl : null;
+        if (url) {
+          try {
+            window.open(url, '_blank', 'noopener');
+          } catch (e) {
+            console.warn('Failed to open external URL', e);
+            // Fallback: navigate via location.href (will replace current page)
+            window.location.href = url;
+          }
+        } else {
+          console.warn('openExternal called without a valid URL', item);
+        }
+      }
+
      reorderModules(modules: any[]): any[] {
-        const publicationsIndex = modules.findIndex(m => m.moduleName === "Publications");
-        const patentsIndex = modules.findIndex(m => m.moduleName === "Patents");
+    if (!modules || !Array.isArray(modules)) {
+      console.warn('reorderModules called with invalid modules:', modules);
+      return [];
+    }
+
+    const publicationsIndex = modules.findIndex(m => m.moduleName === "Publications");
+    const patentsIndex = modules.findIndex(m => m.moduleName === "Patents");
     
         if (publicationsIndex !== -1 && patentsIndex !== -1 && patentsIndex !== publicationsIndex + 1) {
             // Remove "Patents" from its current position
@@ -531,85 +857,55 @@ export class DashboardComponent implements OnInit {
           }
         }
 
-        // loadPopup() {
-        //   this.authservice.GetPopup(this.universityId, this.userId, this.roleId).subscribe((x:any)=>{
-        //        console.log(x);
-               
-        //   })
-
-         
-        
-        // }
-        loadPopup() {
-  this.authservice.GetPopup(this.universityId, this.userId, this.roleId)
-    .subscribe({
-      next: (res: any) => {
-        if (res && res.length > 0) {
-          const alert = res[0];
-          this.showAlertPopup(alert);
-        }
-      },
-      error: (err: any) => console.error('Alert API Error:', err)
-    });
-}
+//                 sendActivityLog(activityType: string) {
+ 
+//   try {
+ 
+//     const currentUser: any = this.authservice.getUserDetail();
+//    const now = new Date().toISOString();
+ 
+//    const sessionId = localStorage.getItem('sessionId');
+//     const token = localStorage.getItem('token'); 
+ 
+ 
+// const payload = {
 
 
+//   roleId: this.roleId ? Number(this.roleId) : 0,
+// universityId:currentUser?Number(currentUser.UniversityId) || currentUser.UniversityId : 0,
+// userId: currentUser? Number(currentUser.UserId) || currentUser.UserId : 0,
+//   loginTime: now,
+//   //logoutTime: now,
+//   sessionToken: localStorage.getItem('token'),
+//   // ipAddress: '127.0.0.1',
+//   browser: navigator.userAgent ,
+//   location: currentUser?.LocationName ,
+//   isActive: true,
+//    sessionID: 1236,
+//   //sessionID: sessionId ? Number(sessionId) || sessionId : null,
+//   moduleId: 23,
+// activityType: 'ACTIVITY',
+// activityDescription: activityType === "LOGIN" ? "User logged in" : "User activity",
+//   pageUrl: window.location.href ,
+//   activityTime: now
+// };
+//     console.log("User Activity Payload:", payload);
  
-showAlertPopup(alert: any) {
-  this.alertLevel = alert.alertLevel?.toUpperCase() || '';
-  this.isExpired = alert.isExpired === '1' || alert.isExpired === true;
-  const daysLeft = alert.daysLeft ?? 0;
+//     // Call API when backend gives endpoint
+//     this.authservice.logActivity(payload).subscribe({
+//       next: (res: any) => {
+//         console.log("Activity saved successfully", res);
+//       },
+//       error: (err: any) => {
+//         console.error("Activity log failed", err);
+//       }
+//     });
  
-  // Reset visibility
-  this.showPopup = false;
-  this.showScrollingMsg = false;
-  this.disableAllActions = false;
+//   } catch (error) {
+//     console.error("Activity log error:", error);
+//   }
  
-  // ✅ CASE 1: Expired Account (ALL users) - No OK button, block access
-  if (this.isExpired) {
-    this.alertTitle = 'Subscription Expired';
-    this.alertHeader = '⚠️ Account Expired!';
-    this.alertMessage = `
-      Your subscription has expired. Access to all features is disabled.<br>
-      <strong>Please contact the Researgence Support Team for renewal.</strong>
-    `;
-    this.showPopup = true;
-    this.disableAllActions = true; // disable dashboard interactions
-    this.hideOkButton = true; // hide OK button in HTML
-    return;
-  }
+// }
  
-  // ✅ CASE 2: Critical / High (Management & Sub-Management)
-  if (this.alertLevel === 'CRITICAL' || this.alertLevel === 'HIGH') {
-    this.alertTitle = `${this.alertLevel} Alert`;
-    this.alertHeader = '🚨 Subscription Expiring Soon!';
-    this.alertMessage = `
-      Your subscription will expire in <b>${daysLeft}</b> day${daysLeft > 1 ? 's' : ''}.<br>
-      Please renew immediately to avoid service interruption.<br><br>
-      <strong>For Renewal, contact Researgence Support Team.</strong>
-    `;
-    this.showPopup = true;
-    this.hideOkButton = false; // OK button visible
-    this.disableAllActions = false; // allow after OK
-    return;
-  }
- 
-  // ✅ CASE 3: Medium / Low (Management & Sub-Management) - Scrolling Message
-  if (this.alertLevel === 'MEDIUM' || this.alertLevel === 'LOW') {
-    this.alertMessage =
-      this.alertLevel === 'MEDIUM'
-        ? `⏳ Subscription Ending Soon — expires in ${daysLeft} days. Renew now!`
-        : `🔔 Reminder — your subscription will expire in ${daysLeft} days. Renew early!`;
- 
-    this.showScrollingMsg = true;
-    return;
-  }
-}
- 
-closeAlert() {
-  this.showPopup = false;
-  this.disableAllActions = false;
-}
-      }
     
-    
+    }

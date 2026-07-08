@@ -246,12 +246,12 @@ export class DfsEditComponent implements OnInit {
           this.roleId = this.authService.getProfileObs();
 
           this.Name=this.user['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
-          this.authService.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
-            this.role=x;
+          // this.authService.RoleSelection(this.user.UniversityId,this.user.UserId).subscribe(x=>{
+            this.role=JSON.parse(localStorage.getItem('RoleSelection'));
             const data=this.role.filter(item=> item.roleId==this.roleId);
             this.roleName=data[0].roleName;
             console.log(this.roleName)
-            })
+            // })
 
           this.facService.getDropdown('Level').subscribe(x => {
             this.leveDropDownmn = x;

@@ -411,6 +411,106 @@ export class LoginmainComponent implements OnInit {
                   this.universityId=6123;
               }
 
+               else if(univName.includes("pccoepune")){    
+                for(var i=1;i<6;i++){
+                  this.testimonials.push({image:"https://researgence.ai/univ-assets/pccoepune/pccoepune"+i+".jpg"})
+                }  
+                this.testimonials=this.testimonials.filter(item=> item.image.includes('pccoepune'));
+                  this.univImage="https://researgence.ai/univ-assets/icon/pccoepune-white.png";
+                  this.univName="Pimpri Chinchwad College Of Engineering";
+                  this.universityId=8132;
+              }
+
+                else if(univName.includes("adtu")){     
+                for(var i=1;i<6;i++){
+                  this.testimonials.push({image:"https://researgence.ai/univ-assets/adtu/adtu"+i+".jpg"})
+                }  
+                this.testimonials=this.testimonials.filter(item=> item.image.includes('adtu'));
+                  this.univImage="https://researgence.ai/univ-assets/icon/adtu-white.png";
+                  this.univName="Assam down town University";
+                  this.universityId=475;
+              }
+                 else if(univName.includes("tcgcrest")){     
+                for(var i=1;i<4;i++){
+                  this.testimonials.push({image:"https://researgence.ai/univ-assets/tcgcrest/tcgcrest"+i+".jpg"})
+                }  
+                this.testimonials=this.testimonials.filter(item=> item.image.includes('tcgcrest'));
+                  this.univImage="https://researgence.ai/univ-assets/icon/tcgcrest-white.png";
+                  this.univName="TCG Centres for Research and Education in Science and Technology";
+                  this.universityId=8126;
+              }
+               else if(univName.includes("jainuniversity")){     
+                for(var i=1;i<7;i++){
+                  this.testimonials.push({image:"https://researgence.ai/univ-assets/jainuniversity/jainuniversity"+i+".jpg"})
+                }  
+                this.testimonials=this.testimonials.filter(item=> item.image.includes('jainuniversity'));
+                  this.univImage="https://researgence.ai/univ-assets/icon/jainuniversity-white.png";
+                  this.univName="JAIN (Deemed-to-be University)";
+                  this.universityId=7723;
+              }
+               else if(univName.includes("jaipur-manipal")){     
+                for(var i=1;i<5;i++){
+                  this.testimonials.push({image:"https://researgence.ai/univ-assets/jaipur-manipal/jaipur-manipal"+i+".jpg"})
+                }  
+                this.testimonials=this.testimonials.filter(item=> item.image.includes('jaipur-manipal'));
+                  this.univImage="https://researgence.ai/univ-assets/icon/jaipur-manipal-white.png";
+                  this.univName="Manipal University Jaipur";
+                  this.universityId=1805;
+              }
+               else if(univName.includes("siu")){     
+                for(var i=1;i<4;i++){
+                  this.testimonials.push({image:"https://researgence.ai/univ-assets/siu/siu"+i+".jpg"})
+                }  
+                this.testimonials=this.testimonials.filter(item=> item.image.includes('siu'));
+                  this.univImage="https://researgence.ai/univ-assets/icon/siu-white.png";
+                  this.univName="SYMBIOSIS INTERNATIONAL (Deemed University)";
+                  this.universityId=1199;
+              }
+              else if(univName.includes("bvuniversity")){     
+                for(var i=1;i<5;i++){
+                  this.testimonials.push({image:"https://researgence.ai/univ-assets/bvuniversity/bvuniversity"+i+".jpg"})
+                }  
+                this.testimonials=this.testimonials.filter(item=> item.image.includes('bvuniversity'));
+                  this.univImage="https://researgence.ai/univ-assets/icon/bvuniversity-white.png";
+                  this.univName="Bharati Vidyapeeth (Deemed to be University)";
+                  this.universityId=2747;
+              }
+              else if(univName.includes("sgrru")){     
+                for(var i=1;i<4;i++){
+                  this.testimonials.push({image:"https://researgence.ai/univ-assets/sgrru/sgrru"+i+".jpg"})
+                }  
+                this.testimonials=this.testimonials.filter(item=> item.image.includes('sgrru'));
+                  this.univImage="https://researgence.ai/univ-assets/icon/sgrru-white.png";
+                  this.univName="Shri Guru Ram Rai University";
+                  this.universityId=1927;
+              }
+              else if(univName.includes("jspmuni")){     
+                for(var i=1;i<4;i++){
+                  this.testimonials.push({image:"https://researgence.ai/univ-assets/jspmuni/jspmuni"+i+".jpg"})
+                }  
+                this.testimonials=this.testimonials.filter(item=> item.image.includes('jspmuni'));
+                  this.univImage="https://researgence.ai/univ-assets/icon/jspmuni-white.png";
+                  this.univName="JSPM University";
+                  this.universityId=17310;
+              }
+               else if(univName.includes("mnruniversity")){     
+                for(var i=1;i<3;i++){
+                  this.testimonials.push({image:"https://researgence.ai/univ-assets/mnruniversity/mnruniversity"+i+".jpg"})
+                }  
+                this.testimonials=this.testimonials.filter(item=> item.image.includes('mnruniversity'));
+                  this.univImage="https://researgence.ai/univ-assets/icon/mnruniversity-white.png";
+                  this.univName="MNR University";
+                  this.universityId=26625;
+              }
+              else if(univName.includes("rajalakshmi")){     
+                for(var i=1;i<7;i++){
+                  this.testimonials.push({image:"https://researgence.ai/univ-assets/rajalakshmi/rajalakshmi"+i+".jpg"})
+                }  
+                this.testimonials=this.testimonials.filter(item=> item.image.includes('rajalakshmi'));
+                  this.univImage="https://researgence.ai/univ-assets/icon/rajalakshmi-white.png";
+                  this.univName="Rajalakshmi Engineering College";
+                  this.universityId=3;
+              }
               else
               {
                 this.enableRes=true;
@@ -455,6 +555,7 @@ export class LoginmainComponent implements OnInit {
   // Encp
   title = "";
   loginData:any;
+  loginResponse:any;
 
   constructor( public authService: AuthService,private fb: FormBuilder, config: NgbCarouselConfig, private router: Router,private renderer: Renderer2, private encrypt:EncryptService) {
     this.renderer.setStyle(document.body, "overflow", "hidden");
@@ -465,13 +566,77 @@ export class LoginmainComponent implements OnInit {
     });
   }
 
+
+  /**
+   * Build and send activity/session payload to server via AuthService.logActivity
+   * Fields match shape provided by the user: userId, loginTime, logoutTime, sessionID, sessionToken,
+   * ipAddress, browser, location, roleId, moduleId, universityId, activityType, activityDescription, pageUrl, activityTime
+   */
+
+
+// sendActivityLog(activityType: string) {
+ 
+//   try {
+ 
+//     const currentUser: any = this.authService.getUserDetail();
+//     const now = new Date().toISOString();
+ 
+//     // const roleId = Number(currentUser?.RoleId || this.loginData?.RoleId || 2);
+//     const universityId = Number(currentUser?.UniversityId || this.universityId || 1009);
+//     const userId = Number(currentUser?.UserId || this.loginData?.UserId || 0);
+ 
+//     // ✅ GET FROM LOCAL STORAGE
+//     const sessionId = localStorage.getItem('sessionId');
+//     const token = localStorage.getItem('token'); // ⚠️ only if you stored it
+ 
+//     const payload = {
+//       userId: userId,
+//       loginTime: now,
+//       //logoutTime: now,
+ 
+//       // ✅ FIXED
+//       sessionToken: token,
+//      sessionID: sessionId,
+// // sessionID:2,
+//       //ipAddress: '127.0.0.1',
+//       browser: navigator.userAgent,
+//       location: currentUser?.LocationName,
+//       isActive: true,
+ 
+//      // roleId: roleId > 0 ? roleId : 2,
+//      // moduleId: 23,
+//       universityId: universityId,
+ 
+//       activityType: 'LOG IN', // ✅ dynamic
+//       activityDescription: activityType === "LOGIN" ? "User logged in" : "User activity",
+ 
+//       pageUrl: window.location.href,
+//       activityTime: now
+//     };
+ 
+//     console.log("User Activity Payload:", payload);
+ 
+//     this.authService.logActivity(payload).subscribe({
+//       next: (res: any) => {
+//         console.log("Activity saved successfully", res);
+//       },
+//       error: (err: any) => {
+//         console.error("Activity log failed", err);
+//       }
+//     });
+ 
+//   } catch (error) {
+//     console.error("Activity log error:", error);
+//   }
+// }
+
   login() {
         
           if(!navigator.onLine){
             window.location.reload();
             return;
           }
-          
+          localStorage.clear();
           localStorage.removeItem("currentUser");
           localStorage.removeItem("profile");
           localStorage.removeItem("message");
@@ -484,22 +649,36 @@ export class LoginmainComponent implements OnInit {
               localStorage.setItem('message',"Please try again");
               window.location.reload()
           },10000);
-          this.authService.logins(obj).subscribe((arg) => {
+          this.authService.logins(obj).subscribe((arg:any) => {
             clearTimeout(timeout);
             this.loading = false;
             this.Alertmsg = { type: "danger", text: "Login" };  
             console.log(arg);
+            this.loginResponse = arg;
+
+              // Roles API
+    
             if(arg['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name']!=null ){
               setTimeout(() => {
                 this.enableLoad = true;
-              }, 3000);
-            }
+               }, 3000);
+             }
             else{
               setTimeout(() => {
                 this.enableLoad = true;
               }, 5000);
             }
             this.loginData=arg;
+
+            // Send activity log for successful login.
+              // try {
+              //   // Delay slightly to ensure AuthService stored decoded token in localStorage
+              //   setTimeout(() => {
+              //     this.sendActivityLog('LOGIN');
+              //   }, 200);
+              // } catch (e) {
+              //   console.error('Failed to send activity log', e);
+              // }
           
             if (arg && arg.ResponseCode === "6"&& arg.UserId||arg.ResponseCode==="5") {
               

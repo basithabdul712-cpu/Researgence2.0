@@ -35,6 +35,8 @@ export class PatentDashboard implements OnInit {
   deptid:Number;
   filteredItems:{layerTypeName:string;layerTypeDesc:string;layerLevel: string;universityId:string;locationId: string;schoolId:string;instituteId:string;departmentId:string;patentStageName:string;stageLevelCount:string;totCount: string}[]=[];
   pubDbCount:any;
+  // moduleList: any;
+
 
   constructor(private router:Router,private menuService: MenuService, private authService:AuthService, private service:GeneralApiService) { }
 
@@ -49,11 +51,16 @@ export class PatentDashboard implements OnInit {
       this.roleId=this.authService.getProfileObs();
       this.universityName= this.userDetail.University;
       this.Name=this.userDetail['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'];
-      this.authService.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
-      this.role=x;
+      // this.authService.RoleSelection(this.userDetail.UniversityId,this.userDetail.UserId).subscribe(x=>{
+      this.role=JSON.parse(localStorage.getItem('RoleSelection'));
       const data=this.role.filter(item=> item.roleId==this.roleId);
       this.roleName=data[0].roleName;
-    })
+//       const moduleData = JSON.parse(localStorage.getItem('UnivSubcripModuleConsolidated'));
+
+// this.moduleList = moduleData?.univModuleCheck || [];
+// console.log("Module List:", this.moduleList);
+// this. sendActivityLog("LOGIN"); 
+    // })
       this.service.getPatentLayer(this.userDetail.UniversityId,this.roleId,this.userDetail.UserId,this.levelId,this.locationid,this.schoolid,this.instituteid,this.deptid,null).subscribe(x=>{
         console.log(x);
         this.profCount=x;
@@ -143,4 +150,89 @@ export class PatentDashboard implements OnInit {
     return numStr.split('').map(Number);
   }
 
+// sendActivityLog(activityType: string) {
+
+//   try {
+
+//     const currentUser: any = this.authService.getUserDetail();
+//     const now = new Date().toISOString();
+
+
+// // determine moduleId dynamically from moduleList (use fallback 1 for Publications)
+
+//     let moduleId = 0;
+
+//     if (this.moduleList?.length) {
+//       const module = this.moduleList.find(
+//         (m: any) => m.moduleName === 'Patents' && m.isApplicable === "True"
+//       );
+
+//       if (module) {
+//         moduleId = +module.moduleId;
+//       }
+//     }
+
+//     console.log("Selected ModuleId:", moduleId);
+
+
+// const payload = {
+
+
+//   roleId: this.roleId ? Number(this.roleId) : 0,
+// universityId:currentUser?Number(currentUser.UniversityId) || currentUser.UniversityId : 0,
+// userId: currentUser? Number(currentUser.UserId) || currentUser.UserId : 0,
+
+//   loginTime: now,
+
+//   //logoutTime: now,
+
+//   sessionToken: localStorage.getItem('token'),
+
+//   //ipAddress: '127.0.0.1',
+
+//   browser: navigator.userAgent ,
+
+//   location: currentUser?.LocationName ,
+
+//   isActive: true,
+// // sessionID: sessionId ? Number(sessionId) || sessionId : null,
+//   sessionID: 1236,
+
+
+
+//   moduleId: moduleId,
+
+
+
+//   activityType: 'ACTIVITY',
+
+//   activityDescription: activityType === "LOGIN" ? "User logged in" : "User activity",
+
+//   pageUrl: window.location.href ,
+
+//   activityTime: now
+
+// };
+
+//     console.log("User Activity Payload:", payload);
+
+//     // Call API when backend gives endpoint
+
+//     this.authService.logActivity(payload).subscribe({
+
+//       next: (res: any) => {
+//         console.log("Activity saved successfully", res);
+//       },
+
+//       error: (err: any) => {
+//         console.error("Activity log failed", err);
+//       }
+
+//     });
+
+//   } catch (error) {
+//     console.error("Activity log error:", error);
+//   }
+
+// }
 }
